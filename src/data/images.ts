@@ -1,0 +1,147 @@
+import type { HistoricalImage } from '../types/presentation';
+
+export const HISTORICAL_IMAGES: HistoricalImage[] = [
+  {
+    id: 'tw8-site',
+    src: '/assets/history/tw8-site.jpg',
+    sourceUrl:
+      'https://baotanglichsu.vn/VI/Articles/3097/16382/19-5-1941-thanh-lap-mat-tran-viet-minh.html',
+    caption: 'Lán Khuổi Nậm, nơi họp Hội nghị Trung ương 8 (không khẳng định ngày chụp).',
+    alt: 'Lán Khuổi Nậm tại Pác Bó, Cao Bằng',
+    kind: 'site',
+    rights: 'review-required',
+    credit: 'Bảo tàng Lịch sử quốc gia (S04)',
+  },
+  {
+    id: 'tw8-resolution',
+    src: '/assets/history/tw8-resolution.jpg',
+    sourceUrl:
+      'https://baotanglichsu.vn/vi/Articles/1002/73335/suu-tap-hien-vat-ve-cach-mang-thang-tam-nam-1945-tai-bao-tang-lich-su-quoc-gia.html',
+    caption: 'Hiện vật Nghị quyết Hội nghị Trung ương 8 năm 1941.',
+    alt: 'Hiện vật văn kiện Nghị quyết Hội nghị Trung ương 8 năm 1941',
+    kind: 'artifact',
+    rights: 'review-required',
+    credit: 'Bảo tàng Lịch sử quốc gia (S05)',
+  },
+  {
+    id: 'cuuquoc',
+    src: '/assets/history/cuuquoc.jpg',
+    sourceUrl:
+      'https://baotanglichsu.vn/VI/Articles/3097/16382/19-5-1941-thanh-lap-mat-tran-viet-minh.html',
+    caption: 'Báo Cứu quốc, cơ quan tuyên truyền của Tổng bộ Việt Minh ra đời tháng 2/1942.',
+    alt: 'Hiện vật báo Cứu quốc tháng 2/1942',
+    kind: 'artifact',
+    rights: 'review-required',
+    credit: 'Bảo tàng Lịch sử quốc gia (S04)',
+  },
+  {
+    id: 'hunger-leaflet',
+    src: '/assets/history/hunger-leaflet.jpg',
+    sourceUrl:
+      'https://baotanglichsu.vn/vi/Articles/1002/73335/suu-tap-hien-vat-ve-cach-mang-thang-tam-nam-1945-tai-bao-tang-lich-su-quoc-gia.html',
+    caption: 'Truyền đơn Việt Minh kêu gọi chống thu thóc, phá kho thóc cứu đói năm 1945.',
+    alt: 'Truyền đơn Việt Minh kêu gọi phá kho thóc cứu đói năm 1945',
+    kind: 'artifact',
+    rights: 'review-required',
+    credit: 'Bảo tàng Lịch sử quốc gia (S05)',
+  },
+  {
+    id: 'bato-august',
+    src: '/assets/history/bato-august.jpg',
+    sourceUrl:
+      'https://baotanglichsu.vn/vi/Articles/2001/68189/cach-mang-thang-tam-nam-1945-qua-tu-lieu-anh-luu-giu-tai-bao-tang-lich-su-quoc-gia.html',
+    caption:
+      'Đội du kích Ba Tơ tiến về thị xã Quảng Ngãi tháng 8/1945 (ảnh tư liệu tháng 8, không phải ảnh ngày 11/3).',
+    alt: 'Đội du kích Ba Tơ tiến về thị xã Quảng Ngãi tháng 8/1945',
+    kind: 'archive',
+    rights: 'review-required',
+    credit: 'Bảo tàng Lịch sử quốc gia (S07)',
+  },
+  {
+    id: 'vietbac-map',
+    src: '/assets/history/vietbac-map.jpg',
+    sourceUrl:
+      'https://baotanglichsu.vn/VI/Articles/3096/19334/tan-trao-thu-djo-khu-giai-phong.html',
+    caption:
+      'Lược đồ Khu giải phóng Việt Bắc (lược đồ minh họa lịch sử, không phải bản đồ địa giới hiện hành).',
+    alt: 'Lược đồ Khu giải phóng Việt Bắc 04/06/1945',
+    kind: 'diagram',
+    rights: 'review-required',
+    credit: 'Bảo tàng Lịch sử quốc gia (S08)',
+  },
+  {
+    id: 'order-one',
+    src: '/assets/history/order-one.jpg',
+    sourceUrl:
+      'https://baotanglichsu.vn/VI/Articles/3096/19334/tan-trao-thu-djo-khu-giai-phong.html',
+    caption: 'Hiện vật Quân lệnh số 1 ngày 13/08/1945 của Ủy ban Khởi nghĩa toàn quốc.',
+    alt: 'Hiện vật Quân lệnh số 1 ngày 13/08/1945',
+    kind: 'artifact',
+    rights: 'review-required',
+    credit: 'Bảo tàng Lịch sử quốc gia (S08)',
+  },
+  {
+    id: 'tantrao-site',
+    src: '/assets/history/tantrao-site.jpg',
+    sourceUrl:
+      'https://baotanglichsu.vn/VI/Articles/3096/19334/tan-trao-thu-djo-khu-giai-phong.html',
+    caption:
+      'Đình Tân Trào, địa điểm Quốc dân Đại hội 16–17/08/1945 (ảnh di tích, không phải ảnh đại hội năm 1945).',
+    alt: 'Di tích Đình Tân Trào, Tuyên Quang',
+    kind: 'site',
+    rights: 'review-required',
+    credit: 'Bảo tàng Lịch sử quốc gia (S08)',
+  },
+  {
+    id: 'august-crowd',
+    src: '/assets/history/august-crowd.jpg',
+    sourceUrl:
+      'https://baotanglichsu.vn/VI/Articles/3097/16382/19-5-1941-thanh-lap-mat-tran-viet-minh.html',
+    caption:
+      'Nhân dân tham gia phong trào giành chính quyền tháng 8/1945 (không gán ngày cụ thể nếu chưa có chú thích xác nhận).',
+    alt: 'Nhân dân tham gia giành chính quyền tháng 8/1945',
+    kind: 'archive',
+    rights: 'review-required',
+    credit: 'Bảo tàng Lịch sử quốc gia (S04)',
+  },
+  {
+    id: 'ww2-context',
+    src: '/assets/history/ww2-context.jpg',
+    sourceUrl:
+      'https://commons.wikimedia.org/wiki/File:IJA_5th_Division,_invasion_of_French_Indochina.jpg',
+    caption:
+      'Quân đội Nhật Bản (Sư đoàn 5) tiến vào Đồng Đăng, Đông Dương tháng 9/1940 — bối cảnh “một cổ hai tròng” Pháp–Nhật.',
+    alt: 'Quân đội Nhật Bản tiến vào Đồng Đăng, Đông Dương tháng 9/1940',
+    kind: 'archive',
+    rights: 'verified',
+    credit: 'Wikimedia Commons · Tư liệu 1940 (S03)',
+  },
+  {
+    id: 'army-1944',
+    src: '/assets/history/army-1944.jpg',
+    sourceUrl:
+      'https://commons.wikimedia.org/wiki/File:Vo_Nguyen_Giap,_Vietminh_forces,_1944.jpg',
+    caption:
+      'Võ Nguyên Giáp cùng các chiến sĩ Việt Nam Tuyên truyền Giải phóng quân tại chiến khu Việt Bắc (1944).',
+    alt: 'Võ Nguyên Giáp và lực lượng Việt Minh năm 1944',
+    kind: 'archive',
+    rights: 'verified',
+    credit: 'Wikimedia Commons · Tư liệu 1944 (S06)',
+  },
+  {
+    id: 'declaration',
+    src: '/assets/history/declaration.jpg',
+    sourceUrl:
+      'https://commons.wikimedia.org/wiki/File:Pr%C3%A9sident_Ho-chi-Minh_lit_la_Proclamation-d%27ind%C3%A9pendance_sur_la_place_Ba-dinh_le_2nd_Sep_1945.jpg',
+    caption:
+      'Chủ tịch Hồ Chí Minh đọc Tuyên ngôn Độc lập tại Quảng trường Ba Đình, Hà Nội ngày 02/09/1945.',
+    alt: 'Chủ tịch Hồ Chí Minh đọc Tuyên ngôn Độc lập ngày 02/09/1945 tại Ba Đình',
+    kind: 'archive',
+    rights: 'verified',
+    credit: 'Wikimedia Commons · Tư liệu 02/09/1945 (S12)',
+  },
+];
+
+export const IMAGES_MAP: Record<string, HistoricalImage> = Object.fromEntries(
+  HISTORICAL_IMAGES.map((img) => [img.id, img])
+);

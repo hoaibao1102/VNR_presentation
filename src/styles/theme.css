@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+:root {
+  --bg-canvas: #171613;
+  --bg-surface: #24211C;
+  --bg-surface-elevated: #2D2923;
+  --text-primary: #F2E4C9;
+  --text-muted: #BFB299;
+  --accent-gold: #D8B779;
+  --accent-crimson: #A83B32;
+  --border-brass: #524838;
+  --font-heading: "Noto Serif", Georgia, "Times New Roman", serif;
+  --font-body: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-serif-heading {
+    font-family: var(--font-heading);
+  }
+
+  button,
+  [role="button"],
+  a {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-gold);
+    outline-offset: 2px;
+  }
+}
+
+/* Subtle archival grain / vignette without heavy filters or layout shift */
+.doc-vignette {
+  background-image:
+    radial-gradient(ellipse at 50% 0%, rgba(216, 183, 121, 0.06) 0%, transparent 65%),
+    radial-gradient(circle at 85% 85%, rgba(168, 59, 50, 0.05) 0%, transparent 55%);
+}
+
+.doc-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.doc-scrollbar::-webkit-scrollbar-track {
+  background: rgba(23, 22, 19, 0.6);
+}
+
+.doc-scrollbar::-webkit-scrollbar-thumb {
+  background: #524838;
+  border-radius: 9999px;
+}
+
+.doc-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #D8B779;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
