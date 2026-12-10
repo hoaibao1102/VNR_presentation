@@ -22,6 +22,10 @@ describe('VNR202 Data Integrity', () => {
       ev.sourceIds.forEach((sid) => expect(SOURCES_MAP[sid]).toBeDefined());
       ev.imageIds.forEach((iid) => expect(IMAGES_MAP[iid]).toBeDefined());
     });
+    const cuuQuoc = HISTORICAL_EVENTS.find((ev) => ev.id === 'cuuquoc');
+    expect(cuuQuoc?.dateLabel).toBe('25/01/1942');
+    expect(cuuQuoc?.sourceIds).toContain('S20');
+    expect(IMAGES_MAP.cuuquoc.caption).toContain(cuuQuoc?.dateLabel);
   });
 
   it('contains 6 chapters with scripts, research, and 25m/40m durations', () => {
@@ -125,7 +129,7 @@ describe('App Navigation, Timeline Visibility & Shortcuts', () => {
     // Chapter 5 keeps August active until the 2 September conclusion.
     fireEvent.click(within(timelineNav).getByRole('button', { name: /08\/1945/i }));
     expect(within(timelineNav).getByRole('button', { name: /08\/1945/i })).toHaveAttribute('aria-current', 'step');
-    fireEvent.click(screen.getByRole('button', { name: /Màn hình tiếp theo/i }));
+    expect(await screen.findByRole('heading', { name: /Thời cơ ngàn năm có một/i })).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: /Màn hình tiếp theo/i }));
     fireEvent.click(screen.getByRole('button', { name: /Màn hình tiếp theo/i }));
     expect(within(timelineNav).getByRole('button', { name: /08\/1945/i })).toHaveAttribute('aria-current', 'step');

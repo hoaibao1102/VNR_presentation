@@ -6,7 +6,7 @@
 
 Chương 1: Đảng Cộng sản Việt Nam ra đời và lãnh đạo đấu tranh giành chính quyền (1930–1945), mục II, phần 3: Phong trào giải phóng dân tộc 1939–1945. Câu hỏi xuyên suốt: Vì sao Việt Nam có thể giành chính quyền vào tháng 8/1945? Luận điểm: sự thay đổi hoàn cảnh quốc tế kết hợp với chuyển hướng chiến lược, tổ chức lực lượng, vận động quần chúng và nắm bắt thời cơ. Không biến lịch sử thành danh sách ngày tháng; không quy thắng lợi chỉ cho một yếu tố.
 
-Yêu cầu trên ảnh giảng viên: lý thuyết, liên hệ thực tiễn, AI Usage, hoạt động tương tác; thuyết trình + tương tác 25 phút, phản biện 20 phút. Phản biện không nằm trong sản phẩm phiên bản này theo yêu cầu mới nhất. Phương án mở rộng 40 phút trình bày + 20 phút phản biện chỉ dùng khi được phép. Chưa có giáo trình cụ thể của lớp để đối chiếu từng câu chữ. Nguồn ký hiệu S01–S15 ở cuối file. Các liên hệ hiện đại là phân tích của nhóm, không phải sự kiện lịch sử.
+Yêu cầu trên ảnh giảng viên: lý thuyết, liên hệ thực tiễn, AI Usage, hoạt động tương tác; thuyết trình + tương tác 25 phút, phản biện 20 phút. Phản biện không nằm trong sản phẩm phiên bản này theo yêu cầu mới nhất. Phương án mở rộng 40 phút trình bày + 20 phút phản biện chỉ dùng khi được phép. C5 đối chiếu ấn bản hệ không chuyên năm 2021 (S16); chưa xác nhận ấn bản lớp đang dùng. Nguồn ký hiệu S01–S20 ở cuối file. Phần liên hệ phân biệt dẫn chứng hiện nay với phân tích của nhóm.
 
 ## 1. Run of show và phân công
 
@@ -102,7 +102,7 @@ Giải thích: tạm gác khẩu hiệu ruộng đất triệt để là thay đ
 ### Nội dung chiếu
 1940–1941: Bắc Sơn, Nam Kỳ, Đô Lương. Ba trụ cột: lực lượng chính trị, lực lượng vũ trang, căn cứ địa. 22/12/1944: Đội Việt Nam Tuyên truyền Giải phóng quân – 34 chiến sĩ.
 
-![Báo Cứu quốc, cơ quan Tổng bộ Việt Minh ra đời tháng 2/1942](https://baotanglichsu.vn/DataFiles/Uploaded/image/data%20Hung/thang%205%20n%C4%83m%202014/19%20thang%205%20thanh%20lap%20viet%20minh/4.jpg)
+![Hiện vật báo Cứu quốc; báo ra số đầu ngày 25/01/1942 (S20)](https://baotanglichsu.vn/DataFiles/Uploaded/image/data%20Hung/thang%205%20n%C4%83m%202014/19%20thang%205%20thanh%20lap%20viet%20minh/4.jpg)
 *Hiện vật báo chí; S04.*
 
 ### Nghiên cứu mở rộng
@@ -148,11 +148,12 @@ Hội nghị quân sự cách mạng Bắc Kỳ 15–20/4/1945 tại Hiệp Hòa
 ## 8. Chapter 5 – Tổng khởi nghĩa Tháng Tám (Văn Minh)
 
 ### Nội dung chiếu
-Mở bằng slide tổng quan với các mốc sự kiện và bốn ảnh tư liệu. Bấm tiếp để đi vào ba slide chi tiết.
+Mở bằng màn Tổng quan với các mốc và ảnh tư liệu. Bấm tiếp để đi qua bốn bước:
 
-1. **Thời cơ.** Ngày 15/8, Nhật hoàng công bố chấp nhận đầu hàng. Chính quyền Trần Trọng Kim mất chỗ dựa, quân Đồng minh chưa vào Đông Dương giải giáp và Việt Minh đã chuẩn bị lực lượng.
-2. **Tân Trào.** Quân lệnh số 1 đêm 13/8, Hội nghị toàn quốc của Đảng ngày 14–15/8 và Quốc dân Đại hội khai mạc ngày 16/8. Ba nguyên tắc chỉ đạo là tập trung, thống nhất và kịp thời.
-3. **Giành chính quyền.** Hà Nội biểu dương lực lượng ngày 17/8 và giành chính quyền ngày 19/8. Huế giành chính quyền ngày 23/8, Sài Gòn ngày 25/8. Bấm tiếp để chuyển sang Tuyên ngôn Độc lập ngày 2/9 tại Ba Đình.
+1. **Thời cơ.** Ngày 15/8, Nhật hoàng công bố chấp nhận đầu hàng qua phát thanh. Chính quyền Trần Trọng Kim mất chỗ dựa, quân Đồng minh chưa vào Đông Dương giải giáp và Việt Minh đã chuẩn bị lực lượng.
+2. **Tân Trào.** Quân lệnh số 1 đêm 13/8, Hội nghị toàn quốc của Đảng ngày 14–15/8 và Quốc dân Đại hội ngày 16–17/8 (khai mạc ngày 16/8). Ba nguyên tắc chỉ đạo là tập trung, thống nhất và kịp thời.
+3. **Giành chính quyền.** Hà Nội biểu dương lực lượng ngày 17/8; đến 18/8 bốn tỉnh sớm đã giành chính quyền tại tỉnh lỵ. Hà Nội giành chính quyền ngày 19/8, Huế ngày 23/8, Sài Gòn ngày 25/8. Ngày 28/8 công bố danh sách Chính phủ Lâm thời; ngày 30/8 làm lễ thoái vị của Bảo Đại.
+4. **Tuyên ngôn Độc lập.** Ngày 2/9, Chủ tịch Hồ Chí Minh đọc Tuyên ngôn tại Ba Đình, khai sinh nước Việt Nam Dân chủ Cộng hòa.
 
 ![Quân lệnh số 1 ngày 13/8/1945](public/assets/history/order-one-scan.jpg)
 *Bản chụp văn kiện, S17.*
@@ -164,16 +165,16 @@ Mở bằng slide tổng quan với các mốc sự kiện và bốn ảnh tư l
 *Ảnh tư liệu do Bảo tàng Lịch sử quốc gia giới thiệu, S17.*
 
 ### Nghiên cứu mở rộng
-8/5/1945 Đức đầu hàng; 6/8 Mỹ ném bom nguyên tử xuống Hiroshima; 9/8 Liên Xô tiến công quân Nhật ở Mãn Châu và Mỹ ném bom Nagasaki; 15/8 Nhật công bố chấp nhận đầu hàng Đồng minh; 2/9 ký văn kiện đầu hàng chính thức. S03, S11. Phân biệt hai mốc Nhật đầu hàng; không nói Nhật ký văn kiện ngày 13/8.
+Phân biệt ba mốc: ngày **14/8** Chính phủ Nhật gửi thông báo chấp nhận các điều khoản Potsdam tới Đồng minh ([điện văn ngoại giao, FRUS](https://history.state.gov/historicaldocuments/frus1945v06/d440)); ngày **15/8** Nhật hoàng công bố qua phát thanh (giờ Nhật); ngày **2/9** đại diện Nhật ký văn kiện đầu hàng chính thức tại vịnh Tokyo (S11). Ngày 2/9 tại Ba Đình là một sự kiện khác: Việt Nam tuyên bố độc lập.
 
 Thời cơ thuận lợi: Pháp đã bị Nhật loại khỏi bộ máy cai trị tháng 3, Nhật chấp nhận đầu hàng, chính quyền Trần Trọng Kim khủng hoảng, quân Đồng minh chưa vào giải giáp, lực lượng cách mạng đã được chuẩn bị. Không phải toàn bộ quân Nhật lập tức mất khả năng chiến đấu, cũng không phải tình hình mọi địa phương giống nhau. Cần hành động kịp thời trước khi điều kiện thay đổi.
 
-Đêm 13/8, Ủy ban Khởi nghĩa toàn quốc ban hành Quân lệnh số 1 khi có tin Nhật sắp đầu hàng. Hội nghị toàn quốc của Đảng ngày 14–15/8 thống nhất nguyên tắc tập trung, thống nhất và kịp thời (S16, tr. 111–112). Quốc dân Đại hội khai mạc ngày 16/8 tại đình Tân Trào, tán thành Tổng khởi nghĩa, thông qua mười chính sách Việt Minh và bầu Ủy ban Dân tộc Giải phóng Việt Nam do Hồ Chí Minh làm Chủ tịch (S08, S16).
+23 giờ ngày 13/8, Ủy ban Khởi nghĩa toàn quốc ban hành Quân lệnh số 1 khi có tin Nhật sắp đầu hàng, không phải sau buổi phát thanh ngày 15/8 (S16, tr. 111; S17). Dùng mốc Hội nghị toàn quốc của Đảng **14–15/8** theo S16, tr. 111–112 và niên đại nghị quyết trong S17; bài về Tân Trào (S08) ghi ngày 13/8 cho Hội nghị nên không dùng bài đó để định ngày Hội nghị. Quốc dân Đại hội họp **16–17/8** tại đình Tân Trào theo S08; S16, tr. 112 ghi ngày 16/8. Đại hội tán thành Tổng khởi nghĩa, thông qua mười chính sách Việt Minh và bầu Ủy ban Dân tộc Giải phóng Việt Nam do Hồ Chí Minh làm Chủ tịch.
 
-Ngày 17/8, cuộc mít tinh tại Nhà hát Lớn Hà Nội chuyển thành biểu dương lực lượng ủng hộ Việt Minh. Ngày 18/8, Bắc Giang, Hải Dương, Hà Tĩnh và Quảng Nam giành chính quyền tại tỉnh lỵ. Hà Nội giành chính quyền ngày 19/8, Huế ngày 23/8 và Sài Gòn ngày 25/8. Ngày 28/8, Tổng khởi nghĩa cơ bản thắng lợi và Chính phủ Lâm thời công bố thành phần. Ngày 30/8, Bảo Đại làm lễ thoái vị. Ngày 2/9, Chủ tịch Hồ Chí Minh đọc Tuyên ngôn Độc lập tại Ba Đình, khai sinh nước Việt Nam Dân chủ Cộng hòa (S12, S16–S18).
+Ngày 17/8, cuộc mít tinh tại Nhà hát Lớn Hà Nội chuyển thành biểu dương lực lượng ủng hộ Việt Minh. Đến 18/8, Bắc Giang, Hải Dương, Hà Tĩnh và Quảng Nam đã giành chính quyền tại tỉnh lỵ (S16, tr. 113 nêu giai đoạn 14–18/8 và bốn tỉnh sớm nhất; [SGK Lịch sử 12, Bài 6](https://sachgiaokhoa.download/sach-online/lop-12/lich-su-12/bai-6-cach-mang-thang-tam-nam-1945/) ghi ngày 18/8). Hà Nội giành chính quyền ngày 19/8, Huế ngày 23/8 và Sài Gòn ngày 25/8 (S16, tr. 113–115; S17). Theo S16, tr. 116, **27/8** là cuộc họp cải tổ Ủy ban Dân tộc Giải phóng Việt Nam thành Chính phủ Lâm thời; **28/8** là ngày công bố danh sách Chính phủ. S18 dẫn Tuyên cáo đề ngày 28/8. Đến 28/8, Tổng khởi nghĩa cơ bản thắng lợi trên cả nước (S17). Ngày **30/8** là **lễ** thoái vị và trao ấn kiếm tại Ngọ Môn, không phải ngày ghi trên tuyên cáo hoặc chiếu thoái vị (S16, tr. 116; S17). Ngày **2/9**, Chủ tịch Hồ Chí Minh đọc Tuyên ngôn Độc lập và Chính phủ Lâm thời ra mắt quốc dân tại Ba Đình (S16–S18).
 
 ### Script
-Lời trình bày và nhịp bấm theo từng màn hình nằm trong [kịch bản thuyết trình](SCRIPT_THUYET_TRINH.md#7-chapter-5--tổng-khởi-nghĩa-tháng-tám--0209-văn-minh--320).
+Lời trình bày và nhịp bấm theo từng màn hình nằm trong [kịch bản thuyết trình](SCRIPT_THUYET_TRINH.md#7-chapter-5--tổng-khởi-nghĩa-tháng-tám--0209-văn-minh--320--500).
 
 ## 9. Chapter 6 – Nguyên nhân, ý nghĩa và liên hệ thực tiễn (Hồng Minh)
 
@@ -212,7 +213,7 @@ Tình huống liên hệ: một nhóm sinh viên muốn tận dụng AI để l�
 | tw8 | 10–19/05/1941 | Hội nghị Trung ương 8 | c2 |
 | vietminh | 19/05/1941 | Thành lập Việt Minh | c2 |
 | program | 25/10/1941 | Chương trình, điều lệ Việt Minh | c2 |
-| cuuquoc | 02/1942 | Báo Cứu quốc | c3 |
+| cuuquoc | 25/01/1942 | Báo Cứu quốc ra số đầu | c3 |
 | culture | 1943 | Đề cương văn hóa | c3 |
 | army | 22/12/1944 | Đội Việt Nam Tuyên truyền Giải phóng quân | c3 |
 | coup | 09/03/1945 | Nhật đảo chính Pháp | c4 |
@@ -229,8 +230,8 @@ Tình huống liên hệ: một nhóm sinh viên muốn tận dụng AI để l�
 | hanoi | 19/08/1945 | Hà Nội | c5 |
 | hue | 23/08/1945 | Huế | c5 |
 | saigon | 25/08/1945 | Sài Gòn | c5 |
-| victory | 28/08/1945 | Tổng khởi nghĩa cơ bản thắng lợi | c5 |
-| abdication | 30/08/1945 | Bảo Đại thoái vị | c5 |
+| victory | 28/08/1945 | Tổng khởi nghĩa cơ bản thắng lợi; công bố danh sách Chính phủ Lâm thời | c5 |
+| abdication | 30/08/1945 | Lễ thoái vị và trao ấn kiếm của Bảo Đại | c5 |
 | independence | 02/09/1945 | Tuyên ngôn Độc lập | c5 |
 
 Main timeline chỉ 7 mốc lớn (1939, 1940, 1941, 1944, 3/1945, 8/1945, 2/9/1945), mỗi mốc mở panel các mốc con. Thứ tự theo thời gian khác với thứ tự người nói: nút Next trong presentation mode đi theo chapter c1–c6; timeline click cho phép nhảy tự do, không tự đánh dấu đã trình bày các chapter bị bỏ qua.
@@ -328,7 +329,7 @@ interface Question {
 
 ## 14. Nguồn tham khảo
 
-Các nguồn sau được dùng cho nghiên cứu hoặc tra cứu ảnh; đối chiếu giáo trình của lớp trước khi khóa bản cuối. Các URL ảnh nhúng trong file đã được mở và xem trong phiên nghiên cứu này; không đồng nghĩa với quyền tái xuất bản. Không có bản sao ảnh local trong gói nếu chưa tải được hoặc chưa rõ quyền.
+Các nguồn sau được dùng cho nghiên cứu hoặc tra cứu ảnh; đối chiếu ấn bản của lớp nếu khác S16. Đường dẫn nguồn và việc tệp có sẵn trong bản trình chiếu không đồng nghĩa với quyền tái xuất bản. Xem [ghi chú nguồn và quyền của từng nhóm ảnh](IMAGE_PROVENANCE.md).
 
 - S01 – [Nghị quyết Trung ương 6–9/11/1939, Tư liệu Văn kiện Đảng](https://tulieuvankien.dangcongsan.vn/van-kien-tu-lieu-ve-dang/hoi-nghi-bch-trung-uong/khoa-i/nghi-quyet-cua-ban-trung-uong-dang-ngay-6-7-8-9-11-1939-659).
 - S02 – [Lịch sử tư tưởng quân sự Việt Nam, tập 3](https://tulieuvankien.dangcongsan.vn/van-kien-tu-lieu-ve-dang/book/sach-chinh-tri/lich-su-tu-tuong-quan-su-viet-nam-tap-3-tu-nam-1858-den-nam-1945-327).
@@ -345,6 +346,11 @@ Các nguồn sau được dùng cho nghiên cứu hoặc tra cứu ảnh; đối
 - S13 – [Báo cáo chính trị tại Đại hội II – hồi cứu thời kỳ 1939–1945](https://tulieuvankien.dangcongsan.vn/ban-chap-hanh-trung-uong-dang/dai-hoi-dang/lan-thu-ii/bao-cao-chinh-tri-cua-ban-chap-hanh-trung-uong-dang-tai-dai-hoi-dai-bieu-toan-quoc-lan-thu-ii-1447?categoryId=104000028).
 - S14 – [Motion React documentation](https://motion.dev/docs/react-animation), [AnimatePresence](https://motion.dev/docs/react-animate-presence).
 - S15 – [Vite on Vercel](https://vercel.com/docs/frameworks/frontend/vite).
+- S16 – [Giáo trình Lịch sử Đảng Cộng sản Việt Nam, hệ không chuyên, 2021](https://drive.google.com/file/d/1Umffgfsd7daUQ8vQFlOc6YxlhBcr-mQ8/view); đối chiếu các trang **in** 109, 111–117 qua [bản sao cùng ấn bản, ISBN 9786045765906](https://www.slideshare.net/slideshow/gio-trnh-lch-s-ng-cng-sn-vit-nam-b-gdt-ctqg-2021pdf/257548548).
+- S17 – [Tổng khởi nghĩa Cách mạng tháng Tám năm 1945, Bảo tàng Lịch sử quốc gia](https://baotanglichsu.vn/vi/Articles/2002/68253/tong-khoi-nghia-cach-mang-thang-tam-nam-1945.html).
+- S18 – [Cách mạng tháng Tám và sự ra đời của Chính phủ Lâm thời, Trung tâm Lưu trữ quốc gia III](https://luutru.gov.vn/cong-bo-gioi-thieu-tai-lieu/cach-mang-thang-tam-va-su-ra-doi-cua-chinh-phu-lam-thoi-qua-mot-so-tu-lieu-tai-lieu-luu-tru-tiep-theo.htm).
+- S19 – [Bình dân học vụ số: Giáo dục kỹ năng số cho HSSV, Cổng Thông tin điện tử Chính phủ (01/05/2025)](https://xaydungchinhsach.chinhphu.vn/binh-dan-hoc-vu-so-giao-duc-ky-nang-so-cho-hssv-pho-cap-ky-nang-so-cho-nguoi-lao-dong-nguoi-dan-119250501085012695.htm). Dẫn chứng về kế hoạch, không phải số liệu hiệu quả.
+- S20 – [Báo Cứu Quốc (1942–1945) và chính sách đại đoàn kết dân tộc, Bảo tàng Lịch sử quốc gia](https://baotanglichsu.vn/vi/Articles/3097/71676/bao-cuu-quoc-1942-1945-voi-chinh-sach-djai-djoan-ket-dan-toc-cua-mat-tran-viet-minh-trong-cach-mang-thang-tam-nam-1945.html). Phân biệt số đầu 25/01/1942 và số mùa xuân 10/02/1942.
 
 ## 15. Asset manifest và quy trình dùng ảnh
 
@@ -360,7 +366,7 @@ Các nguồn sau được dùng cho nghiên cứu hoặc tra cứu ảnh; đối
 | tantrao-site | Đình Tân Trào | ảnh di tích | S08 | URL đã xem, quyền cần rà soát |
 | august-crowd | Nhân dân giành chính quyền | ảnh tư liệu | S04 | URL đã xem, quyền cần rà soát |
 | declaration | Hồ Chí Minh tại Ba Đình | ảnh tư liệu cần chọn | S12 | chưa chọn tệp cụ thể |
-| army-1944 | Đội 34 chiến sĩ | ảnh cần chọn | S06 | chưa xác định URL ảnh trực tiếp |
+| army-1944 | Lễ xuất phát tại Tân Trào, 16/8/1945; không phải lễ thành lập Đội 34 chiến sĩ | ảnh tư liệu minh họa giai đoạn sau | [Ghi chú nguồn ảnh](IMAGE_PROVENANCE.md) | chưa xác minh quyền tái sử dụng |
 | ww2-context | bối cảnh 1939–1940 | ảnh cần chọn hoặc sơ đồ | S03 | không dùng ảnh sai sự kiện |
 
 Đường dẫn trực tiếp chín ảnh đã nhúng ở từng chapter. Ưu tiên Wikimedia Commons có giấy phép rõ ràng nếu deploy công khai; đọc trang file, ghi tác giả, giấy phép, link và chỉnh sửa. Với ảnh bảo tàng chưa rõ giấy phép, xin phép hoặc chỉ dẫn tới trang gốc; không mặc định nguồn công khai là miễn bản quyền. Nếu thiếu ảnh đã được phép, dùng typography/sơ đồ do nhóm tự làm và liên kết hiện vật. Không dùng ảnh tạo sinh như ảnh tư liệu. Không gán ảnh di tích hiện đại thành ảnh chụp năm 1945. Ảnh nhúng Markdown cần kết nối mạng; khi triển khai cần tải bản được phép vào public/assets/history và thay src bằng local path. Không làm tăng kích thước ảnh nhỏ bằng AI rồi gọi đó là bản gốc.

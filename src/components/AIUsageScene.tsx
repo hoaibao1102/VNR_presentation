@@ -11,7 +11,7 @@ export function AIUsageScene() {
       <div className="flex shrink-0 flex-wrap items-center justify-between gap-3 border-b border-[#524838]/70 pb-3">
         <div>
           <p className="font-mono text-xs uppercase tracking-widest text-[#D8B779]">
-            Minh bạch học thuật · S01–S15
+            Minh bạch học thuật · S01–S20
           </p>
           <h2 className="mt-0.5 font-serif-heading text-2xl font-bold text-[#F2E4C9]">
             AI Usage, Kiểm chứng &amp; Nguồn tư liệu
@@ -39,7 +39,7 @@ export function AIUsageScene() {
                 : 'text-[#BFB299] hover:text-[#F2E4C9]'
             }`}
           >
-            Nguồn tư liệu (S01–S15)
+            Nguồn tư liệu (S01–S20)
           </button>
         </div>
       </div>

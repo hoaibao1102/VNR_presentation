@@ -63,25 +63,25 @@ export const TEAM_MEMBERS: TeamMember[] = [
 export const AI_USAGE_ENTRIES: AIUsageEntry[] = [
   {
     tool: 'ChatGPT',
-    purpose: 'Tổng hợp cấu trúc nội dung, phân chia nhiệm vụ, đề xuất kịch bản và câu hỏi game',
-    output: 'Khung storyboard 6 chapter, script trình bày, ngân hàng 10 câu hỏi tương tác',
-    verifier: 'Cả nhóm (Bảo, Huy, Quang, Thịnh, Văn Minh, Hồng Minh)',
-    source: 'Văn kiện Đảng (S01–S03, S09–S10, S13), Bảo tàng LSQG (S04–S08)',
-    status: 'Đã đối chiếu mốc sự kiện & sửa câu chữ',
+    purpose: 'Gợi ý bố cục, lời dẫn và câu hỏi tương tác',
+    output: 'Bản nháp dàn ý 6 chương, lời dẫn và câu hỏi để nhóm biên tập',
+    verifier: 'Nhóm trình bày chịu trách nhiệm đối chiếu nội dung được sử dụng',
+    source: 'Nguồn đối chiếu: Văn kiện Đảng (S01–S03, S09–S10, S13), Bảo tàng LSQG (S04–S08)',
+    status: 'Bản nháp AI không phải nguồn lịch sử; không xác nhận mọi chi tiết đã được đối chiếu.',
   },
   {
     tool: 'Coding Agent (React + Motion)',
-    purpose: 'Xây dựng ứng dụng web thuyết trình tĩnh, timeline SVG, chế độ nghiên cứu & game',
-    output: 'Mã nguồn SPA React + TypeScript + Vite, kiểm thử đơn vị và bản build offline',
-    verifier: 'Nhóm thực hiện & kiểm tra nguồn/ảnh trước buổi học',
+    purpose: 'Hỗ trợ triển khai timeline, giao diện trình chiếu và trò chơi',
+    output: 'Mã nguồn React + TypeScript + Vite và các bài kiểm thử',
+    verifier: 'Nhóm thực hiện chịu trách nhiệm chạy thử và duyệt bản trình chiếu',
     source: 'VNR_MASTER.md, S14 (Motion), S15 (Vite)',
-    status: 'Đã kiểm thử build & giao diện',
+    status: 'Có kiểm thử tự động; kết quả không thay thế buổi chạy thử trên máy chiếu.',
   },
 ];
 
 export const AI_ETHICS_PRINCIPLES = [
-  'Không tạo ảnh tư liệu giả bằng AI; toàn bộ ảnh lịch sử dẫn nguồn gốc từ Bảo tàng Lịch sử quốc gia hoặc Wikimedia Commons.',
-  'Sơ đồ minh họa tự thiết kế được gắn nhãn rõ ràng là sơ đồ học thuật, không đánh tráo thành tư liệu chụp năm 1945.',
-  'Không phóng đại độ phân giải ảnh nhỏ bằng AI rồi gọi là bản gốc.',
-  'Các thành viên chịu trách nhiệm đọc nguồn gốc, sửa lỗi, kiểm tra hình ảnh và luyện trình bày.',
+  'Không trình bày ảnh do AI tạo hay chỉnh sửa như ảnh tư liệu gốc.',
+  'Phân biệt ảnh tư liệu, ảnh di tích, ảnh hiện vật, tranh và lược đồ. Không suy ra ngày chụp từ ngày xảy ra sự kiện.',
+  'Đường dẫn nguồn không đồng nghĩa với quyền tái sử dụng. Một số ảnh và minh họa chưa xác minh được tác giả hoặc giấy phép.',
+  'Nhóm trình bày chịu trách nhiệm về nội dung cuối cùng, kiểm tra nguồn và sửa lỗi phát hiện được.',
 ];

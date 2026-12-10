@@ -38,7 +38,7 @@ export const CROSSWORD_ROWS: CrosswordRow[] = [
     word: 'KHOTHOC',
     displayAnswer: 'KHO THÓC',
     pivotIndex: 2,
-    clue: 'Mục tiêu của phong trào cứu đói năm 1945 gắn với truyền đơn Việt Minh (7 chữ cái).',
+    clue: 'Trong phong trào cứu đói năm 1945, nhân dân phá nơi chứa lương thực nào để lấy thóc chia cho người đói?',
     hint: 'Nơi quân Nhật tích trữ lương thực, gắn với khẩu hiệu “Phá ... giải quyết nạn đói” (Chapter 4).',
     explanation:
       'Phong trào phá kho thóc Nhật giải quyết nạn đói 1944–1945 gắn nhu cầu sinh tồn của nhân dân với đấu tranh chính trị.',

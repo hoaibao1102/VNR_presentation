@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import {
   CheckCircle2,
@@ -28,6 +28,9 @@ interface PersistedCrosswordState {
 const STORAGE_KEY = 'vnr202_crossword_state_v3';
 const MAX_BEFORE = 5;
 const TOTAL_COLS = 10;
+const TIMER_SECONDS = 15;
+const ROW_IDS = CROSSWORD_ROWS.map((row) => row.id);
+const KNOWN_ROW_IDS = new Set(ROW_IDS);
 
 function createDefaultState(): PersistedCrosswordState {
   return {
@@ -40,73 +43,111 @@ function createDefaultState(): PersistedCrosswordState {
   };
 }
 
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value);
+}
+
+function validRowIds(value: unknown): string[] {
+  return Array.isArray(value)
+    ? [...new Set(value.filter((id): id is string => typeof id === 'string' && KNOWN_ROW_IDS.has(id)))]
+    : [];
+}
+
 function loadValidState(): PersistedCrosswordState {
-  if (typeof window === 'undefined') return createDefaultState();
+  const defaults = createDefaultState();
+  if (typeof window === 'undefined') return defaults;
   try {
     const raw = window.localStorage.getItem(STORAGE_KEY);
-    if (!raw) return createDefaultState();
+    if (!raw) return defaults;
     const parsed = JSON.parse(raw) as unknown;
-    if (
-      typeof parsed !== 'object' ||
-      parsed === null ||
-      (parsed as PersistedCrosswordState).version !== 3
-    ) {
-      return createDefaultState();
+    if (!isRecord(parsed) || parsed.version !== 3) return defaults;
+
+    const revealedCells: PersistedCrosswordState['revealedCells'] = {};
+    if (isRecord(parsed.revealedCells)) {
+      for (const row of CROSSWORD_ROWS) {
+        const cells = parsed.revealedCells[row.id];
+        if (!Array.isArray(cells)) continue;
+        const valid = cells.filter(
+          (index): index is number =>
+            typeof index === 'number' &&
+            Number.isInteger(index) &&
+            index >= 0 &&
+            index < row.word.length &&
+            index !== row.pivotIndex,
+        );
+        if (valid.length) revealedCells[row.id] = [...new Set(valid)];
+      }
     }
-    const s = parsed as PersistedCrosswordState;
-    if (!Array.isArray(s.revealedRowIds)) {
-      return createDefaultState();
-    }
-    return s;
+    const verticalRevealed = parsed.verticalRevealed === true;
+    return {
+      version: 3,
+      activeRowId:
+        typeof parsed.activeRowId === 'string' && KNOWN_ROW_IDS.has(parsed.activeRowId)
+          ? parsed.activeRowId
+          : defaults.activeRowId,
+      revealedRowIds: verticalRevealed ? ROW_IDS : validRowIds(parsed.revealedRowIds),
+      revealedHintIds: validRowIds(parsed.revealedHintIds),
+      revealedCells,
+      verticalRevealed,
+    };
   } catch {
-    return createDefaultState();
+    return defaults;
   }
 }
 
 export function QuizGame() {
   const prefersReducedMotion = useReducedMotion();
   const [state, setState] = useState<PersistedCrosswordState>(loadValidState);
-  const [timerSeconds, setTimerSeconds] = useState<number>(15);
-  const [timerRunning, setTimerRunning] = useState<boolean>(false);
-  const [confirmReset, setConfirmReset] = useState<boolean>(false);
+  const [timerSeconds, setTimerSeconds] = useState(TIMER_SECONDS);
+  const [counting, setCounting] = useState(false);
+  const timerRunning = counting && timerSeconds > 0;
+  const resetTriggerRef = useRef<HTMLButtonElement>(null);
+  const resetDialogRef = useRef<HTMLDialogElement>(null);
+  const cancelResetRef = useRef<HTMLButtonElement>(null);
+  const confirmResetRef = useRef<HTMLButtonElement>(null);
+  const resetDescriptionId = useId();
 
   useEffect(() => {
     try {
       window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     } catch {
-      // Ignore storage quota errors
+      // The game still works if browser storage is blocked or full.
     }
   }, [state]);
 
   useEffect(() => {
-    if (!timerRunning || timerSeconds <= 0) return;
+    if (!timerRunning) return;
     const id = window.setInterval(() => {
-      setTimerSeconds((prev) => {
-        if (prev <= 1) {
-          setTimerRunning(false);
-          return 0;
-        }
-        return prev - 1;
-      });
+      setTimerSeconds((prev) => Math.max(0, prev - 1));
     }, 1000);
     return () => window.clearInterval(id);
-  }, [timerRunning, timerSeconds]);
+  }, [timerRunning]);
 
   const activeRow =
     CROSSWORD_ROWS.find((r) => r.id === state.activeRowId) ?? CROSSWORD_ROWS[0];
   const isRowRevealed = state.revealedRowIds.includes(activeRow.id);
-  const isHintShown = (state.revealedHintIds ?? []).includes(activeRow.id);
-  const rowHintCells = (state.revealedCells ?? {})[activeRow.id] ?? [];
+  const isHintShown = state.revealedHintIds.includes(activeRow.id);
+  const rowHintCells = state.revealedCells[activeRow.id] ?? [];
+
+  const resetTimer = () => {
+    setCounting(false);
+    setTimerSeconds(TIMER_SECONDS);
+  };
+
+  const toggleTimer = () => {
+    if (timerSeconds === 0) setTimerSeconds(TIMER_SECONDS);
+    setCounting(!timerRunning);
+  };
 
   const selectRow = (rowId: string) => {
-    setTimerRunning(false);
-    setTimerSeconds(15);
+    if (rowId === activeRow.id) return;
+    resetTimer();
     setState((prev) => ({ ...prev, activeRowId: rowId }));
   };
 
   const toggleRowHint = () => {
     setState((prev) => {
-      const current = prev.revealedHintIds ?? [];
+      const current = prev.revealedHintIds;
       if (current.includes(activeRow.id)) return prev;
       return { ...prev, revealedHintIds: [...current, activeRow.id] };
     });
@@ -114,7 +155,7 @@ export function QuizGame() {
 
   const revealOneHintLetter = () => {
     setState((prev) => {
-      const cellsMap = prev.revealedCells ?? {};
+      const cellsMap = prev.revealedCells;
       const existing = cellsMap[activeRow.id] ?? [];
       const candidates = Array.from({ length: activeRow.word.length }, (_, i) => i).filter(
         (i) => !existing.includes(i) && i !== activeRow.pivotIndex
@@ -132,7 +173,7 @@ export function QuizGame() {
   };
 
   const revealActiveRow = () => {
-    setTimerRunning(false);
+    setCounting(false);
     setState((prev) => ({
       ...prev,
       revealedRowIds: prev.revealedRowIds.includes(activeRow.id)
@@ -143,20 +184,36 @@ export function QuizGame() {
   };
 
   const revealVerticalKeyword = () => {
-    setTimerRunning(false);
+    setCounting(false);
     setState((prev) => ({
       ...prev,
       verticalRevealed: true,
-      revealedRowIds: CROSSWORD_ROWS.map((r) => r.id),
+      revealedRowIds: ROW_IDS,
     }));
     triggerCelebration('grand', Boolean(prefersReducedMotion));
   };
 
+  const openResetDialog = () => {
+    const dialog = resetDialogRef.current;
+    if (!dialog || dialog.open) return;
+    setCounting(false);
+    if (typeof dialog.showModal === 'function') dialog.showModal();
+    else dialog.open = true;
+    cancelResetRef.current?.focus();
+  };
+
+  const closeResetDialog = () => {
+    const dialog = resetDialogRef.current;
+    if (!dialog?.open) return;
+    if (typeof dialog.close === 'function') dialog.close();
+    else dialog.open = false;
+    resetTriggerRef.current?.focus();
+  };
+
   const handleReset = () => {
-    setTimerRunning(false);
-    setTimerSeconds(15);
-    setConfirmReset(false);
+    resetTimer();
     setState(createDefaultState());
+    closeResetDialog();
   };
 
   return (
@@ -195,8 +252,9 @@ export function QuizGame() {
           </button>
 
           <button
+            ref={resetTriggerRef}
             type="button"
-            onClick={() => setConfirmReset(true)}
+            onClick={openResetDialog}
             className="inline-flex items-center gap-1 rounded-md border border-[#A83B32]/60 bg-[#A83B32]/15 px-3 py-1.5 text-xs text-[#F2E4C9] hover:bg-[#A83B32]/30"
           >
             <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
@@ -255,7 +313,7 @@ export function QuizGame() {
 
                       const isPivot = colIdx === MAX_BEFORE;
                       const letter = row.word[charIdx];
-                      const isHintCell = ((state.revealedCells ?? {})[row.id] ?? []).includes(charIdx);
+                      const isHintCell = (state.revealedCells[row.id] ?? []).includes(charIdx);
                       const showChar =
                         revealed || isHintCell || (isPivot && state.verticalRevealed);
 
@@ -264,6 +322,7 @@ export function QuizGame() {
                           key={colIdx}
                           type="button"
                           onClick={() => selectRow(row.id)}
+                          aria-label={`Hàng ${row.number}, ô ${charIdx + 1}${showChar ? `: ${letter}` : ''}`}
                           initial={false}
                           animate={
                             showChar && !prefersReducedMotion
@@ -310,7 +369,7 @@ export function QuizGame() {
                 </span>
                 <button
                   type="button"
-                  onClick={() => setTimerRunning((r) => !r)}
+                  onClick={toggleTimer}
                   aria-label={timerRunning ? 'Tạm dừng đồng hồ' : 'Chạy đồng hồ'}
                   className="rounded border border-[#524838] p-1 text-[#F2E4C9] hover:border-[#D8B779]"
                 >
@@ -318,10 +377,7 @@ export function QuizGame() {
                 </button>
                 <button
                   type="button"
-                  onClick={() => {
-                    setTimerRunning(false);
-                    setTimerSeconds(15);
-                  }}
+                  onClick={resetTimer}
                   aria-label="Đặt lại đồng hồ"
                   className="rounded border border-[#524838] p-1 text-[#BFB299] hover:border-[#D8B779]"
                 >
@@ -425,39 +481,56 @@ export function QuizGame() {
       </div>
 
       {/* Reset Confirmation Modal */}
-      {confirmReset && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label="Xác nhận đặt lại trò chơi"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#171613]/85 p-4"
-        >
-          <div className="max-w-sm rounded-xl border border-[#524838] bg-[#24211C] p-5 shadow-xl">
-            <h3 className="font-serif-heading text-lg font-bold text-[#F2E4C9]">
-              Đặt lại bảng ô chữ?
-            </h3>
-            <p className="mt-2 text-sm text-[#BFB299]">
-              Thao tác này sẽ đóng toàn bộ ô chữ để chơi lại từ đầu.
-            </p>
-            <div className="mt-4 flex justify-end gap-2">
-              <button
-                type="button"
-                onClick={() => setConfirmReset(false)}
-                className="rounded-lg border border-[#524838] px-3 py-1.5 text-xs text-[#F2E4C9]"
-              >
-                Hủy
-              </button>
-              <button
-                type="button"
-                onClick={handleReset}
-                className="rounded-lg bg-[#A83B32] px-3 py-1.5 text-xs font-semibold text-[#F2E4C9]"
-              >
-                Xác nhận Reset
-              </button>
-            </div>
-          </div>
+      <dialog
+        ref={resetDialogRef}
+        aria-modal="true"
+        aria-label="Xác nhận đặt lại trò chơi"
+        aria-describedby={resetDescriptionId}
+        onCancel={(event) => {
+          event.preventDefault();
+          closeResetDialog();
+        }}
+        onKeyDown={(event) => {
+          if (event.key === 'Escape') {
+            event.preventDefault();
+            event.stopPropagation();
+            closeResetDialog();
+          } else if (event.key === 'Tab') {
+            const from = event.shiftKey ? cancelResetRef.current : confirmResetRef.current;
+            const to = event.shiftKey ? confirmResetRef.current : cancelResetRef.current;
+            if (document.activeElement === from) {
+              event.preventDefault();
+              to?.focus();
+            }
+          }
+        }}
+        className="fixed inset-0 m-auto w-[calc(100%_-_2rem)] max-w-sm rounded-xl border border-[#524838] bg-[#24211C] p-5 shadow-xl backdrop:bg-[#171613]/85"
+      >
+        <h3 className="font-serif-heading text-lg font-bold text-[#F2E4C9]">
+          Đặt lại bảng ô chữ?
+        </h3>
+        <p id={resetDescriptionId} className="mt-2 text-sm text-[#BFB299]">
+          Thao tác này sẽ đóng toàn bộ ô chữ để chơi lại từ đầu.
+        </p>
+        <div className="mt-4 flex justify-end gap-2">
+          <button
+            ref={cancelResetRef}
+            type="button"
+            onClick={closeResetDialog}
+            className="rounded-lg border border-[#524838] px-3 py-1.5 text-xs text-[#F2E4C9]"
+          >
+            Hủy
+          </button>
+          <button
+            ref={confirmResetRef}
+            type="button"
+            onClick={handleReset}
+            className="rounded-lg bg-[#A83B32] px-3 py-1.5 text-xs font-semibold text-[#F2E4C9]"
+          >
+            Xác nhận Reset
+          </button>
         </div>
-      )}
+      </dialog>
     </section>
   );
 }

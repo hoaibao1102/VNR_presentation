@@ -181,28 +181,25 @@ export function ChapterView({
               </ul>
             )}
 
+            {/* Chapter 6 Visual Illustration */}
+            {!showSpeakerCues && chapterId === 'c6' && (
+              <figure className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-xl border border-[#1A1916]/25 bg-[#171613]">
+                <img
+                  src="/assets/history/vn-students.jpg"
+                  alt="Sinh viên Việt Nam trong lễ tốt nghiệp, minh họa liên hệ thực tế"
+                  className="min-h-24 w-full flex-1 object-cover object-[center_28%]"
+                />
+                <figcaption className="shrink-0 border-t border-[#524838]/60 bg-[#24211C] px-3 py-1.5 text-[11px] leading-snug text-[#D8B779]">
+                  <strong className="text-[#F2E4C9]">Minh họa liên hệ hiện nay:</strong> Thế hệ sinh viên Việt Nam chủ động rèn năng lực nội sinh trước thời cơ mới (ảnh Wikimedia Commons).
+                </figcaption>
+              </figure>
+            )}
+
             {/* Chapter 1-5 Key Significance Callout */}
             {!showSpeakerCues && chapter.significanceSummary && (
               <div className="rounded-lg border-l-4 border-[#A83B32] bg-[#E4D6B8]/80 px-3.5 py-2 text-xs leading-relaxed text-[#1A1916] sm:text-sm">
                 <strong className="font-bold text-[#A83B32]">Ý nghĩa trọng tâm: </strong>
                 {chapter.significanceSummary}
-              </div>
-            )}
-
-            {/* Chapter 6 Real-World Connection Illustration */}
-            {chapterId === 'c6' && (
-              <div className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-xl border border-[#1A1916]/25 bg-[#171613]">
-                <div className="relative min-h-0 flex-1 overflow-hidden">
-                  <img
-                    src="/assets/history/vn-students.jpg"
-                    alt="Sinh viên Việt Nam trong ngày tốt nghiệp đại học"
-                    className="absolute inset-0 h-full w-full object-cover object-[50%_62%]"
-                  />
-                </div>
-                <div className="shrink-0 border-t border-[#524838]/60 bg-[#24211C] px-3 py-1.5 text-[11px] text-[#BFB299]">
-                  <span className="font-semibold text-[#D8B779]">Minh họa liên hệ hiện nay: </span>
-                  Thế hệ sinh viên Việt Nam chủ động rèn năng lực nội sinh trước thời cơ mới (ảnh Wikimedia Commons).
-                </div>
               </div>
             )}
 

@@ -6,6 +6,7 @@ import { ChapterView } from '../components/ChapterView';
 import { Chapter3View } from '../components/Chapter3View';
 import { Chapter4View } from '../components/Chapter4View';
 import { Chapter5View } from '../components/Chapter5View';
+import { Chapter6View } from '../components/Chapter6View';
 import { CoverScene } from '../components/CoverScene';
 import { EndScene } from '../components/EndScene';
 import { HookVote } from '../components/HookVote';
@@ -27,6 +28,7 @@ export function App() {
     c4Slide,
     setC4Slide,
     c5Step,
+    c6Slide,
     setScene,
     nextScene,
     prevScene,
@@ -44,6 +46,8 @@ export function App() {
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
+      if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey ||
+          document.querySelector('dialog[open], [role="dialog"]:not([aria-hidden="true"])')) return;
       const target = e.target as HTMLElement | null;
       const tag = target?.tagName?.toLowerCase();
       if (tag === 'input' || tag === 'textarea' || tag === 'select' || target?.isContentEditable) {
@@ -60,7 +64,7 @@ export function App() {
         const isInteractive =
           tag === 'button' ||
           tag === 'a' ||
-          (typeof target?.getAttribute === 'function' && target.getAttribute('role') === 'button');
+          (target instanceof Element && Boolean(target.closest('button, a, [role="button"], [role="tab"]')));
         if (!isInteractive) {
           e.preventDefault();
           nextScene();
@@ -118,7 +122,7 @@ export function App() {
               />
             )}
             {scene === 'hook' && (
-              <HookVote onProceedToTimeline={() => setScene('timeline')} />
+              <HookVote durationMode={durationMode} onProceedToTimeline={() => setScene('timeline')} />
             )}
             {scene === 'timeline' && (
               <TimelineOverview
@@ -131,19 +135,21 @@ export function App() {
             {scene === 'c1' && (
               <Chapter1View
                 slideIndex={c1Slide}
+                selectedEventId={selectedEventId}
+                onSelectEvent={setSelectedEventId}
                 onSelectSlide={setC1Slide}
                 onGoChapter2={() => setScene('c2')}
                 mode={mode}
               />
             )}
-            {(scene === 'c2' || (scene === 'c4' && mode === 'research') || scene === 'c6') && (
+            {(scene === 'c2' || (scene === 'c4' && mode === 'research') || (scene === 'c6' && mode === 'research')) && (
               <ChapterView
                 chapterId={scene}
                 mode={mode}
                 c2Topic={c2Topic}
                 onSelectC2Topic={setC2Topic}
                 selectedEventId={selectedEventId}
-                onSelectEvent={scene === 'c2' ? (eventId) => setScene('c2', eventId) : setSelectedEventId}
+                onSelectEvent={(eventId) => setScene(scene, eventId)}
               />
             )}
             {scene === 'c3' && (
@@ -176,6 +182,9 @@ export function App() {
               )
             )}
             {scene === 'game' && <QuizGame />}
+            {scene === 'c6' && mode === 'presentation' && (
+              <Chapter6View slide={c6Slide} onSelect={(slide) => setScene('c6', undefined, slide)} />
+            )}
             {scene === 'ai' && <AIUsageScene />}
             {scene === 'end' && <EndScene onJump={(s) => setScene(s)} />}
           </motion.div>

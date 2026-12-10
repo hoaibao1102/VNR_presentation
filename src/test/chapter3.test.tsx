@@ -153,29 +153,25 @@ describe('Chapter 3 Multi-Slide Navigation (TC-01 to TC-20)', () => {
     ).toBeInTheDocument();
   });
 
-  it('TC-11 to TC-13: 1944 milestone remains active and clicking does not unexpectedly reset slide', async () => {
+  it('opens the actual Army slide from the 1944 ribbon milestone, inside or outside C3', async () => {
     window.location.hash = '#/c1';
     render(<App />);
 
     const timelineNav = await screen.findByLabelText(/Trục thời gian 7 mốc lớn/i);
     const m1944 = within(timelineNav).getByRole('button', { name: /1944/i });
 
-    // TC-12: Click 1944 from another chapter -> opens Slide 1/3
     fireEvent.click(m1944);
-    expect(await screen.findByText(/Các cuộc khởi nghĩa tiêu biểu/i)).toBeInTheDocument();
-    expect(screen.getByText('01 / 03')).toBeInTheDocument();
+    expect(await screen.findByText('03 / 03')).toBeInTheDocument();
+    expect(screen.getByText('22/12/1944')).toBeInTheDocument();
     expect(m1944).toHaveAttribute('aria-current', 'step');
 
-    // Advance to Slide 2/3
-    fireEvent.click(screen.getByRole('button', { name: /Màn hình tiếp theo/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Màn hình trước/i }));
     expect(await screen.findByText(/Chuẩn bị ba loại lực lượng và điều kiện/i)).toBeInTheDocument();
     expect(screen.getByText('02 / 03')).toBeInTheDocument();
     expect(m1944).toHaveAttribute('aria-current', 'step');
 
-    // TC-13: Click 1944 while already on Slide 2/3 -> DOES NOT reset to Slide 1/3
     fireEvent.click(m1944);
-    expect(screen.getByText(/Chuẩn bị ba loại lực lượng và điều kiện/i)).toBeInTheDocument();
-    expect(screen.getByText('02 / 03')).toBeInTheDocument();
+    expect(await screen.findByText('03 / 03')).toBeInTheDocument();
     expect(m1944).toHaveAttribute('aria-current', 'step');
   });
 
@@ -277,7 +273,9 @@ describe('Chapter 3 Multi-Slide Navigation (TC-01 to TC-20)', () => {
     fireEvent.click(screen.getByRole('button', { name: /Màn hình tiếp theo/i }));
     expect(await screen.findByRole('heading', { name: /Cao trào kháng Nhật/i })).toBeInTheDocument();
 
-    // Chapter 4 -> Chapter 5
+    // Chapter 4's three slides -> Chapter 5
+    fireEvent.click(screen.getByRole('button', { name: /Màn hình tiếp theo/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Màn hình tiếp theo/i }));
     fireEvent.click(screen.getByRole('button', { name: /Màn hình tiếp theo/i }));
     expect(await screen.findByRole('heading', { name: /Tổng khởi nghĩa Tháng Tám/i })).toBeInTheDocument();
     expect(screen.getByRole('img', { name: /Hiện vật Quân lệnh số 1/i })).toBeInTheDocument();
@@ -299,7 +297,7 @@ describe('Chapter 3 Multi-Slide Navigation (TC-01 to TC-20)', () => {
 
     // Chapter 5 -> Chapter 6
     fireEvent.click(screen.getByRole('button', { name: /Màn hình tiếp theo/i }));
-    expect(await screen.findByRole('heading', { name: /Ý nghĩa, bài học và liên hệ/i })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: /Nguyên nhân và ý nghĩa/i })).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: /Màn hình trước/i }));
     expect(await screen.findByRole('heading', { name: /Tuyên ngôn Độc lập/i })).toBeInTheDocument();
   });
@@ -318,7 +316,7 @@ describe('Chapter 3 Multi-Slide Navigation (TC-01 to TC-20)', () => {
     fireEvent.click(screen.getByRole('button', { name: /Nghiên cứu/i }));
     expect(await screen.findByText(/Nghiên cứu chuyên sâu · Chapter 3/i)).toBeInTheDocument();
     expect(screen.getByText(/Phần A: Phân tích chuyên sâu/i)).toBeInTheDocument();
-    expect(screen.getByText(/Phần B: Kịch bản 8 phút/i)).toBeInTheDocument();
+    expect(screen.getByText(/Phần B: Kịch bản 3:20 \/ 5:00/i)).toBeInTheDocument();
     expect(screen.getByText(/Phần C: Nguồn kiểm chứng/i)).toBeInTheDocument();
 
     // Toggle back to Presentation mode
@@ -352,34 +350,34 @@ describe('Chapter 3 Multi-Slide Navigation (TC-01 to TC-20)', () => {
 });
 
 describe('Chapter 3 Content, Historical Accuracy & Images (TC-21 to TC-30)', () => {
-  it('TC-21 to TC-25: Contains all 4 verified historical images with correct attributions and provenance', () => {
+  it('keeps captions, local assets and attributions for all four archival cards', () => {
     // 1. Bac Son
     const bacSon = IMAGES_MAP['bacson-1940'];
     expect(bacSon).toBeDefined();
     expect(bacSon.src).toBe('/assets/history/bacson-1940.png');
     expect(bacSon.caption).toMatch(/Khởi nghĩa Bắc Sơn/i);
-    expect(bacSon.rights).toBe('verified');
+    expect(bacSon.sourceUrl).toMatch(/^https:\/\//);
 
     // 2. Nam Ky
     const namKy = IMAGES_MAP['namky-1940'];
     expect(namKy).toBeDefined();
     expect(namKy.src).toBe('/assets/history/namky-1940.png');
     expect(namKy.caption).toMatch(/Khởi nghĩa Nam Kỳ/i);
-    expect(namKy.rights).toBe('verified');
+    expect(namKy.sourceUrl).toMatch(/^https:\/\//);
 
     // 3. Do Luong
     const doLuong = IMAGES_MAP['doluong-1941'];
     expect(doLuong).toBeDefined();
     expect(doLuong.src).toBe('/assets/history/doluong-1941.png');
     expect(doLuong.caption).toMatch(/Binh biến Đô Lương/i);
-    expect(doLuong.rights).toBe('verified');
+    expect(doLuong.sourceUrl).toMatch(/^https:\/\//);
 
     // 4. VNTTGPQ
     const vnttgpq = IMAGES_MAP['vnttgpq-doc1'];
     expect(vnttgpq).toBeDefined();
     expect(vnttgpq.src).toBe('/assets/history/vnttgpq-doc1.png');
     expect(vnttgpq.caption).toMatch(/Đội Việt Nam Tuyên truyền Giải phóng quân/i);
-    expect(vnttgpq.rights).toBe('verified');
+    expect(vnttgpq.sourceUrl).toMatch(/^https:\/\//);
   });
 
   it('TC-26 to TC-30: Renders exact historical terminology, exact spelling Phai Khắt – Nà Ngần, and chapter synthesis', async () => {

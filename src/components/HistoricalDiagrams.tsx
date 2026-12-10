@@ -6,7 +6,7 @@ export function StrategicShiftDiagram() {
       id: 'TW VI',
       date: '11/1939',
       title: 'Hội nghị TW VI',
-      detail: 'Mở đầu chuyển hướng — đặt giải phóng dân tộc lên trước',
+      detail: 'Mở đầu chuyển hướng trong bối cảnh Thế chiến II, trước khi Nhật vào Đông Dương (09/1940)',
     },
     {
       id: 'TW VII',
@@ -18,7 +18,7 @@ export function StrategicShiftDiagram() {
       id: 'TW VIII',
       date: '05/1941',
       title: 'Hội nghị TW VIII',
-      detail: 'Hoàn chỉnh chuyển hướng — lập Mặt trận Việt Minh',
+      detail: 'Hoàn chỉnh chuyển hướng — lập Mặt trận Việt Minh, dự kiến từ khởi nghĩa từng phần tiến lên tổng khởi nghĩa',
     },
   ];
 
@@ -65,12 +65,16 @@ export function ThreePillarsDiagram() {
     {
       icon: Users,
       title: 'Lực lượng chính trị',
-      items: ['Hội cứu quốc (9 châu Cao Bằng)', 'Báo Cứu quốc (02/1942)', 'Đề cương văn hóa (1943)'],
+      items: ['Hội cứu quốc (9 châu Cao Bằng)', 'Báo Cứu quốc (số đầu 25/01/1942)', 'Đề cương văn hóa (1943)'],
     },
     {
       icon: Shield,
       title: 'Lực lượng vũ trang',
-      items: ['Du kích Bắc Sơn, Cứu quốc quân', '22/12/1944: Đội VNTTGPQ (34 chiến sĩ)', 'Phai Khắt & Nà Ngần'],
+      items: [
+        'Nhánh Bắc Sơn: du kích Bắc Sơn → Cứu quốc quân (từ 1941)',
+        'Nhánh Cao Bằng: Đội VNTTGPQ (22/12/1944, 34 chiến sĩ)',
+        '15/5/1945: hai lực lượng hợp nhất thành Việt Nam Giải phóng quân',
+      ],
     },
     {
       icon: MapPin,
@@ -83,7 +87,7 @@ export function ThreePillarsDiagram() {
     <div className="rounded-xl border border-[#524838] bg-[#171613]/90 p-4">
       <div className="mb-3 flex items-center justify-between text-xs uppercase tracking-wider text-[#D8B779]">
         <span>Sơ đồ tự thiết kế · Ba trụ cột chuẩn bị lực lượng</span>
-        <span>1940–1944</span>
+        <span>1940–1945</span>
       </div>
       <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
         {pillars.map((pillar) => {
@@ -130,7 +134,7 @@ export function BuiltInSvgDiagram({
           {[
             { date: '01/09/1939', text: 'Thế chiến II bùng nổ → Pháp đàn áp phong trào dân chủ' },
             { date: '11/1939', text: 'TW VI tại Bà Điểm → đặt giải phóng dân tộc lên hàng đầu' },
-            { date: '06–09/1940', text: 'Pháp thua Đức → Nhật vào Đông Dương (“một cổ hai tròng”)' },
+            { date: '06–09/1940', text: 'Pháp thua Đức; Nhật vào Đông Dương sau TW VI, làm mâu thuẫn dân tộc gay gắt hơn' },
             { date: '11/1940', text: 'TW VII tiếp tục chuyển hướng, giữ lực lượng Bắc Sơn' },
           ].map((step) => (
             <div
@@ -172,7 +176,7 @@ export function BuiltInSvgDiagram({
           </div>
         </div>
         <p className="text-xs leading-relaxed text-[#BFB299]">
-          Kết hợp quân sự và chính trị; lập hai chiến công đầu tại Phai Khắt và Nà Ngần — tiền thân Quân đội nhân dân Việt Nam.
+          Đội giành hai thắng lợi đầu tại Phai Khắt và Nà Ngần. Ngày 15/5/1945, Đội hợp nhất với Cứu quốc quân thành Việt Nam Giải phóng quân.
         </p>
       </div>
     );
@@ -181,13 +185,13 @@ export function BuiltInSvgDiagram({
   return (
     <div className="flex h-full w-full flex-col justify-center gap-3 rounded-lg border border-[#524838] bg-[#171613] p-5">
       <p className="text-xs font-medium uppercase tracking-widest text-[#D8B779]">
-        Tiến trình Tổng khởi nghĩa 13/08 – 02/09/1945 (nguồn S07, S08, S12)
+        Tiến trình Tổng khởi nghĩa 13/08 – 02/09/1945 (nguồn S08, S16–S18)
       </p>
       <div className="grid grid-cols-2 gap-2.5">
         {[
-          { date: '13–15/08', label: 'Quân lệnh số 1 & Hội nghị toàn quốc' },
-          { date: '15–17/08', label: 'Nhật chấp nhận đầu hàng · Đại hội Tân Trào' },
-          { date: '19–25/08', label: 'Hà Nội (19/8) → Huế (23/8) → Sài Gòn (25/8)' },
+          { date: '13/08 · 14–15/08', label: 'Quân lệnh số 1 · Hội nghị toàn quốc của Đảng' },
+          { date: '15/08 · 16–17/08', label: 'Nhật hoàng phát thanh · Quốc dân Đại hội Tân Trào' },
+          { date: '17–30/08', label: 'Hà Nội (19/8), Huế (23/8), Sài Gòn (25/8) · Công bố Chính phủ (28/8) · Lễ thoái vị (30/8)' },
           { date: '02/09/1945', label: 'Tuyên ngôn Độc lập tại Quảng trường Ba Đình' },
         ].map((item) => (
           <div

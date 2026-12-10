@@ -8,7 +8,7 @@ describe('Phần 02 · Đoàn Đình Huy', () => {
     render(<App />);
 
     expect(await screen.findByRole('heading', { name: 'Từ chuyển hướng đến Hội nghị Trung ương VIII' })).toBeInTheDocument();
-    expect(screen.getByText('5–7 phút')).toBeInTheDocument();
+    expect(screen.getByText('3:20')).toBeInTheDocument();
     expect(screen.getByText(/TW VI.*mở đầu.*TW VII.*tiếp tục.*TW VIII.*hoàn chỉnh/)).toBeInTheDocument();
     expect(screen.getByRole('img', { name: /lán Khuổi Nậm/i })).toBeInTheDocument();
 
@@ -30,6 +30,7 @@ describe('Phần 02 · Đoàn Đình Huy', () => {
       '6.Thành lập nhà nước dân chủ cộng hòa',
     ]);
     expect(within(decisions).getByText(/tập hợp cả địa chủ yêu nước/i)).toBeInTheDocument();
+    expect(within(decisions).getByText(/khởi nghĩa từng phần.*tổng khởi nghĩa/i)).toBeInTheDocument();
     expect(within(decisions).getByText(/Việt Nam, Lào, Campuchia.*quyền dân tộc tự quyết/i)).toBeInTheDocument();
 
     fireEvent.keyDown(window, { key: 'ArrowRight' });

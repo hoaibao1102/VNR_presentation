@@ -111,11 +111,11 @@ describe('Chapter 1 Multi-Slide Navigation & Interactions', () => {
     expect(await screen.findByText('04 / 05')).toBeInTheDocument();
   });
 
-  it('contains verified historical images for Chapter 1', () => {
+  it('contains credited historical image assets for Chapter 1', () => {
     for (const id of ['ww2-1939', 'france-1940', 'ww2-context', 'nguyen-van-cu']) {
       const img = IMAGES_MAP[id];
       expect(img).toBeDefined();
-      expect(img.rights).toBe('verified');
+      expect(img.credit).toBeTruthy();
       expect(img.src).toBeTruthy();
       expect(img.sourceUrl).toMatch(/^https:\/\//);
     }

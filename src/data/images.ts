@@ -1,5 +1,11 @@
 import type { HistoricalImage } from '../types/presentation';
 
+const HANDOUT_SOURCE = 'https://docs.google.com/document/d/15RQFiSRvN0Z7oCFTTSj5FEw4S-WZeoH0dz_4BjsbG6c/edit?usp=sharing';
+const GIAI_PHONG_QUAN_PHOTO_SOURCE =
+  'https://nongnghiepmoitruong.vn/di-tim-lai-lich-tam-anh-le-xuat-phat-cua-viet-nam-giai-phong-quan-d255426.html';
+const GIAI_PHONG_QUAN_PHOTO_CAPTION =
+  'Lễ xuất phát của Việt Nam Giải phóng quân tại Tân Trào ngày 16/8/1945; không phải ảnh lễ thành lập Đội Việt Nam Tuyên truyền Giải phóng quân ngày 22/12/1944.';
+
 export const HISTORICAL_IMAGES: HistoricalImage[] = [
   {
     id: 'c4-directive',
@@ -19,7 +25,7 @@ export const HISTORICAL_IMAGES: HistoricalImage[] = [
     alt: 'Trang báo Việt Nam Độc lập số 101 ngày 1/8/1941',
     kind: 'artifact',
     rights: 'verified',
-    credit: 'Bảo tàng Lịch sử Quốc gia · Wikimedia Commons (PD-Vietnam)',
+    credit: 'Ảnh: Bảo tàng Lịch sử quốc gia, qua Thư viện Nguyễn Văn Hưởng · Commons ghi phạm vi công cộng tại Việt Nam và Hoa Kỳ',
   },
   {
     id: 'c2-hanoi-1945-08-19',
@@ -29,7 +35,7 @@ export const HISTORICAL_IMAGES: HistoricalImage[] = [
     alt: 'Người dân trước Bắc Bộ phủ tại Hà Nội ngày 19/8/1945',
     kind: 'archive',
     rights: 'verified',
-    credit: 'Vũ Năng An · Wikimedia Commons (Public domain)',
+    credit: 'Vũ Năng An · Commons ghi phạm vi công cộng tại Việt Nam và Hoa Kỳ',
   },
   {
     id: 'tw8-site',
@@ -58,8 +64,8 @@ export const HISTORICAL_IMAGES: HistoricalImage[] = [
     src: '/assets/history/cuuquoc.jpg',
     sourceUrl:
       'https://baotanglichsu.vn/VI/Articles/3097/16382/19-5-1941-thanh-lap-mat-tran-viet-minh.html',
-    caption: 'Báo Cứu quốc, cơ quan tuyên truyền của Tổng bộ Việt Minh ra đời tháng 2/1942.',
-    alt: 'Hiện vật báo Cứu quốc tháng 2/1942',
+    caption: 'Hiện vật báo Cứu quốc, cơ quan tuyên truyền của Việt Minh. Báo ra số đầu ngày 25/01/1942 (S20).',
+    alt: 'Hiện vật báo Cứu quốc',
     kind: 'artifact',
     rights: 'review-required',
     credit: 'Bảo tàng Lịch sử quốc gia (S04)',
@@ -166,7 +172,7 @@ export const HISTORICAL_IMAGES: HistoricalImage[] = [
     alt: 'Thiết giáp hạm Schleswig-Holstein nã pháo vào Westerplatte tháng 9/1939',
     kind: 'archive',
     rights: 'verified',
-    credit: 'Wikimedia Commons · Public Domain (S03)',
+    credit: 'Không rõ tác giả · Apoloniusz Zawilski, Bitwy Polskiego Września · Commons ghi phạm vi công cộng tại Ba Lan và Hoa Kỳ',
   },
   {
     id: 'france-1940',
@@ -178,7 +184,7 @@ export const HISTORICAL_IMAGES: HistoricalImage[] = [
     alt: 'Quân đội Đức tiến vào Paris tháng 6/1940 gần Khải Hoàn Môn',
     kind: 'archive',
     rights: 'verified',
-    credit: 'Bundesarchiv / Wikimedia Commons · CC BY-SA 3.0 de (S03)',
+    credit: 'Bundesarchiv, Bild 101I-126-0350-26A / Fremke, Heinz / CC BY-SA 3.0 DE · Bản Commons đã cắt và chỉnh tông, tương phản',
   },
   {
     id: 'nguyen-van-cu',
@@ -186,11 +192,11 @@ export const HISTORICAL_IMAGES: HistoricalImage[] = [
     sourceUrl:
       'https://commons.wikimedia.org/wiki/File:Nguy%E1%BB%85n_V%C4%83n_C%E1%BB%AB.jpg',
     caption:
-      'Tổng Bí thư Nguyễn Văn Cừ (1912–1941) — người chủ trì Hội nghị Trung ương VI (6–9/11/1939) tại Bà Điểm, Hóc Môn, Gia Định.',
-    alt: 'Chân dung Tổng Bí thư Nguyễn Văn Cừ (ảnh tư liệu năm 1939)',
+      'Chân dung Tổng Bí thư Nguyễn Văn Cừ (1912–1941), người chủ trì Hội nghị Trung ương VI (6–9/11/1939) tại Bà Điểm. Nguồn không xác nhận ngày chụp cụ thể.',
+    alt: 'Chân dung Tổng Bí thư Nguyễn Văn Cừ',
     kind: 'archive',
     rights: 'verified',
-    credit: 'Wikimedia Commons · Public Domain (S01)',
+    credit: 'Không rõ tác giả · Tư liệu Bảo tàng Lịch sử quốc gia · Commons ghi phạm vi công cộng tại Việt Nam và Hoa Kỳ',
   },
   {
     id: 'ww2-context',
@@ -202,67 +208,60 @@ export const HISTORICAL_IMAGES: HistoricalImage[] = [
     alt: 'Quân đội Nhật Bản tiến vào Đồng Đăng, Đông Dương tháng 9/1940',
     kind: 'archive',
     rights: 'verified',
-    credit: 'Wikimedia Commons · Tư liệu 1940 (S03)',
+    credit: 'Lục quân Đế quốc Nhật Bản (theo Commons) · Commons ghi phạm vi công cộng tại Nhật Bản và Hoa Kỳ',
   },
   {
     id: 'army-1944',
     src: '/assets/history/army-1944.jpg',
-    sourceUrl:
-      'https://commons.wikimedia.org/wiki/File:Vo_Nguyen_Giap,_Vietminh_forces,_1944.jpg',
-    caption:
-      'Võ Nguyên Giáp cùng các chiến sĩ Việt Nam Tuyên truyền Giải phóng quân tại chiến khu Việt Bắc (1944).',
-    alt: 'Võ Nguyên Giáp và lực lượng Việt Minh năm 1944',
+    sourceUrl: GIAI_PHONG_QUAN_PHOTO_SOURCE,
+    caption: GIAI_PHONG_QUAN_PHOTO_CAPTION,
+    alt: 'Võ Nguyên Giáp cùng Việt Nam Giải phóng quân tại lễ xuất phát ở Tân Trào',
     kind: 'archive',
-    rights: 'verified',
-    credit: 'Wikimedia Commons · Tư liệu 1944 (S06)',
+    rights: 'review-required',
+    credit: 'Hoàng Văn Đức (theo bài khảo cứu của Khải Mông) · Quyền tái sử dụng chưa xác minh',
   },
   {
     id: 'bacson-1940',
     src: '/assets/history/bacson-1940.png',
-    sourceUrl:
-      'https://docs.google.com/document/d/15RQFiSRvN0Z7oCFTTSj5FEw4S-WZeoH0dz_4BjsbG6c/edit?usp=sharing',
+    sourceUrl: HANDOUT_SOURCE,
     caption:
-      'Khởi nghĩa Bắc Sơn (27/9/1940) — Đội du kích Bắc Sơn, hạt nhân lực lượng vũ trang cách mạng.',
-    alt: 'Đội du kích Bắc Sơn trong cuộc khởi nghĩa ngày 27/9/1940',
-    kind: 'archive',
-    rights: 'verified',
-    credit: 'Nguồn tư liệu Doc 01 · Lịch sử Đảng Cộng sản Việt Nam',
+      'Lược đồ minh họa Khởi nghĩa Bắc Sơn (27/9/1940), không phải ảnh chụp hay bản đồ địa giới hiện hành.',
+    alt: 'Lược đồ Khởi nghĩa Bắc Sơn, có chú giải và các địa danh như Mỏ Nhài và Khuổi Nọi',
+    kind: 'diagram',
+    rights: 'review-required',
+    credit: 'Bản trong Doc 01 · Chưa xác minh tác giả, bản gốc và quyền tái sử dụng',
   },
   {
     id: 'namky-1940',
     src: '/assets/history/namky-1940.png',
-    sourceUrl:
-      'https://docs.google.com/document/d/15RQFiSRvN0Z7oCFTTSj5FEw4S-WZeoH0dz_4BjsbG6c/edit?usp=sharing',
+    sourceUrl: HANDOUT_SOURCE,
     caption:
-      'Khởi nghĩa Nam Kỳ (23/11/1940) — Tinh thần đấu tranh của nhân dân Nam Bộ và sự xuất hiện của lá cờ đỏ sao vàng.',
-    alt: 'Khởi nghĩa Nam Kỳ ngày 23/11/1940 gắn với lá cờ đỏ sao vàng',
-    kind: 'archive',
-    rights: 'verified',
-    credit: 'Nguồn tư liệu Doc 01 · Lịch sử Đảng Cộng sản Việt Nam',
+      'Tranh minh họa Khởi nghĩa Nam Kỳ (23/11/1940), không phải ảnh chụp tại cuộc khởi nghĩa.',
+    alt: 'Tranh đen trắng minh họa người tham gia Khởi nghĩa Nam Kỳ cùng những lá cờ',
+    kind: 'illustration',
+    rights: 'review-required',
+    credit: 'Bản trong Doc 01 · Chưa xác minh họa sĩ, bản gốc và quyền tái sử dụng',
   },
   {
     id: 'doluong-1941',
     src: '/assets/history/doluong-1941.png',
-    sourceUrl:
-      'https://docs.google.com/document/d/15RQFiSRvN0Z7oCFTTSj5FEw4S-WZeoH0dz_4BjsbG6c/edit?usp=sharing',
+    sourceUrl: HANDOUT_SOURCE,
     caption:
-      'Binh biến Đô Lương (13/1/1941) do Đội Cung lãnh đạo tại Nghệ An — tinh thần phản kháng trong binh lính thuộc địa.',
-    alt: 'Binh biến Đô Lương ngày 13/1/1941 do Đội Cung lãnh đạo',
+      'Ảnh dùng để minh họa Binh biến Đô Lương (13/1/1941); chưa xác minh danh tính người trong ảnh hoặc ngày chụp.',
+    alt: 'Ảnh đen trắng một nhóm người mặc quân phục, dùng minh họa Binh biến Đô Lương',
     kind: 'archive',
-    rights: 'verified',
-    credit: 'Nguồn tư liệu Doc 01 · Bảo tàng Lịch sử quốc gia (S03)',
+    rights: 'review-required',
+    credit: 'Bản trong Doc 01 · Chưa xác minh nguồn ảnh gốc và quyền tái sử dụng',
   },
   {
     id: 'vnttgpq-doc1',
     src: '/assets/history/vnttgpq-doc1.png',
-    sourceUrl:
-      'https://docs.google.com/document/d/15RQFiSRvN0Z7oCFTTSj5FEw4S-WZeoH0dz_4BjsbG6c/edit?usp=sharing',
-    caption:
-      'Lễ thành lập Đội Việt Nam Tuyên truyền Giải phóng quân gồm 34 chiến sĩ tại rừng Trần Hưng Đạo (22/12/1944).',
-    alt: 'Lễ thành lập Đội Việt Nam Tuyên truyền Giải phóng quân ngày 22/12/1944',
+    sourceUrl: GIAI_PHONG_QUAN_PHOTO_SOURCE,
+    caption: GIAI_PHONG_QUAN_PHOTO_CAPTION,
+    alt: 'Việt Nam Giải phóng quân tại lễ xuất phát ở Tân Trào, ngày 16/8/1945',
     kind: 'archive',
-    rights: 'verified',
-    credit: 'Nguồn tư liệu Doc 01 · Báo Quân đội nhân dân (S06)',
+    rights: 'review-required',
+    credit: 'Hoàng Văn Đức (theo bài khảo cứu của Khải Mông) · Bản cắt trong Doc 01; quyền tái sử dụng chưa xác minh',
   },
   {
     id: 'declaration',
@@ -273,8 +272,18 @@ export const HISTORICAL_IMAGES: HistoricalImage[] = [
       'Chủ tịch Hồ Chí Minh đọc Tuyên ngôn Độc lập tại Quảng trường Ba Đình, Hà Nội ngày 02/09/1945.',
     alt: 'Chủ tịch Hồ Chí Minh đọc Tuyên ngôn Độc lập ngày 02/09/1945 tại Ba Đình',
     kind: 'archive',
+    rights: 'review-required',
+    credit: 'Commons ghi tác giả là Mặt trận Việt Minh, nguồn © VARCHIV; chưa xác minh quyền của người tải tệp',
+  },
+  {
+    id: 'vn-students',
+    src: '/assets/history/vn-students.jpg',
+    sourceUrl: 'https://commons.wikimedia.org/wiki/Category:Students_in_Vietnam',
+    caption: 'Thế hệ sinh viên Việt Nam chủ động rèn năng lực nội sinh trước thời cơ mới.',
+    alt: 'Sinh viên Việt Nam trong lễ tốt nghiệp, minh họa liên hệ thực tế',
+    kind: 'illustration',
     rights: 'verified',
-    credit: 'Wikimedia Commons · Tư liệu 02/09/1945 (S12)',
+    credit: 'Wikimedia Commons',
   },
 ];
 

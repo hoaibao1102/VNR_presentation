@@ -259,19 +259,19 @@ export const HISTORICAL_EVENTS: HistoricalEvent[] = [
   },
   {
     id: 'cuuquoc',
-    dateLabel: '02/1942',
+    dateLabel: '25/01/1942',
     sortOrder: 13,
     majorId: '1944',
     chapterId: 'c3',
     title: 'Báo Cứu quốc',
     bullets: [
-      'Cơ quan tuyên truyền của Tổng bộ Việt Minh ra đời tháng 2/1942.',
+      'Báo Cứu quốc, cơ quan tuyên truyền của Việt Minh, ra số đầu tiên ngày 25/01/1942.',
       'Góp phần phổ biến đường lối, giác ngộ và tập hợp quần chúng.',
     ],
     research:
       'Cùng với báo chí và truyền đơn cách mạng, các hội cứu quốc phát triển mạnh, đến cuối 1942 lan rộng trên chín châu Cao Bằng theo tư liệu Bảo tàng Lịch sử quốc gia.',
     significance: 'Minh họa cụ thể cho trụ cột xây dựng lực lượng chính trị.',
-    sourceIds: ['S04'],
+    sourceIds: ['S20', 'S04'],
     imageIds: ['cuuquoc'],
   },
   {
@@ -320,8 +320,8 @@ export const HISTORICAL_EVENTS: HistoricalEvent[] = [
       'Loại bỏ chính quyền thực dân Pháp để trực tiếp độc chiếm Đông Dương.',
     ],
     research:
-      'Trong bối cảnh chiến tranh Thái Bình Dương bất lợi, Nhật đảo chính Pháp nhằm loại trừ nguy cơ bị Pháp đánh sau lưng. Cuộc đảo chính tạo ra khủng hoảng chính trị sâu sắc, song điều kiện tổng khởi nghĩa toàn quốc lúc này chưa chín muồi.',
-    significance: 'Mở đầu tình thế tiền khởi nghĩa và cao trào kháng Nhật cứu nước.',
+      'Trong bối cảnh chiến tranh Thái Bình Dương bất lợi, Nhật đảo chính Pháp nhằm loại trừ nguy cơ bị Pháp đánh sau lưng. Bộ máy cai trị Pháp sụp đổ, gây khủng hoảng chính trị, nhưng quân Nhật vẫn còn khả năng kiểm soát và lực lượng cách mạng chưa sẵn sàng tổng khởi nghĩa trên cả nước.',
+    significance: 'Tạo tình thế tiền khởi nghĩa; Chỉ thị 12/3 xác định chủ trương hành động trong tình thế mới.',
     sourceIds: ['S09'],
     imageIds: ['hunger-leaflet'],
   },
@@ -334,10 +334,10 @@ export const HISTORICAL_EVENTS: HistoricalEvent[] = [
     title: 'Khởi nghĩa Ba Tơ',
     bullets: [
       'Nổ ra ngày 11/03/1945 tại Ba Tơ (Quảng Ngãi).',
-      'Ngày 14/03/1945 thành lập Đội du kích Ba Tơ.',
+      'Đội du kích Ba Tơ ra đời sau thắng lợi; làm lễ tuyên thệ ngày 14/03/1945.',
     ],
     research:
-      'Cùng với các cuộc khởi nghĩa từng phần ở thượng du và trung du Bắc Kỳ, khởi nghĩa Ba Tơ góp phần xây dựng lực lượng vũ trang tại miền Trung.',
+      'Ba Tơ nổ ra sau đảo chính Nhật – Pháp và trước khi Chỉ thị ngày 12/3 được ban hành. Thắng lợi ở Ba Tơ cùng với khởi nghĩa từng phần ở thượng du và trung du Bắc Kỳ góp phần mở rộng lực lượng vũ trang cách mạng.',
     significance: 'Thúc đẩy phong trào đấu tranh vũ trang cục bộ trong cao trào kháng Nhật.',
     sourceIds: ['S07'],
     imageIds: ['bato-august'],
@@ -354,7 +354,7 @@ export const HISTORICAL_EVENTS: HistoricalEvent[] = [
       'Xác định Nhật là kẻ thù cụ thể trước mắt; phát động cao trào kháng Nhật cứu nước.',
     ],
     research:
-      'Chỉ thị nhận định khủng hoảng chính trị đã xuất hiện nhưng điều kiện tổng khởi nghĩa chưa hoàn toàn chín muồi; gắn phong trào đấu tranh chính trị với khẩu hiệu phá kho thóc giải quyết nạn đói 1944–1945 ở Bắc Bộ và Bắc Trung Bộ.',
+      'Chỉ thị chuyển khẩu hiệu sang “đánh đuổi phát xít Nhật”. Vì điều kiện tổng khởi nghĩa chưa chín muồi, cao trào kháng Nhật là bước chuẩn bị: khởi nghĩa từng phần ở nơi đủ điều kiện và vận động phá kho thóc cứu đói để mở rộng lực lượng quần chúng.',
     significance: 'Kim chỉ nam trực tiếp dẫn dắt cao trào tiền khởi nghĩa trên cả nước.',
     sourceIds: ['S05', 'S09'],
     imageIds: ['hunger-leaflet'],
@@ -384,7 +384,7 @@ export const HISTORICAL_EVENTS: HistoricalEvent[] = [
     chapterId: 'c4',
     title: 'Việt Nam Giải phóng quân',
     bullets: [
-      'Thống nhất các lực lượng vũ trang thành Việt Nam Giải phóng quân ngày 15/05/1945.',
+      'Hợp nhất Cứu quốc quân và Đội Việt Nam Tuyên truyền Giải phóng quân thành Việt Nam Giải phóng quân ngày 15/05/1945.',
       'Tăng cường sức mạnh chỉ huy tập trung cho các chiến khu.',
     ],
     research:
@@ -401,7 +401,7 @@ export const HISTORICAL_EVENTS: HistoricalEvent[] = [
     chapterId: 'c4',
     title: 'Khu giải phóng Việt Bắc',
     bullets: [
-      'Thành lập ngày 04/06/1945 gồm 6 tỉnh chủ yếu ở Việt Bắc, Tân Trào là trung tâm.',
+      'Thành lập ngày 04/06/1945 trên địa bàn chủ yếu thuộc sáu tỉnh Việt Bắc và vùng lân cận; Tân Trào là trung tâm.',
       'Hình ảnh thu nhỏ của nước Việt Nam mới.',
     ],
     research:
@@ -418,12 +418,12 @@ export const HISTORICAL_EVENTS: HistoricalEvent[] = [
     chapterId: 'c5',
     title: 'Quân lệnh số 1',
     bullets: [
-      'Thành lập Ủy ban Khởi nghĩa toàn quốc và ban hành Quân lệnh số 1.',
-      'Phát lệnh Tổng khởi nghĩa trên toàn quốc.',
+      'Đêm 13/8, Ủy ban Khởi nghĩa toàn quốc ban hành Quân lệnh số 1, phát lệnh Tổng khởi nghĩa.',
+      'Quân lệnh được ban hành khi có tin Nhật sắp đầu hàng, trước buổi phát thanh của Nhật hoàng ngày 15/8.',
     ],
     research:
-      'Ngay khi có tin Nhật sắp đầu hàng sau các biến cố 6/8 (Hiroshima) và 9/8 (Liên Xô tiến công Mãn Châu, Nagasaki), Trung ương lập tức phát Quân lệnh số 1 để nắm bắt thời cơ.',
-    significance: 'Chuyển thời cơ lịch sử thành hành động quân sự – chính trị có tổ chức.',
+      'Trung ương Đảng và Tổng bộ Việt Minh thành lập Ủy ban Khởi nghĩa toàn quốc. Khi có tin Nhật sắp đầu hàng, Ủy ban chủ động phát lệnh trước khi việc Nhật đầu hàng được Nhật hoàng công bố qua phát thanh.',
+    significance: 'Phát lệnh hành động trên cả nước để chủ động nắm thời cơ.',
     sourceIds: ['S16', 'S17'],
     imageIds: ['order-one'],
   },
@@ -435,7 +435,7 @@ export const HISTORICAL_EVENTS: HistoricalEvent[] = [
     chapterId: 'c5',
     title: 'Hội nghị toàn quốc của Đảng',
     bullets: [
-      'Họp tại Tân Trào ngày 14–15/8 theo giáo trình, tr. 111–112.',
+      'Họp tại Tân Trào ngày 14–15/8 (S16, tr. 111–112; nghị quyết trong S17).',
       'Đề ra ba nguyên tắc hành động: tập trung, thống nhất, kịp thời.',
     ],
     research:
@@ -452,11 +452,11 @@ export const HISTORICAL_EVENTS: HistoricalEvent[] = [
     chapterId: 'c5',
     title: 'Nhật công bố chấp nhận đầu hàng',
     bullets: [
-      'Ngày 15/08/1945, Nhật hoàng công bố chấp nhận đầu hàng Đồng minh.',
+      'Ngày 15/08/1945, Nhật hoàng công bố chấp nhận đầu hàng Đồng minh qua phát thanh.',
       'Cần phân biệt với ngày ký văn kiện đầu hàng chính thức 02/09/1945.',
     ],
     research:
-      'Quân Nhật ở Đông Dương mất tinh thần chiến đấu, chính quyền Trần Trọng Kim hoang mang rệu rã, tạo khoảng trống quyền lực quý giá trước khi quân Đồng minh tiến vào.',
+      'Ngày 14/8, Chính phủ Nhật thông báo với Đồng minh việc chấp nhận các điều khoản Potsdam; ngày 15/8 là mốc phát thanh công khai của Nhật hoàng. Quân Nhật ở Đông Dương hoang mang, chính quyền Trần Trọng Kim mất chỗ dựa, trong khi quân Đồng minh chưa vào Đông Dương giải giáp. Quân Nhật không lập tức biến mất hay mất hết khả năng chống trả.',
     significance: 'Điều kiện khách quan thuận lợi nhất của thời cơ Cách mạng Tháng Tám.',
     sourceIds: ['S03', 'S11'],
     imageIds: [],
@@ -470,12 +470,12 @@ export const HISTORICAL_EVENTS: HistoricalEvent[] = [
     title: 'Quốc dân Đại hội Tân Trào',
     bullets: [
       'Khai mạc ngày 16/8 tại đình Tân Trào, tán thành chủ trương Tổng khởi nghĩa của Đảng.',
-      'Thông qua Mười chính sách Việt Minh; bầu Ủy ban Dân tộc Giải phóng do Hồ Chí Minh làm Chủ tịch.',
+      'Thông qua mười chính sách Việt Minh; bầu Ủy ban Dân tộc Giải phóng Việt Nam do Hồ Chí Minh làm Chủ tịch.',
     ],
     research:
       'Đại hội quy tụ đại biểu các tầng lớp, đảng phái, dân tộc, tôn giáo trong cả nước và kiều bào, thể hiện sự đồng thuận dân tộc cao độ.',
     significance: 'Biểu tượng đoàn kết toàn dân và chuẩn bị chính quyền lâm thời.',
-    sourceIds: ['S08'],
+    sourceIds: ['S08', 'S16'],
     imageIds: ['tantrao-site'],
   },
   {
@@ -492,7 +492,7 @@ export const HISTORICAL_EVENTS: HistoricalEvent[] = [
     research:
       'Thắng lợi sớm ở 4 tỉnh lỵ cổ vũ mạnh mẽ khí thế tiến công của nhân dân tại các đô thị lớn.',
     significance: 'Mở màn thắng lợi dây chuyền trên quy mô tỉnh.',
-    sourceIds: ['S07', 'S08'],
+    sourceIds: ['S07', 'S16'],
     imageIds: [],
   },
   {
@@ -555,12 +555,12 @@ export const HISTORICAL_EVENTS: HistoricalEvent[] = [
     title: 'Tổng khởi nghĩa cơ bản thắng lợi',
     bullets: [
       'Đến ngày 28/08/1945, Tổng khởi nghĩa cơ bản thắng lợi trên phạm vi cả nước.',
-      'Ngày 28/8, Chính phủ Lâm thời công bố thành phần sau khi cải tổ Ủy ban Dân tộc Giải phóng Việt Nam.',
+      'Ngày 28/8, danh sách Chính phủ Lâm thời được chính thức công bố tại Hà Nội.',
     ],
     research:
-      'Một số địa phương vùng sâu, hải đảo hoàn tất giành chính quyền ngay sau đó; tốc độ nhanh gọn hạn chế tối đa đổ máu.',
+      'Theo S16, tr. 116: cuộc họp cải tổ Ủy ban Dân tộc Giải phóng Việt Nam thành Chính phủ Lâm thời diễn ra ngày 27/8; danh sách Chính phủ công bố ngày 28/8. Tuyên cáo của Chính phủ mang ngày 28/8 (S18); Chính phủ ra mắt quốc dân tại Ba Đình ngày 2/9.',
     significance: 'Chứng minh sức mạnh tổng hợp của thời cơ và sự chuẩn bị chu đáo.',
-    sourceIds: ['S16', 'S18'],
+    sourceIds: ['S16', 'S17', 'S18'],
     imageIds: [],
   },
   {
@@ -571,13 +571,13 @@ export const HISTORICAL_EVENTS: HistoricalEvent[] = [
     chapterId: 'c5',
     title: 'Bảo Đại thoái vị',
     bullets: [
-      'Chiều 30/08/1945 tại Ngọ Môn (Huế), vua Bảo Đại đọc chiếu thoái vị, trao ấn kiếm cho đại diện Chính phủ lâm thời.',
-      'Chấm dứt vĩnh viễn chế độ quân chủ phong kiến ở Việt Nam.',
+      'Chiều 30/08/1945, Bảo Đại làm lễ thoái vị tại Ngọ Môn (Huế) và trao ấn kiếm cho đại diện Chính phủ Lâm thời.',
+      'Đánh dấu sự chấm dứt của chế độ quân chủ ở Việt Nam.',
     ],
     research:
-      'Câu nói nổi tiếng “Thà làm dân một nước tự do còn hơn làm vua một nước nô lệ” đánh dấu sự chuyển giao hòa bình về mặt thể chế.',
+      'Ngày 30/8 là mốc làm lễ và trao ấn kiếm; không đồng nhất với ngày ghi trên tuyên cáo hoặc chiếu thoái vị.',
     significance: 'Mở đường cho sự ra đời của chính thể Dân chủ Cộng hòa.',
-    sourceIds: ['S07'],
+    sourceIds: ['S16', 'S17'],
     imageIds: [],
   },
   {
@@ -594,7 +594,7 @@ export const HISTORICAL_EVENTS: HistoricalEvent[] = [
     research:
       'Bản Tuyên ngôn khẳng định quyền bình đẳng, quyền tự do của dân tộc Việt Nam trước thế giới. Lưu ý: tuyên bố độc lập mở ra kỷ nguyên mới nhưng đất nước sau 2/9 vẫn đối mặt nhiều thách thức, gồm nguy cơ thực dân Pháp quay lại xâm lược.',
     significance: 'Đỉnh cao thắng lợi của hành trình 1939–1945, mở ra kỷ nguyên độc lập dân tộc.',
-    sourceIds: ['S08', 'S12', 'S13'],
+    sourceIds: ['S12', 'S17', 'S18'],
     imageIds: ['declaration'],
   },
 ];

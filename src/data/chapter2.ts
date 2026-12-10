@@ -22,10 +22,10 @@ export const CHAPTER_2_TOPICS = {
       ['Tạm gác khẩu hiệu cách mạng ruộng đất triệt để', 'Tạm gác không phải từ bỏ. Đổi ưu tiên để tránh phân tán và tập hợp cả địa chủ yêu nước.'],
       ['Giải quyết vấn đề dân tộc trong từng nước Đông Dương', 'Việt Nam, Lào, Campuchia: quyền dân tộc tự quyết, tổ chức lực lượng theo hoàn cảnh.'],
       ['Thành lập Mặt trận Việt Minh', 'Tập hợp đông đảo lực lượng yêu nước thành khối đoàn kết dân tộc.'],
-      ['Chuẩn bị khởi nghĩa vũ trang', 'Xây dựng lực lượng và chuẩn bị điều kiện → khởi nghĩa giành chính quyền khi có thời cơ.'],
+      ['Chuẩn bị khởi nghĩa vũ trang', 'Nhiệm vụ trung tâm; dự kiến từ khởi nghĩa từng phần tiến lên tổng khởi nghĩa khi có thời cơ.'],
       ['Thành lập nhà nước dân chủ cộng hòa', 'Định hướng mô hình nhà nước sau khi cách mạng giành thắng lợi.'],
     ],
-    takeaway: 'Hoàn chỉnh chuyển hướng từ 1939: mục tiêu, cách đấu tranh, tổ chức lực lượng.',
+    takeaway: 'Hoàn chỉnh chuyển hướng từ 1939: ưu tiên giải phóng dân tộc, xác định phương thức đấu tranh và tổ chức lực lượng.',
   },
   vietMinh: {
     label: 'Việt Minh',

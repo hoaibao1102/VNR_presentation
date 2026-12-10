@@ -1,3 +1,5 @@
+import { useState } from 'react';
+
 export type RebusId =
   | 'ao-dai'
   | 'bao-thuc'
@@ -55,7 +57,7 @@ const REBUS_IMAGES: Record<RebusId, RebusPair> = {
     leftSrc: '/assets/rebus/mat-ong.jpg',
     leftAlt: 'Hũ mật ong vàng óng',
     rightSrc: '/assets/rebus/ngua.jpg',
-    rightAlt: 'Con ngựa (Mã)',
+    rightAlt: 'Tượng một con ngựa',
   },
   'dong-ho': {
     leftSrc: '/assets/rebus/dong-tien.jpg',
@@ -83,6 +85,23 @@ const REBUS_IMAGES: Record<RebusId, RebusPair> = {
   },
 };
 
+function RebusImage({ src, alt, className }: { src?: string; alt: string; className: string }) {
+  const [failed, setFailed] = useState(false);
+
+  if (!src || failed) {
+    return <span className="p-3 text-center text-sm font-medium text-[#D8B779]">{alt}</span>;
+  }
+
+  return (
+    <img
+      src={`${import.meta.env.BASE_URL}${src.replace(/^\//, '')}`}
+      alt={alt}
+      className={className}
+      onError={() => setFailed(true)}
+    />
+  );
+}
+
 export function RebusIllustration({ id }: { id: RebusId }) {
   const pair = REBUS_IMAGES[id];
 
@@ -91,6 +110,7 @@ export function RebusIllustration({ id }: { id: RebusId }) {
       <div className="flex h-60 flex-1 items-center justify-center overflow-hidden rounded-xl border-2 border-[#D8B779]/60 bg-[#24211C] p-1.5 shadow-lg sm:h-72 lg:h-[340px]">
         {pair.leftCalendar ? (
           <div
+            role="img"
             aria-label={pair.leftAlt}
             className="flex h-full w-full flex-col overflow-hidden rounded-lg border-2 border-[#1A1916] bg-[#EFE5CF] text-[#1A1916]"
           >
@@ -107,7 +127,8 @@ export function RebusIllustration({ id }: { id: RebusId }) {
             </div>
           </div>
         ) : (
-          <img
+          <RebusImage
+            key={pair.leftSrc}
             src={pair.leftSrc}
             alt={pair.leftAlt}
             className="h-full w-full rounded-lg object-cover"
@@ -127,7 +148,8 @@ export function RebusIllustration({ id }: { id: RebusId }) {
           pair.rightContain ? 'bg-[#EFE5CF]' : 'bg-[#24211C]'
         }`}
       >
-        <img
+        <RebusImage
+          key={pair.rightSrc}
           src={pair.rightSrc}
           alt={pair.rightAlt}
           className={`h-full w-full rounded-lg ${

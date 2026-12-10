@@ -5,7 +5,7 @@ if (typeof window !== 'undefined' && !window.matchMedia) {
   Object.defineProperty(window, 'matchMedia', {
     writable: true,
     value: (query: string) => ({
-      matches: false,
+      matches: query === '(prefers-reduced-motion)',
       media: query,
       onchange: null,
       addListener: () => {},
@@ -16,3 +16,6 @@ if (typeof window !== 'undefined' && !window.matchMedia) {
     }),
   });
 }
+
+// Confetti is visual only, and jsdom has no canvas rendering engine.
+vi.mock('canvas-confetti', () => ({ default: vi.fn() }));

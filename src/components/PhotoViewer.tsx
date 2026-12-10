@@ -1,8 +1,9 @@
-import { useEffect, useRef, useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import { useEffect, useState } from 'react';
 import { ExternalLink, Maximize2, X, ImageOff } from 'lucide-react';
 import { IMAGES_MAP } from '../data/images';
 import { BuiltInSvgDiagram } from './HistoricalDiagrams';
+import { ModalLayer } from './ModalLayer';
+import { ArchiveImage } from './ArchiveImage';
 import type { HistoricalImage } from '../types/presentation';
 
 interface PhotoViewerProps {
@@ -19,25 +20,10 @@ export function PhotoViewer({
   const [pageIndex, setPageIndex] = useState(0);
   const [zoomImg, setZoomImg] = useState<HistoricalImage | null>(null);
   const [loadFailed, setLoadFailed] = useState<Record<string, boolean>>({});
-  const prefersReducedMotion = useReducedMotion();
-  const closeBtnRef = useRef<HTMLButtonElement>(null);
-
   useEffect(() => {
     setPageIndex(0);
+    setZoomImg(null);
   }, [imageIds.join(',')]);
-
-  useEffect(() => {
-    if (!zoomImg) return;
-    closeBtnRef.current?.focus();
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        e.stopPropagation();
-        setZoomImg(null);
-      }
-    };
-    window.addEventListener('keydown', onKeyDown, true);
-    return () => window.removeEventListener('keydown', onKeyDown, true);
-  }, [zoomImg]);
 
   if (imageIds.length === 0) {
     return null;
@@ -174,19 +160,8 @@ export function PhotoViewer({
       </div>
 
       {/* Zoom Dialog with focus trap / Escape close */}
-      <AnimatePresence>
         {zoomImg && zoomImg.src && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: prefersReducedMotion ? 0.05 : 0.2 }}
-            role="dialog"
-            aria-modal="true"
-            aria-label={zoomImg.alt}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-[#171613]/92 p-4 md:p-8"
-            onClick={() => setZoomImg(null)}
-          >
+          <ModalLayer label={zoomImg.alt} onClose={() => setZoomImg(null)}>
             <div
               className="relative flex max-h-[92vh] max-w-5xl flex-col overflow-hidden rounded-xl border border-[#D8B779]/50 bg-[#24211C] p-4 shadow-2xl"
               onClick={(e) => e.stopPropagation()}
@@ -196,7 +171,6 @@ export function PhotoViewer({
                   {zoomImg.credit}
                 </span>
                 <button
-                  ref={closeBtnRef}
                   type="button"
                   onClick={() => setZoomImg(null)}
                   aria-label="Đóng hộp thoại phóng to"
@@ -207,7 +181,7 @@ export function PhotoViewer({
                 </button>
               </div>
               <div className="flex min-h-0 flex-1 items-center justify-center overflow-auto rounded-lg bg-[#171613] p-2">
-                <img
+                <ArchiveImage
                   src={zoomImg.src}
                   alt={zoomImg.alt}
                   className="max-h-[72vh] max-w-full object-contain"
@@ -225,9 +199,8 @@ export function PhotoViewer({
                 </a>
               </div>
             </div>
-          </motion.div>
+          </ModalLayer>
         )}
-      </AnimatePresence>
     </div>
   );
 }

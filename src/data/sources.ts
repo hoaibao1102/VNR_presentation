@@ -94,6 +94,16 @@ export const SOURCES: SourceRef[] = [
     label: 'Cách mạng tháng Tám và sự ra đời của Chính phủ Lâm thời, Trung tâm Lưu trữ quốc gia III',
     url: 'https://luutru.gov.vn/cong-bo-gioi-thieu-tai-lieu/cach-mang-thang-tam-va-su-ra-doi-cua-chinh-phu-lam-thoi-qua-mot-so-tu-lieu-tai-lieu-luu-tru-tiep-theo.htm',
   },
+  {
+    id: 'S19',
+    label: 'Bình dân học vụ số: Giáo dục kỹ năng số cho HSSV, Cổng Thông tin điện tử Chính phủ (01/05/2025)',
+    url: 'https://xaydungchinhsach.chinhphu.vn/binh-dan-hoc-vu-so-giao-duc-ky-nang-so-cho-hssv-pho-cap-ky-nang-so-cho-nguoi-lao-dong-nguoi-dan-119250501085012695.htm',
+  },
+  {
+    id: 'S20',
+    label: 'Báo Cứu Quốc (1942–1945) và chính sách đại đoàn kết dân tộc, Bảo tàng Lịch sử quốc gia',
+    url: 'https://baotanglichsu.vn/vi/Articles/3097/71676/bao-cuu-quoc-1942-1945-voi-chinh-sach-djai-djoan-ket-dan-toc-cua-mat-tran-viet-minh-trong-cach-mang-thang-tam-nam-1945.html',
+  },
 ];
 
 export const SOURCES_MAP: Record<string, SourceRef> = Object.fromEntries(

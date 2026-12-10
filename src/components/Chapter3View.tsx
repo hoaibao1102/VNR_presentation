@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
 import {
   ExternalLink,
@@ -15,6 +15,8 @@ import {
 import { IMAGES_MAP } from '../data/images';
 import { SOURCES_MAP } from '../data/sources';
 import type { HistoricalImage, PresentationMode } from '../types/presentation';
+import { ModalLayer } from './ModalLayer';
+import { ArchiveImage } from './ArchiveImage';
 
 interface Chapter3ViewProps {
   slideIndex: number;
@@ -51,6 +53,7 @@ export function Chapter3View({
   const prefersReducedMotion = useReducedMotion();
   const [zoomImage, setZoomImage] = useState<HistoricalImage | null>(null);
   const [activeResearchTab, setActiveResearchTab] = useState<'A' | 'B' | 'C'>('B');
+  useEffect(() => setZoomImage(null), [slideIndex, mode]);
 
   const currentSlideInfo = C3_SLIDES[slideIndex] ?? C3_SLIDES[0];
 
@@ -179,7 +182,7 @@ export function Chapter3View({
                       : 'bg-[#F7F0DF] text-[#1A1916] border border-[#1A1916]/30'
                       }`}
                   >
-                    Phần B: Kịch bản 8 phút
+                    Phần B: Kịch bản 3:20 / 5:00
                   </button>
                   <button
                     type="button"
@@ -203,15 +206,8 @@ export function Chapter3View({
       </div>
 
       {/* IMAGE ZOOM LIGHTBOX MODAL */}
-      <AnimatePresence>
         {zoomImage && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-4 backdrop-blur-sm"
-            onClick={() => setZoomImage(null)}
-          >
+          <ModalLayer label={zoomImage.alt} onClose={() => setZoomImage(null)}>
             <motion.div
               initial={{ scale: 0.95, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
@@ -221,7 +217,7 @@ export function Chapter3View({
             >
               <div className="flex items-center justify-between pb-3">
                 <span className="font-serif-heading text-sm font-semibold text-[#D8B779]">
-                  Chi tiết tư liệu lịch sử xác thực
+                  Chi tiết tư liệu lịch sử
                 </span>
                 <button
                   type="button"
@@ -233,7 +229,7 @@ export function Chapter3View({
                 </button>
               </div>
               <div className="flex min-h-0 flex-1 items-center justify-center overflow-hidden bg-black/50">
-                <img
+                <ArchiveImage
                   src={zoomImage.src}
                   alt={zoomImage.alt}
                   className="max-h-[68vh] w-auto object-contain"
@@ -243,13 +239,12 @@ export function Chapter3View({
                 <p className="font-medium text-[#F2E4C9]">{zoomImage.caption}</p>
                 <div className="mt-1 flex flex-wrap items-center justify-between gap-2 text-[#BFB299]">
                   <span>Nguồn: {zoomImage.credit}</span>
-                  <span className="font-mono text-[#D8B779]">Trạng thái: Đã kiểm chứng (Verified)</span>
+                  {zoomImage.sourceUrl && <a className="text-[#D8B779] underline" href={zoomImage.sourceUrl} target="_blank" rel="noreferrer">Xem nguồn gốc</a>}
                 </div>
               </div>
             </motion.div>
-          </motion.div>
+          </ModalLayer>
         )}
-      </AnimatePresence>
     </section>
   );
 }
@@ -336,7 +331,7 @@ function SlideOneEvents({ onZoom }: { onZoom: (img: HistoricalImage) => void }) 
               {/* Authentic Source Image with Zoom */}
               {img && (
                 <div className="group relative my-2 flex min-h-[190px] flex-1 w-full overflow-hidden rounded-lg border border-[#1A1916]/20 bg-[#171613]">
-                  <img
+                  <ArchiveImage
                     src={img.src}
                     alt={img.alt}
                     className={`h-full w-full transition duration-200 group-hover:scale-105 ${
@@ -353,7 +348,7 @@ function SlideOneEvents({ onZoom }: { onZoom: (img: HistoricalImage) => void }) 
                     <Maximize2 className="h-3.5 w-3.5" />
                   </button>
                   <div className="absolute left-1.5 top-1.5 rounded bg-black/70 px-1.5 py-0.5 text-[9px] font-mono text-[#D8B779]">
-                    Ảnh tư liệu gốc (Doc 01)
+                    {img.kind === 'diagram' ? 'Lược đồ minh họa' : img.kind === 'illustration' ? 'Tranh minh họa' : 'Ảnh minh họa · chưa xác minh'}
                   </div>
                 </div>
               )}
@@ -438,7 +433,7 @@ function SlideTwoPillars({ onZoom }: { onZoom: (img: HistoricalImage) => void })
               <li className="flex items-start gap-1.5">
                 <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#A83B32]" />
                 <span>
-                  Tuyên truyền qua <strong>Báo Cứu quốc</strong> (02/1942), lan tỏa mạnh mẽ từ Cao Bằng ra cả nước.
+                  Tuyên truyền qua <strong>Báo Cứu quốc</strong>, cơ quan của Tổng bộ Việt Minh (số đầu 25/01/1942).
                 </span>
               </li>
             </ul>
@@ -449,7 +444,7 @@ function SlideTwoPillars({ onZoom }: { onZoom: (img: HistoricalImage) => void })
               className="group relative my-2 flex min-h-[160px] flex-1 cursor-pointer items-center justify-center overflow-hidden rounded-lg border border-[#1A1916]/20 bg-[#171613]"
               onClick={() => onZoom(cuuQuocImg)}
             >
-              <img
+              <ArchiveImage
                 src={cuuQuocImg.src}
                 alt={cuuQuocImg.alt}
                 className="h-full w-full object-contain p-1 transition duration-200 group-hover:scale-105"
@@ -482,13 +477,13 @@ function SlideTwoPillars({ onZoom }: { onZoom: (img: HistoricalImage) => void })
               <li className="flex items-start gap-1.5">
                 <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#A83B32]" />
                 <span>
-                  Phát triển từ <strong>Du kích Bắc Sơn</strong> thành <strong>Cứu quốc quân</strong> (1941) qua ba trung đội cứu quốc.
+                  <strong>Nhánh Bắc Sơn:</strong> từ du kích Bắc Sơn (1940) phát triển thành <strong>Cứu quốc quân</strong> (từ 1941).
                 </span>
               </li>
               <li className="flex items-start gap-1.5">
                 <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#A83B32]" />
                 <span>
-                  Thành lập các đội tự vệ, du kích địa phương bảo vệ cơ sở cách mạng và phong trào quần chúng.
+                  <strong>Nhánh Cao Bằng:</strong> thành lập <strong>Đội Việt Nam Tuyên truyền Giải phóng quân</strong> (22/12/1944).
                 </span>
               </li>
               <li className="flex items-start gap-1.5">
@@ -501,9 +496,9 @@ function SlideTwoPillars({ onZoom }: { onZoom: (img: HistoricalImage) => void })
           </div>
 
           <div className="my-2 rounded-lg border border-[#1A1916]/15 bg-[#E4D6B8] p-2.5 text-xs">
-            <span className="font-bold text-[#A83B32]">Nấc thang phát triển: </span>
+            <span className="font-bold text-[#A83B32]">Hợp nhất ngày 15/5/1945: </span>
             <span className="text-[#3A352D]">
-              Du kích Bắc Sơn (1940) ➔ Cứu quốc quân (1941) ➔ Đội VNTTGPQ (1944).
+              Cứu quốc quân và Đội VNTTGPQ hợp nhất thành Việt Nam Giải phóng quân.
             </span>
           </div>
 
@@ -590,13 +585,13 @@ function SlideThreeArmy({ onZoom }: { onZoom: (img: HistoricalImage) => void }) 
       {/* Slide Header */}
       <div className="shrink-0 space-y-1">
         <div className="inline-block rounded-md bg-[#A83B32]/10 px-2.5 py-0.5 text-xs font-bold text-[#A83B32]">
-          Đỉnh cao chuẩn bị thực lực (22/12/1944)
+          Dấu mốc xây dựng lực lượng vũ trang (22/12/1944)
         </div>
         <h2 className="font-serif-heading text-2xl font-black uppercase tracking-tight text-[#1A1916] sm:text-3xl lg:text-[32px]">
           Thành lập Đội Việt Nam Tuyên truyền Giải phóng quân
         </h2>
         <p className="text-xs font-medium text-[#524838] sm:text-sm">
-          Bước phát triển của quân đội chủ lực và hoàn tất chuẩn bị thực lực cho Tổng khởi nghĩa
+          Bước phát triển của lực lượng vũ trang chủ lực, góp phần tạo nền tảng quan trọng cho Tổng khởi nghĩa.
         </p>
       </div>
 
@@ -630,7 +625,7 @@ function SlideThreeArmy({ onZoom }: { onZoom: (img: HistoricalImage) => void }) 
               className="group relative my-2 flex min-h-[210px] flex-1 cursor-pointer items-center justify-center overflow-hidden rounded-lg border border-[#1A1916]/20 bg-[#171613]"
               onClick={() => onZoom(armyImg)}
             >
-              <img
+              <ArchiveImage
                 src={armyImg.src}
                 alt={armyImg.alt}
                 className="h-full w-full object-cover object-[50%_30%] transition duration-200 group-hover:scale-105"
@@ -643,14 +638,20 @@ function SlideThreeArmy({ onZoom }: { onZoom: (img: HistoricalImage) => void }) 
                 }}
                 className="absolute bottom-1.5 right-1.5 flex h-6 w-6 items-center justify-center rounded bg-black/75 text-white opacity-0 transition group-hover:opacity-100"
                 title="Phóng to ảnh tư liệu"
-                aria-label="Phóng to ảnh Đội Việt Nam Tuyên truyền Giải phóng quân"
+                aria-label="Phóng to ảnh Việt Nam Giải phóng quân tại Tân Trào"
               >
                 <Maximize2 className="h-3.5 w-3.5" />
               </button>
               <div className="absolute left-1.5 top-1.5 rounded bg-black/75 px-1.5 py-0.5 text-[10px] font-mono text-[#D8B779]">
-                Ảnh tư liệu gốc (Doc 01)
+                Tân Trào · 16/8/1945
               </div>
             </div>
+          )}
+          {armyImg && (
+            <p className="mb-1 text-[11px] leading-snug text-[#524838]">
+              Ảnh lễ xuất phát của Việt Nam Giải phóng quân; không phải ảnh lễ thành lập Đội ngày 22/12/1944.{' '}
+              <a className="font-semibold underline" href={armyImg.sourceUrl} target="_blank" rel="noreferrer">Xem nguồn ảnh</a>
+            </p>
           )}
 
           {/* Historical Facts & Two First Victories */}
@@ -696,7 +697,7 @@ function SlideThreeArmy({ onZoom }: { onZoom: (img: HistoricalImage) => void }) 
               </div>
               <div className="flex items-start gap-2 rounded-md bg-[#EFE5CF] p-2">
                 <span className="font-bold text-[#A83B32]">3. Lực lượng vũ trang:</span>
-                <span className="text-[#3A352D]">Từ du kích địa phương đến Đội quân giải phóng chủ lực tập trung.</span>
+                <span className="text-[#3A352D]">Cứu quốc quân và Đội VNTTGPQ phát triển song song, hợp nhất thành Việt Nam Giải phóng quân (15/5/1945).</span>
               </div>
               <div className="flex items-start gap-2 rounded-md bg-[#EFE5CF] p-2">
                 <span className="font-bold text-[#A83B32]">4. Căn cứ địa & Điều kiện:</span>
@@ -742,7 +743,7 @@ function ResearchTabA() {
           1. Phạm vi và luận điểm trung tâm
         </h3>
         <p className="mt-1">
-          Bám sát Chương I, mục II.3, tiểu mục b của Giáo trình Lịch sử Đảng Cộng sản Việt Nam (Bộ GD&ĐT, NXB Chính trị quốc gia Sự thật, 2021). Trọng tâm là từ các cuộc nổi dậy năm 1940–1941 đến quá trình xây dựng thực lực trước ngày 9/3/1945.
+          Bám sát Chương I, mục II.3, tiểu mục b của Giáo trình Lịch sử Đảng Cộng sản Việt Nam (Bộ GD&ĐT, NXB Chính trị quốc gia Sự thật, 2021). Trọng tâm là từ các cuộc nổi dậy năm 1940–1941 đến quá trình xây dựng thực lực trước ngày 9/3/1945; mốc hợp nhất tháng 5/1945 cho thấy lực lượng tiếp tục phát triển.
         </p>
         <p className="mt-1 font-semibold text-[#A83B32]">
           Câu hỏi xuyên suốt: Cách mạng đã chuẩn bị những gì để giành chính quyền?
@@ -775,7 +776,7 @@ function ResearchTabA() {
           <strong>Lực lượng chính trị:</strong> Mặt trận Việt Minh tổ chức các hội Cứu quốc. Lực lượng chính trị là nền tảng, tạo khả năng huy động đông đảo nhân dân, gây sức ép toàn diện lên bộ máy cai trị.
         </p>
         <p className="mt-1">
-          <strong>Lực lượng vũ trang:</strong> Du kích Bắc Sơn ➔ Cứu quốc quân ➔ Đội VNTTGPQ (22/12/1944, 34 chiến sĩ). Lực lượng vũ trang là nòng cốt hỗ trợ cho phong trào chính trị quần chúng.
+          <strong>Lực lượng vũ trang:</strong> Nhánh Bắc Sơn – Võ Nhai phát triển từ du kích Bắc Sơn thành Cứu quốc quân; tại Cao Bằng, Đội Việt Nam Tuyên truyền Giải phóng quân ra đời ngày 22/12/1944 với 34 chiến sĩ. Hai lực lượng hợp nhất ngày 15/5/1945 thành Việt Nam Giải phóng quân. Quá trình xây dựng lực lượng vũ trang, cùng với lực lượng chính trị và căn cứ địa, tạo nền tảng quan trọng cho Tổng khởi nghĩa.
         </p>
         <p className="mt-1">
           <strong>Căn cứ địa:</strong> Bắc Sơn – Võ Nhai và Cao Bằng. Không gian an toàn duy trì và kết nối phong trào (tuyến Nam tiến cuối 1943). Lưu ý lịch sử: Khu giải phóng Việt Bắc đến 04/06/1945 mới thành lập.
@@ -789,30 +790,30 @@ function ResearchTabB() {
   return (
     <div className="space-y-3 text-xs leading-relaxed text-[#3A352D]">
       <div className="rounded-lg border border-[#1A1916]/20 bg-[#F7F0DF] p-3.5">
-        <div className="font-mono font-bold text-[#A83B32]">00:00–00:45 | Dẫn nhập (Slide 1)</div>
+        <div className="font-mono font-bold text-[#A83B32]">Slide 1 · Dẫn nhập</div>
         <p className="mt-1">
           “Tiếp nối phần của bạn Huy về Hội nghị Trung ương VIII và sự ra đời của Việt Minh, em xin trình bày quá trình biến chủ trương giải phóng dân tộc thành lực lượng thực tế. Câu hỏi đặt ra là: trước khi có thể giành chính quyền vào tháng Tám năm 1945, cách mạng đã chuẩn bị những gì? Để trả lời, em sẽ đi qua ba cuộc nổi dậy tiêu biểu, ba mặt chuẩn bị quan trọng và sự ra đời của Đội Việt Nam Tuyên truyền Giải phóng quân.”
         </p>
       </div>
 
       <div className="rounded-lg border border-[#1A1916]/20 bg-[#F7F0DF] p-3.5">
-        <div className="font-mono font-bold text-[#A83B32]">00:45–02:30 | Ba cuộc nổi dậy mở đầu (Slide 1)</div>
+        <div className="font-mono font-bold text-[#A83B32]">Slide 1 · Ba cuộc nổi dậy · 0:00–1:10 / 0:00–1:35</div>
         <p className="mt-1">
           “Tháng 9 năm 1940, Nhật tiến vào Đông Dương nhưng bộ máy cai trị của Pháp vẫn tồn tại. Trong bối cảnh đó, ngày 27/9/1940, khởi nghĩa Bắc Sơn nổ ra khi quân Pháp rút chạy. Dù bị đàn áp, du kích Bắc Sơn vẫn được duy trì và phát triển thành Cứu quốc quân. Ngày 23/11/1940, khởi nghĩa Nam Kỳ diễn ra rộng lớn, gắn với lá cờ đỏ sao vàng nhưng tổn thất nặng nề do thời cơ chưa chín muồi. Ngày 13/1/1941, binh biến Đô Lương do Đội Cung lãnh đạo thể hiện tinh thần phản kháng của binh lính người Việt. Cả ba chưa giành thắng lợi, nhưng đem lại kinh nghiệm vô giá về tổ chức và thời cơ.”
         </p>
       </div>
 
       <div className="rounded-lg border border-[#1A1916]/20 bg-[#F7F0DF] p-3.5">
-        <div className="font-mono font-bold text-[#A83B32]">02:30–05:15 | Ba loại lực lượng & điều kiện (Slide 2)</div>
+        <div className="font-mono font-bold text-[#A83B32]">Slide 2 · Ba loại lực lượng và điều kiện · 1:10–2:20 / 1:35–3:20</div>
         <p className="mt-1">
-          “Sau TW VIII, công việc quan trọng là tổ chức nhân dân thành lực lượng chính trị thông qua Mặt trận Việt Minh và các Hội Cứu quốc. Song song đó, lực lượng vũ trang phát triển từ Cứu quốc quân cùng các đội tự vệ địa phương. Để hoạt động lâu dài, cách mạng xây dựng căn cứ địa tại Bắc Sơn – Võ Nhai và Cao Bằng, kết nối bằng các tuyến Nam tiến cuối năm 1943. Lực lượng chính trị, lực lượng vũ trang và căn cứ địa là ba mặt bổ trợ chặt chẽ cho nhau.”
+          “Sau TW VIII, Mặt trận Việt Minh và các Hội Cứu quốc tiếp tục xây dựng lực lượng chính trị. Về vũ trang, du kích Bắc Sơn phát triển thành Cứu quốc quân; ở Cao Bằng, Đội Việt Nam Tuyên truyền Giải phóng quân phát triển theo một nhánh khác, bên cạnh các đội tự vệ, du kích địa phương. Cách mạng xây dựng các căn cứ Bắc Sơn – Võ Nhai và Cao Bằng, kết nối qua các tuyến Nam tiến cuối năm 1943. Lực lượng chính trị, vũ trang và căn cứ địa bổ trợ nhau.”
         </p>
       </div>
 
       <div className="rounded-lg border border-[#1A1916]/20 bg-[#F7F0DF] p-3.5">
-        <div className="font-mono font-bold text-[#A83B32]">05:15–08:00 | Đội VNTTGPQ & Kết luận chuyển tiếp (Slide 3)</div>
+        <div className="font-mono font-bold text-[#A83B32]">Slide 3 · Đội VNTTGPQ và chuyển tiếp · 2:20–3:20 / 3:20–5:00</div>
         <p className="mt-1">
-          “Dấu mốc đặc biệt là ngày 22/12/1944: Đội Việt Nam Tuyên truyền Giải phóng quân thành lập gồm 34 chiến sĩ, đánh thắng hai trận đầu tại Phai Khắt và Nà Ngần. Ý nghĩa lớn vì đã đặt nền móng cho quân đội chủ lực có tổ chức và mục tiêu chính trị rõ ràng. Để giành chính quyền, cách mạng chuẩn bị đồng bộ từ đường lối, lực lượng chính trị, vũ trang đến căn cứ địa. Đến ngày 9/3/1945, Nhật đảo chính Pháp, tình hình chuyển sang bước ngoặt mới. Em xin chuyển sang phần bạn Thịnh trình bày Chapter 4.”
+          “Ngày 22/12/1944, Đội Việt Nam Tuyên truyền Giải phóng quân ra đời với 34 chiến sĩ và giành hai thắng lợi đầu tại Phai Khắt, Nà Ngần. Đến ngày 15/5/1945, Đội hợp nhất với Cứu quốc quân thành Việt Nam Giải phóng quân. Cùng với lực lượng chính trị và căn cứ địa, quá trình này tạo nền tảng quan trọng cho Tổng khởi nghĩa. Trở lại bước ngoặt ngày 9/3/1945, Nhật đảo chính Pháp đã làm tình hình thay đổi ra sao? Em xin mời bạn Thịnh trình bày Chapter 4.”
         </p>
       </div>
     </div>
@@ -836,7 +837,17 @@ function ResearchTabC() {
       </div>
       <div className="rounded-lg border border-[#1A1916]/20 bg-[#F7F0DF] p-3">
         <strong className="text-[#1A1916]">[4] Báo Quân đội nhân dân</strong>
-        <p className="text-[11px] text-[#524838]">Hồ sơ sự kiện: Nơi ra đời Đội Việt Nam Tuyên truyền Giải phóng quân & 80 năm trang sử hào hùng.</p>
+        <p className="text-[11px] text-[#524838]">
+          Hồ sơ sự kiện: Nơi ra đời Đội Việt Nam Tuyên truyền Giải phóng quân và{' '}
+          <a
+            href="https://www.qdnd.vn/ho-so-su-kien/70-nam-cach-mang-thang-tam-va-quoc-khanh-2-9/chuan-bi-luc-luong-trong-tong-khoi-nghia-259509"
+            target="_blank"
+            rel="noreferrer"
+            className="font-medium text-[#A83B32] underline"
+          >
+            Chuẩn bị lực lượng trong Tổng khởi nghĩa (mốc hợp nhất 15/5/1945)
+          </a>.
+        </p>
       </div>
     </div>
   );

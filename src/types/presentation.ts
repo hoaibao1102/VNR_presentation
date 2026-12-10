@@ -28,7 +28,7 @@ export interface HistoricalImage {
   sourceUrl: string;
   caption: string;
   alt: string;
-  kind: 'archive' | 'artifact' | 'site' | 'diagram';
+  kind: 'archive' | 'artifact' | 'site' | 'diagram' | 'illustration';
   rights: 'verified' | 'review-required';
   credit: string;
   diagramKey?: 'ww2-context' | 'army-1944' | 'declaration';

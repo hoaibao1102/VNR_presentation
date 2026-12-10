@@ -14,10 +14,12 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { RebusIllustration, type RebusId } from './RebusIllustration';
+import type { DurationMode } from '../types/presentation';
 import { triggerCelebration } from '../utils/celebrate';
 
 interface HookVoteProps {
   onProceedToTimeline: () => void;
+  durationMode?: DurationMode;
 }
 
 interface RebusPuzzle {
@@ -77,7 +79,7 @@ const REBUS_PUZZLES: RebusPuzzle[] = [
     answer: 'MẬT MÃ',
     mask: '_ _ _   _ _ (5 chữ cái)',
     hint: 'Dùng để bảo mật thông tin hoặc giải đố.',
-    note: 'Hũ mật + quân Mã = MẬT MÃ!',
+    note: 'Hũ mật + tượng ngựa (mã) = MẬT MÃ!',
   },
   {
     id: 'dong-ho',
@@ -114,36 +116,51 @@ const REBUS_PUZZLES: RebusPuzzle[] = [
   },
 ];
 
-export function HookVote({ onProceedToTimeline }: HookVoteProps) {
+const SHORT_PUZZLES = REBUS_PUZZLES.filter(({ number }) => [1, 4, 10].includes(number));
+const TIMER_SECONDS = 10;
+
+export function HookVote({ onProceedToTimeline, durationMode = '40m' }: HookVoteProps) {
+  const puzzles = durationMode === '25m' ? SHORT_PUZZLES : REBUS_PUZZLES;
+  return <HookRound key={durationMode} puzzles={puzzles} onProceedToTimeline={onProceedToTimeline} />;
+}
+
+function HookRound({
+  puzzles,
+  onProceedToTimeline,
+}: Pick<HookVoteProps, 'onProceedToTimeline'> & { puzzles: RebusPuzzle[] }) {
   const prefersReducedMotion = useReducedMotion();
   const [currentIdx, setCurrentIdx] = useState(0);
   const [revealedMap, setRevealedMap] = useState<Record<string, boolean>>({});
   const [hintMap, setHintMap] = useState<Record<string, boolean>>({});
-  const [secondsLeft, setSecondsLeft] = useState(10);
-  const [timerRunning, setTimerRunning] = useState(false);
+  const [secondsLeft, setSecondsLeft] = useState(TIMER_SECONDS);
+  const [counting, setCounting] = useState(false);
+  const timerRunning = counting && secondsLeft > 0;
 
-  const puzzle = REBUS_PUZZLES[currentIdx];
+  const puzzle = puzzles[currentIdx];
   const isRevealed = Boolean(revealedMap[puzzle.id]);
   const isHintShown = Boolean(hintMap[puzzle.id]);
 
   useEffect(() => {
-    if (!timerRunning || secondsLeft <= 0) return;
+    if (!timerRunning) return;
     const id = window.setInterval(() => {
-      setSecondsLeft((prev) => {
-        if (prev <= 1) {
-          setTimerRunning(false);
-          return 0;
-        }
-        return prev - 1;
-      });
+      setSecondsLeft((prev) => Math.max(0, prev - 1));
     }, 1000);
     return () => window.clearInterval(id);
-  }, [timerRunning, secondsLeft]);
+  }, [timerRunning]);
+
+  const resetTimer = () => {
+    setCounting(false);
+    setSecondsLeft(TIMER_SECONDS);
+  };
+
+  const toggleTimer = () => {
+    if (secondsLeft === 0) setSecondsLeft(TIMER_SECONDS);
+    setCounting(!timerRunning);
+  };
 
   const goTo = (idx: number) => {
-    setTimerRunning(false);
-    setSecondsLeft(10);
-    setCurrentIdx(Math.max(0, Math.min(REBUS_PUZZLES.length - 1, idx)));
+    resetTimer();
+    setCurrentIdx(Math.max(0, Math.min(puzzles.length - 1, idx)));
   };
 
   return (
@@ -154,7 +171,7 @@ export function HookVote({ onProceedToTimeline }: HookVoteProps) {
           <div className="flex items-center gap-2">
             <span className="inline-flex items-center gap-1 rounded border border-[#D8B779]/50 bg-[#D8B779]/15 px-2.5 py-0.5 font-mono text-xs font-semibold text-[#D8B779]">
               <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-              Mini-game Khởi động · Câu {puzzle.number}/{REBUS_PUZZLES.length}
+              Mini-game Khởi động · Câu {currentIdx + 1}/{puzzles.length}
             </span>
             {puzzle.isBridge && (
               <span className="rounded bg-[#A83B32] px-2 py-0.5 text-[11px] font-semibold text-[#F2E4C9]">
@@ -168,9 +185,9 @@ export function HookVote({ onProceedToTimeline }: HookVoteProps) {
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          {/* 1..10 Pills */}
+          {/* Keep the original question numbers on the tabs across both modes. */}
           <div className="flex flex-wrap gap-1" role="tablist" aria-label="Chọn câu đuổi hình bắt chữ">
-            {REBUS_PUZZLES.map((item, idx) => {
+            {puzzles.map((item, idx) => {
               const active = idx === currentIdx;
               const done = Boolean(revealedMap[item.id]);
               return (
@@ -205,7 +222,7 @@ export function HookVote({ onProceedToTimeline }: HookVoteProps) {
             </span>
             <button
               type="button"
-              onClick={() => setTimerRunning((r) => !r)}
+              onClick={toggleTimer}
               aria-label={timerRunning ? 'Tạm dừng đếm ngược' : 'Bắt đầu đếm ngược'}
               className="rounded border border-[#524838] p-1 text-[#F2E4C9] hover:border-[#D8B779]"
             >
@@ -213,10 +230,7 @@ export function HookVote({ onProceedToTimeline }: HookVoteProps) {
             </button>
             <button
               type="button"
-              onClick={() => {
-                setTimerRunning(false);
-                setSecondsLeft(10);
-              }}
+              onClick={resetTimer}
               aria-label="Đặt lại đồng hồ"
               className="rounded border border-[#524838] p-1 text-[#BFB299] hover:border-[#D8B779]"
             >
@@ -248,7 +262,7 @@ export function HookVote({ onProceedToTimeline }: HookVoteProps) {
                     {puzzle.answer}
                   </span>
                 ) : (
-                  <span>{puzzle.mask}</span>
+                  <span className="whitespace-pre-wrap">{puzzle.mask}</span>
                 )}
               </div>
             </div>
@@ -294,7 +308,7 @@ export function HookVote({ onProceedToTimeline }: HookVoteProps) {
           <button
             type="button"
             onClick={() => {
-              setTimerRunning(false);
+              setCounting(false);
               setRevealedMap((prev) => ({ ...prev, [puzzle.id]: true }));
               triggerCelebration(puzzle.isBridge ? 'grand' : 'normal', Boolean(prefersReducedMotion));
             }}
@@ -325,7 +339,7 @@ export function HookVote({ onProceedToTimeline }: HookVoteProps) {
             <span>Câu trước</span>
           </button>
 
-          {currentIdx < REBUS_PUZZLES.length - 1 && (
+          {currentIdx < puzzles.length - 1 && (
             <button
               type="button"
               onClick={() => goTo(currentIdx + 1)}

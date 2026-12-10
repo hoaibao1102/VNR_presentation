@@ -29,22 +29,13 @@ export interface ParsedLocation {
   c1Slide?: number;
   c2Topic?: Chapter2Topic;
   c5Step?: number;
+  c6Slide?: number;
 }
 
 function parseSlideParam(segments: string[], queryPart: string | undefined, maxSlide: number, fallback = 0): number {
-  if (segments.length > 1 && !isNaN(Number(segments[1]))) {
-    const num = parseInt(segments[1], 10);
-    return num >= 1 && num <= maxSlide ? num - 1 : fallback;
-  }
-  if (queryPart) {
-    const params = new URLSearchParams(queryPart);
-    const s = params.get('slide');
-    if (s && !isNaN(Number(s))) {
-      const num = parseInt(s, 10);
-      return num >= 1 && num <= maxSlide ? num - 1 : fallback;
-    }
-  }
-  return fallback;
+  const raw = segments[1] ?? new URLSearchParams(queryPart).get('slide') ?? '';
+  const num = /^\d+$/.test(raw) ? Number(raw) : 0;
+  return num >= 1 && num <= maxSlide ? num - 1 : fallback;
 }
 
 export function parseHash(hashStr: string): ParsedLocation {
@@ -55,31 +46,38 @@ export function parseHash(hashStr: string): ParsedLocation {
   const [basePart, queryPart] = clean.split('?');
   const segments = basePart.split('/');
   const baseScene = segments[0];
+  const params = new URLSearchParams(queryPart);
+  const eventId = params.get('event') ?? '';
+  const eventStep = (mapping: Record<string, number>, fallback = 0) =>
+    Object.hasOwn(mapping, eventId) ? mapping[eventId] : fallback;
 
   if (baseScene === 'c1') {
-    const c1Slide = parseSlideParam(segments, queryPart, 5);
+    const c1Slide = parseSlideParam(segments, queryPart, 5, eventStep(C1_EVENT_TO_SLIDE));
     return { scene: 'c1', c1Slide, c3Slide: 0 };
   }
 
   if (baseScene === 'c2') {
-    const slide = segments[1] ?? new URLSearchParams(queryPart).get('slide');
-    const c2Topic = CHAPTER_2_TOPIC_ORDER.find((_, index) => String(index + 1) === slide) ?? 'context';
+    const slide = segments[1] ?? params.get('slide');
+    const c2Topic = CHAPTER_2_TOPIC_ORDER.find((_, index) => String(index + 1) === slide) ?? getChapter2Topic(eventId);
     return { scene: 'c2', c2Topic, c3Slide: 0 };
   }
 
   if (baseScene === 'c5') {
-    const slide = parseSlideParam(segments, queryPart, 3, -1) + 1;
-    const independence = new URLSearchParams(queryPart).get('event') === 'independence';
+    const slide = parseSlideParam(segments, queryPart, 3, eventStep(C5_EVENT_TO_STEP) - 1) + 1;
+    const independence = eventId === 'independence';
     return { scene: 'c5', c3Slide: 0, c5Step: slide === C5_STEP.uprising && independence ? C5_STEP.independence : slide };
   }
 
   if (baseScene === 'c4') {
-    return { scene: 'c4', c4Slide: parseSlideParam(segments, queryPart, 3), c3Slide: 0 };
+    return { scene: 'c4', c4Slide: parseSlideParam(segments, queryPart, 3, eventStep(C4_EVENT_TO_SLIDE)), c3Slide: 0 };
+  }
+  if (baseScene === 'c6') {
+    return { scene: 'c6', c6Slide: parseSlideParam(segments, queryPart, 3), c3Slide: 0 };
   }
 
   let c3Slide = 0;
   if (baseScene === 'c3') {
-    c3Slide = parseSlideParam(segments, queryPart, 3);
+    c3Slide = parseSlideParam(segments, queryPart, 3, eventStep(C3_EVENT_TO_SLIDE));
   }
 
   if (VALID_SCENES.has(baseScene)) {
@@ -98,8 +96,8 @@ export function getTargetHash(scene: SceneId, slideIndex = 0): string {
   if (scene === 'c3') {
     return slideIndex === 0 ? '#/c3' : `#/c3?slide=${slideIndex + 1}`;
   }
-  if (scene === 'c4') {
-    return slideIndex === 0 ? '#/c4' : `#/c4?slide=${slideIndex + 1}`;
+  if (scene === 'c4' || scene === 'c6') {
+    return slideIndex === 0 ? `#/${scene}` : `#/${scene}?slide=${slideIndex + 1}`;
   }
   if (scene === 'c5') {
     if (slideIndex === C5_STEP.overview) return '#/c5';
@@ -120,14 +118,17 @@ const C1_SLIDE_DEFAULT_EVENTS = ['ww2', 'japan', 'tw6', 'tw6', 'tw7'];
 const C1_EVENT_TO_SLIDE: Record<string, number> = {
   ww2: 0,
   france: 0,
-  japan: 1,
+  japan: 0,
   tw6: 3,
   tw7: 4,
 };
 const C3_SLIDE_DEFAULT_EVENTS = ['bacson', 'cuuquoc', 'army'];
+const C3_EVENT_TO_SLIDE: Record<string, number> = {
+  bacson: 0, namky: 0, doluong: 0, cuuquoc: 1, culture: 1, army: 2,
+};
 const C4_SLIDE_DEFAULT_EVENTS = ['coup', 'directive', 'liberated'];
 const C4_EVENT_TO_SLIDE: Record<string, number> = {
-  coup: 0, directive: 1, bato: 2, military: 2, merge: 2, liberated: 2,
+  coup: 0, directive: 0, bato: 2, military: 2, merge: 2, liberated: 2,
 };
 const C5_STEP_DEFAULT_EVENTS = ['order', 'surrender', 'order', 'hanoi', 'independence'];
 const C5_EVENT_TO_STEP: Record<string, number> = {
@@ -144,6 +145,31 @@ const C5_EVENT_TO_STEP: Record<string, number> = {
   independence: C5_STEP.independence,
 };
 
+function defaultEvent(scene: SceneId, slide = 0) {
+  switch (scene) {
+    case 'c1': return C1_SLIDE_DEFAULT_EVENTS[slide];
+    case 'c2': return CHAPTER_2_TOPICS[CHAPTER_2_TOPIC_ORDER[slide]].eventId;
+    case 'c3': return C3_SLIDE_DEFAULT_EVENTS[slide];
+    case 'c4': return C4_SLIDE_DEFAULT_EVENTS[slide];
+    case 'c5': return C5_STEP_DEFAULT_EVENTS[slide];
+    default: return CHAPTER_DEFAULT_EVENT[scene] ?? 'ww2';
+  }
+}
+
+function locationEvent(hash: string, route: ParsedLocation) {
+  const id = new URLSearchParams(hash.split('?')[1]).get('event');
+  if (id && Object.hasOwn(EVENTS_MAP, id) && (route.scene === 'timeline' || EVENTS_MAP[id].chapterId === route.scene)) {
+    return id;
+  }
+  return defaultEvent(route.scene, route.c1Slide ?? route.c4Slide ?? route.c5Step ??
+    (route.c2Topic ? CHAPTER_2_TOPIC_ORDER.indexOf(route.c2Topic) : route.c3Slide));
+}
+
+function writeLocation(hash: string, eventId: string, defaultId: string) {
+  const target = eventId === defaultId ? hash : `${hash}${hash.includes('?') ? '&' : '?'}event=${encodeURIComponent(eventId)}`;
+  if (window.location.hash !== target) window.history.pushState(null, '', target);
+}
+
 export function usePresentation() {
   const initial = parseHash(typeof window !== 'undefined' ? window.location.hash : '');
   const [scene, setSceneState] = useState<SceneId>(initial.scene);
@@ -152,25 +178,11 @@ export function usePresentation() {
   const [c3Slide, setC3SlideState] = useState<number>(initial.c3Slide);
   const [c4Slide, setC4SlideState] = useState<number>(initial.c4Slide ?? 0);
   const [c5Step, setC5Step] = useState(initial.c5Step ?? 0);
+  const [c6Slide, setC6Slide] = useState(initial.c6Slide ?? 0);
   const [mode, setMode] = useState<PresentationMode>('presentation');
   const [durationMode, setDurationMode] = useState<DurationMode>('25m');
   const [showNotes, setShowNotes] = useState(false);
-  const [selectedEventId, setSelectedEventId] = useState<string>(() => {
-    if (initial.scene === 'c1') {
-      return C1_SLIDE_DEFAULT_EVENTS[initial.c1Slide ?? 0] ?? 'ww2';
-    }
-    if (initial.c2Topic) return CHAPTER_2_TOPICS[initial.c2Topic].eventId;
-    if (initial.scene === 'c3') {
-      return C3_SLIDE_DEFAULT_EVENTS[initial.c3Slide] ?? 'army';
-    }
-    if (initial.scene === 'c4') {
-      return C4_SLIDE_DEFAULT_EVENTS[initial.c4Slide ?? 0];
-    }
-    if (initial.scene === 'c5') {
-      return C5_STEP_DEFAULT_EVENTS[initial.c5Step ?? 0];
-    }
-    return CHAPTER_DEFAULT_EVENT[initial.scene] ?? 'ww2';
-  });
+  const [selectedEventId, setSelectedEventState] = useState(() => locationEvent(globalThis.location?.hash ?? '', initial));
   const [visitedChapters, setVisitedChapters] = useState<Set<string>>(() => {
     return initial.scene.startsWith('c') ? new Set([initial.scene]) : new Set();
   });
@@ -185,14 +197,8 @@ export function usePresentation() {
       if (next === 'c1') {
         if (typeof targetSlide === 'number') {
           nextSlide = Math.max(0, Math.min(4, targetSlide));
-        } else if (eventId && C1_EVENT_TO_SLIDE[eventId] !== undefined) {
-          if (scene === 'c1' && eventId === 'ww2' && (c1Slide === 0 || c1Slide === 2 || c1Slide === 3)) {
-            nextSlide = c1Slide;
-          } else if (scene === 'c1' && eventId === 'japan' && (c1Slide === 1 || c1Slide === 4)) {
-            nextSlide = c1Slide;
-          } else {
-            nextSlide = C1_EVENT_TO_SLIDE[eventId];
-          }
+        } else if (eventId && Object.hasOwn(C1_EVENT_TO_SLIDE, eventId)) {
+          nextSlide = C1_EVENT_TO_SLIDE[eventId];
         } else if (scene === 'c1') {
           nextSlide = c1Slide;
         } else {
@@ -208,8 +214,9 @@ export function usePresentation() {
       } else if (next === 'c3') {
         if (typeof targetSlide === 'number') {
           nextSlide = Math.max(0, Math.min(2, targetSlide));
+        } else if (eventId && Object.hasOwn(C3_EVENT_TO_SLIDE, eventId)) {
+          nextSlide = C3_EVENT_TO_SLIDE[eventId];
         } else if (scene === 'c3') {
-          // If already in c3 (e.g. clicking 1944 milestone again), keep active slide
           nextSlide = c3Slide;
         } else {
           // Coming from another chapter into c3 defaults to Slide 1/3 (index 0)
@@ -228,50 +235,19 @@ export function usePresentation() {
           ? Math.max(C5_STEP.overview, Math.min(C5_STEP.independence, targetSlide))
           : C5_EVENT_TO_STEP[eventId ?? ''] ?? (scene === 'c5' ? c5Step : 0);
         setC5Step(nextSlide);
+      } else if (next === 'c6') {
+        nextSlide = Math.max(0, Math.min(2, targetSlide ?? 0));
+        setC6Slide(nextSlide);
       }
 
-      if (typeof window !== 'undefined') {
-        const targetHash = getTargetHash(next, nextSlide);
-        if (window.location.hash !== targetHash) {
-          window.history.pushState(null, '', targetHash);
-        }
-      }
+      const defaultId = defaultEvent(next, nextSlide);
+      const requestedEvent = next === 'timeline' ? eventId ?? selectedEventId : eventId;
+      const activeId = requestedEvent && Object.hasOwn(EVENTS_MAP, requestedEvent) &&
+        (next === 'timeline' || EVENTS_MAP[requestedEvent].chapterId === next) ? requestedEvent : defaultId;
+      setSelectedEventState(activeId);
+      writeLocation(getTargetHash(next, nextSlide), activeId, defaultId);
 
-      if (next === 'c1') {
-        if (eventId && EVENTS_MAP[eventId]) {
-          setSelectedEventId(eventId);
-        } else {
-          setSelectedEventId(C1_SLIDE_DEFAULT_EVENTS[nextSlide] ?? 'ww2');
-        }
-      } else if (next === 'c3') {
-        if (eventId && EVENTS_MAP[eventId]) {
-          setSelectedEventId(eventId);
-        } else {
-          setSelectedEventId(C3_SLIDE_DEFAULT_EVENTS[nextSlide] ?? 'army');
-        }
-      } else if (nextC2Topic) {
-        const chapterEvent = eventId && EVENTS_MAP[eventId]?.chapterId === 'c2' && getChapter2Topic(eventId) === nextC2Topic;
-        setSelectedEventId(chapterEvent ? eventId : CHAPTER_2_TOPICS[nextC2Topic].eventId);
-      } else if (next === 'c4') {
-        setSelectedEventId(eventId && EVENTS_MAP[eventId] ? eventId : C4_SLIDE_DEFAULT_EVENTS[nextSlide]);
-      } else if (next === 'c5') {
-        setSelectedEventId(
-          eventId && C5_EVENT_TO_STEP[eventId] === nextSlide
-            ? eventId
-            : C5_STEP_DEFAULT_EVENTS[nextSlide]
-        );
-      } else if (eventId && EVENTS_MAP[eventId]) {
-        setSelectedEventId(eventId);
-      } else if (CHAPTER_DEFAULT_EVENT[next]) {
-        setSelectedEventId(CHAPTER_DEFAULT_EVENT[next]);
-      } else if (next.startsWith('c') && CHAPTERS_MAP[next]) {
-        const ch = CHAPTERS_MAP[next];
-        if (ch.eventIds.length > 0) {
-          setSelectedEventId(ch.eventIds[0]);
-        }
-      }
-
-      if (next.startsWith('c')) {
+      if (CHAPTERS_MAP[next]) {
         setVisitedChapters((prev) => {
           if (prev.has(next)) return prev;
           const copy = new Set(prev);
@@ -280,50 +256,22 @@ export function usePresentation() {
         });
       }
     },
-    [c1Slide, c3Slide, c4Slide, c5Step, scene]
+    [c1Slide, c3Slide, c4Slide, c5Step, scene, selectedEventId]
   );
+
+  const setSelectedEventId = useCallback((eventId: string) => {
+    if (scene === 'timeline') setScene('timeline', eventId);
+    else if (scene === 'c1') setScene('c1', eventId, c1Slide);
+    else if (scene === 'c5') setScene('c5', eventId, c5Step);
+    else setScene(scene, eventId);
+  }, [c1Slide, c5Step, scene, setScene]);
 
   const setC2Topic = useCallback((topic: Chapter2Topic) => {
     setScene('c2', undefined, CHAPTER_2_TOPIC_ORDER.indexOf(topic));
   }, [setScene]);
 
-  const setC1Slide = useCallback(
-    (slide: number) => {
-      const clamped = Math.max(0, Math.min(4, slide));
-      setC1SlideState(clamped);
-      if (scene !== 'c1') {
-        setSceneState('c1');
-      }
-      setSelectedEventId(C1_SLIDE_DEFAULT_EVENTS[clamped] ?? 'ww2');
-
-      if (typeof window !== 'undefined') {
-        const targetHash = getTargetHash('c1', clamped);
-        if (window.location.hash !== targetHash) {
-          window.history.pushState(null, '', targetHash);
-        }
-      }
-    },
-    [scene]
-  );
-
-  const setC3Slide = useCallback(
-    (slide: number) => {
-      const clamped = Math.max(0, Math.min(2, slide));
-      setC3SlideState(clamped);
-      if (scene !== 'c3') {
-        setSceneState('c3');
-      }
-      setSelectedEventId(C3_SLIDE_DEFAULT_EVENTS[clamped] ?? 'army');
-
-      if (typeof window !== 'undefined') {
-        const targetHash = getTargetHash('c3', clamped);
-        if (window.location.hash !== targetHash) {
-          window.history.pushState(null, '', targetHash);
-        }
-      }
-    },
-    [scene]
-  );
+  const setC1Slide = useCallback((slide: number) => setScene('c1', undefined, slide), [setScene]);
+  const setC3Slide = useCallback((slide: number) => setScene('c3', undefined, slide), [setScene]);
 
   const setC4Slide = useCallback((slide: number) => {
     setScene('c4', undefined, slide);
@@ -378,12 +326,16 @@ export function usePresentation() {
       setScene('c5', undefined, c5Step + 1);
       return;
     }
+    if (scene === 'c6' && c6Slide < 2) {
+      setScene('c6', undefined, c6Slide + 1);
+      return;
+    }
 
     const idx = SCENE_ORDER.indexOf(scene);
     if (idx < SCENE_ORDER.length - 1) {
       setScene(SCENE_ORDER[idx + 1]);
     }
-  }, [c1Slide, c2Topic, c3Slide, c4Slide, c5Step, mode, scene, setC1Slide, setC2Topic, setC3Slide, setC4Slide, setScene]);
+  }, [c1Slide, c2Topic, c3Slide, c4Slide, c5Step, c6Slide, mode, scene, setC1Slide, setC2Topic, setC3Slide, setC4Slide, setScene]);
 
   const prevScene = useCallback(() => {
     if (scene === 'c2') {
@@ -425,8 +377,13 @@ export function usePresentation() {
       return;
     }
 
+    if (scene === 'game') {
+      setScene('c6', undefined, 2);
+      return;
+    }
     if (scene === 'c6') {
-      setScene('c5', undefined, C5_STEP.independence);
+      if (c6Slide > 0) setScene('c6', undefined, c6Slide - 1);
+      else setScene('c5', undefined, C5_STEP.independence);
       return;
     }
 
@@ -443,7 +400,7 @@ export function usePresentation() {
     if (idx > 0) {
       setScene(SCENE_ORDER[idx - 1]);
     }
-  }, [c1Slide, c2Topic, c3Slide, c4Slide, c5Step, mode, scene, setC1Slide, setC2Topic, setC3Slide, setC4Slide, setScene]);
+  }, [c1Slide, c2Topic, c3Slide, c4Slide, c5Step, c6Slide, mode, scene, setC1Slide, setC2Topic, setC3Slide, setC4Slide, setScene]);
 
   const toggleFullscreen = useCallback(async () => {
     if (typeof document === 'undefined') return;
@@ -470,20 +427,9 @@ export function usePresentation() {
       setC3SlideState(parsed.c3Slide);
       setC4SlideState(parsed.c4Slide ?? 0);
       setC5Step(parsed.c5Step ?? 0);
-      if (parsed.scene === 'c1') {
-        setSelectedEventId(C1_SLIDE_DEFAULT_EVENTS[parsed.c1Slide ?? 0] ?? 'ww2');
-      } else if (parsed.c2Topic) {
-        setC2TopicState(parsed.c2Topic);
-        setSelectedEventId(CHAPTER_2_TOPICS[parsed.c2Topic].eventId);
-      } else if (parsed.scene === 'c3') {
-        setSelectedEventId(C3_SLIDE_DEFAULT_EVENTS[parsed.c3Slide] ?? 'army');
-      } else if (parsed.scene === 'c4') {
-        setSelectedEventId(C4_SLIDE_DEFAULT_EVENTS[parsed.c4Slide ?? 0]);
-      } else if (parsed.scene === 'c5') {
-        setSelectedEventId(C5_STEP_DEFAULT_EVENTS[parsed.c5Step ?? 0]);
-      } else if (CHAPTER_DEFAULT_EVENT[parsed.scene]) {
-        setSelectedEventId(CHAPTER_DEFAULT_EVENT[parsed.scene]);
-      }
+      setC6Slide(parsed.c6Slide ?? 0);
+      setC2TopicState(parsed.c2Topic ?? 'context');
+      setSelectedEventState(locationEvent(window.location.hash, parsed));
     };
 
     document.addEventListener('fullscreenchange', onFsChange);
@@ -497,19 +443,23 @@ export function usePresentation() {
     };
   }, []);
 
-  // Preload next chapter's images for smooth offline/projector transitions
+  // Warm local image URLs for the active and next scene; never depend on source sites.
   useEffect(() => {
-    const idx = SCENE_ORDER.indexOf(scene);
-    const upcoming = SCENE_ORDER[idx + 1];
-    if (upcoming && CHAPTERS_MAP[upcoming]) {
-      const ch = CHAPTERS_MAP[upcoming];
-      ch.imageIds.forEach((imgId) => {
-        const src = IMAGES_MAP[imgId]?.src;
-        if (src) {
-          const preload = new Image();
-          preload.src = src;
-        }
-      });
+    const upcoming = SCENE_ORDER[SCENE_ORDER.indexOf(scene) + 1];
+    const sceneImages = (id: SceneId | undefined) => {
+      if (!id) return [];
+      const chapter = CHAPTERS_MAP[id];
+      return [
+        ...(chapter?.imageIds ?? []),
+        ...(chapter?.eventIds.flatMap((eventId) => EVENTS_MAP[eventId]?.imageIds ?? []) ?? []),
+        ...(id === 'c2' ? Object.values(CHAPTER_2_TOPICS).flatMap((topic) => topic.imageIds) : []),
+        ...(id === 'c3' ? ['bacson-1940', 'namky-1940', 'doluong-1941', 'vnttgpq-doc1'] : []),
+      ];
+    };
+    const ids = new Set([...sceneImages(scene), ...sceneImages(upcoming)]);
+    for (const id of ids) {
+      const src = IMAGES_MAP[id]?.src;
+      if (src) new Image().src = src;
     }
   }, [scene]);
 
@@ -524,6 +474,7 @@ export function usePresentation() {
     c4Slide,
     setC4Slide,
     c5Step,
+    c6Slide,
     setScene,
     nextScene,
     prevScene,

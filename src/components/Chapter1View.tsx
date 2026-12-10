@@ -25,9 +25,13 @@ import { EVENTS_MAP } from '../data/events';
 import { IMAGES_MAP } from '../data/images';
 import { SOURCES_MAP } from '../data/sources';
 import type { HistoricalImage, PresentationMode } from '../types/presentation';
+import { ModalLayer } from './ModalLayer';
+import { ArchiveImage } from './ArchiveImage';
 
 interface Chapter1ViewProps {
   slideIndex: number;
+  selectedEventId: string;
+  onSelectEvent: (id: string) => void;
   onSelectSlide: (slide: number) => void;
   onGoChapter2: () => void;
   mode: PresentationMode;
@@ -68,6 +72,8 @@ const C1_SLIDES = [
 
 export function Chapter1View({
   slideIndex,
+  selectedEventId,
+  onSelectEvent,
   onSelectSlide,
   onGoChapter2,
   mode,
@@ -79,16 +85,8 @@ export function Chapter1View({
   const currentSlideInfo = C1_SLIDES[slideIndex] ?? C1_SLIDES[0];
 
   useEffect(() => {
-    if (!zoomImage) return;
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        e.stopPropagation();
-        setZoomImage(null);
-      }
-    };
-    window.addEventListener('keydown', onKeyDown, true);
-    return () => window.removeEventListener('keydown', onKeyDown, true);
-  }, [zoomImage]);
+    setZoomImage(null);
+  }, [slideIndex, selectedEventId, mode]);
 
   return (
     <section className="relative flex min-h-0 flex-1 flex-col overflow-hidden rounded-2xl border-2 border-[#524838] bg-[#24211C] shadow-2xl">
@@ -175,7 +173,7 @@ export function Chapter1View({
               className="flex min-h-0 flex-1 flex-col p-4 sm:p-5 lg:p-6"
             >
               {slideIndex === 0 && (
-                <SlideOneWorldContext onZoom={(img) => setZoomImage(img)} />
+                <SlideOneWorldContext selectedEventId={selectedEventId} onSelectEvent={onSelectEvent} onZoom={setZoomImage} />
               )}
               {slideIndex === 1 && (
                 <SlideTwoDoubleYoke onZoom={(img) => setZoomImage(img)} />
@@ -249,18 +247,8 @@ export function Chapter1View({
       </div>
 
       {/* IMAGE ZOOM LIGHTBOX MODAL */}
-      <AnimatePresence>
         {zoomImage && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            role="dialog"
-            aria-modal="true"
-            aria-label={zoomImage.alt}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-4 backdrop-blur-sm"
-            onClick={() => setZoomImage(null)}
-          >
+          <ModalLayer label={zoomImage.alt} onClose={() => setZoomImage(null)}>
             <motion.div
               initial={{ scale: 0.95, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
@@ -270,7 +258,7 @@ export function Chapter1View({
             >
               <div className="flex items-center justify-between pb-3">
                 <span className="font-serif-heading text-sm font-semibold text-[#D8B779]">
-                  Chi tiết tư liệu lịch sử xác thực
+                  Chi tiết tư liệu lịch sử
                 </span>
                 <button
                   type="button"
@@ -283,7 +271,7 @@ export function Chapter1View({
                 </button>
               </div>
               <div className="flex min-h-0 flex-1 items-center justify-center overflow-hidden rounded-lg bg-black/50 p-2">
-                <img
+                <ArchiveImage
                   src={zoomImage.src}
                   alt={zoomImage.alt}
                   className="max-h-[68vh] w-auto object-contain"
@@ -304,9 +292,8 @@ export function Chapter1View({
                 </div>
               </div>
             </motion.div>
-          </motion.div>
+          </ModalLayer>
         )}
-      </AnimatePresence>
     </section>
   );
 }
@@ -337,8 +324,8 @@ const WORLD_MILESTONES: WorldMilestone[] = [
     eventSummary:
       'Phát xít Đức tấn công Ba Lan; Anh và Pháp tuyên chiến với Đức, châm ngòi cuộc chiến tranh toàn cầu lan rộng.',
     vietnamImpact:
-      'Thực dân Pháp tại Đông Dương lập tức chuyển sang chế độ thời chiến: thủ tiêu quyền tự do dân chủ 1936–1939, đàn áp phong trào yêu nước, đóng cửa báo chí và tăng vơ vét nguồn lực.',
-    keyTakeaway: 'Thời kỳ đấu tranh công khai, hợp pháp chấm dứt hoàn toàn.',
+      'Chính quyền thuộc địa ở Đông Dương tăng đàn áp phong trào yêu nước, hạn chế báo chí và huy động thêm nguồn lực phục vụ chiến tranh.',
+    keyTakeaway: 'Không gian đấu tranh công khai, hợp pháp bị thu hẹp mạnh.',
   },
   {
     id: 'france-1940',
@@ -350,8 +337,8 @@ const WORLD_MILESTONES: WorldMilestone[] = [
     eventSummary:
       'Quân đội phát xít Đức tiến vào Paris (tháng 6/1940); chính phủ Pétain ký hiệp định đình chiến, chính quốc Pháp suy sụp.',
     vietnamImpact:
-      'Địa vị thống trị của thực dân Pháp ở Đông Dương suy yếu nghiêm trọng, bị cô lập khỏi chính quốc và trở nên lung lay trước áp lực quân sự của phát xít Nhật.',
-    keyTakeaway: 'Khoảng trống quyền lực mở đường cho Nhật tiến xuống Đông Dương.',
+      'Thất bại của chính quốc làm suy yếu vị thế của chính quyền thuộc địa Pháp trước sức ép quân sự của Nhật, dù bộ máy cai trị ở Đông Dương vẫn tồn tại.',
+    keyTakeaway: 'Vị thế suy yếu của Pháp tạo điều kiện để Nhật gia tăng sức ép ở Đông Dương.',
   },
   {
     id: 'japan-1940',
@@ -364,17 +351,24 @@ const WORLD_MILESTONES: WorldMilestone[] = [
       'Tháng 9/1940, quân đội Nhật Bản tiến vào biên giới Lạng Sơn – Đồng Đăng; thực dân Pháp nhanh chóng thỏa hiệp, cấu kết với Nhật.',
     vietnamImpact:
       'Nhân dân Việt Nam rơi vào cảnh “một cổ hai tròng” dưới ách thống trị của cả Pháp lẫn Nhật (lưu ý: Pháp vẫn duy trì bộ máy cai trị dưới sức ép Nhật đến tháng 3/1945).',
-    keyTakeaway: 'Mâu thuẫn dân tộc bị đẩy lên cao độ, thúc đẩy cách mạng chuyển hướng.',
+    keyTakeaway: 'Nhật vào Đông Dương làm mâu thuẫn dân tộc gay gắt hơn, sau khi TW VI đã mở đầu chuyển hướng vào 11/1939.',
   },
 ];
 
+const WORLD_EVENT_IDS = ['ww2', 'france', 'japan'];
+
 function SlideOneWorldContext({
   onZoom,
+  selectedEventId,
+  onSelectEvent,
 }: {
   onZoom: (img: HistoricalImage) => void;
+  selectedEventId: string;
+  onSelectEvent: (id: string) => void;
 }) {
   const prefersReducedMotion = useReducedMotion();
-  const [activeIdx, setActiveIdx] = useState(0);
+  const activeIdx = Math.max(0, WORLD_EVENT_IDS.indexOf(selectedEventId));
+  const setActiveIdx = (index: number) => onSelectEvent(WORLD_EVENT_IDS[Math.max(0, Math.min(2, index))]);
 
   const current = WORLD_MILESTONES[activeIdx];
   const img = IMAGES_MAP[current.imageId];
@@ -398,7 +392,7 @@ function SlideOneWorldContext({
         <div className="flex items-center gap-1.5">
           <button
             type="button"
-            onClick={() => setActiveIdx((i) => Math.max(0, i - 1))}
+            onClick={() => setActiveIdx(activeIdx - 1)}
             disabled={activeIdx === 0}
             aria-label="Mốc bối cảnh trước"
             className="inline-flex items-center gap-1 rounded-md border border-[#1A1916]/30 bg-[#F7F0DF] px-2.5 py-1 text-xs font-semibold text-[#1A1916] transition hover:border-[#A83B32] disabled:opacity-40"
@@ -412,7 +406,7 @@ function SlideOneWorldContext({
           <button
             type="button"
             onClick={() =>
-              setActiveIdx((i) => Math.min(WORLD_MILESTONES.length - 1, i + 1))
+              setActiveIdx(activeIdx + 1)
             }
             disabled={activeIdx === WORLD_MILESTONES.length - 1}
             aria-label="Mốc bối cảnh tiếp theo"
@@ -525,7 +519,7 @@ function SlideOneWorldContext({
             {img && (
               <>
                 <div className="group relative flex min-h-[220px] flex-1 items-center justify-center overflow-hidden bg-[#171613] p-2">
-                  <img
+                  <ArchiveImage
                     src={img.src}
                     alt={img.alt}
                     className="max-h-full max-w-full rounded object-contain transition duration-300 group-hover:scale-[1.02]"
@@ -674,7 +668,7 @@ function SlideTwoDoubleYoke({
               <li className="flex items-start gap-2">
                 <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#1A1916]" />
                 <span>
-                  <strong>Đàn áp khốc liệt:</strong> Thủ tiêu các quyền dân chủ 1936–1939, bắt bớ, tù đày cán bộ và quần chúng yêu nước.
+                  <strong>Tăng đàn áp:</strong> Thu hẹp các quyền dân chủ, bắt bớ và tù đày cán bộ, quần chúng yêu nước.
                 </span>
               </li>
               <li className="flex items-start gap-2">
@@ -747,22 +741,22 @@ function SlideTwoDoubleYoke({
           {/* Pressure Breakdown Pills */}
           <div className="grid w-full grid-cols-2 gap-2 text-left text-xs">
             <div className="rounded-lg border border-[#524838] bg-[#24211C] p-2.5">
-              <span className="font-bold text-[#D8B779]">Mọi tầng lớp bị bần cùng</span>
+              <span className="font-bold text-[#D8B779]">Nhiều tầng lớp chịu sức ép</span>
               <p className="mt-0.5 text-[#BFB299]">
-                Công nhân, nông dân, tiểu tư sản đến tư sản dân tộc đều chịu áp bức.
+                Đời sống công nhân, nông dân và các tầng lớp khác chịu tác động ở mức độ khác nhau.
               </p>
             </div>
             <div className="rounded-lg border border-[#524838] bg-[#24211C] p-2.5">
-              <span className="font-bold text-[#D8B779]">Mâu thuẫn dân tộc đỉnh điểm</span>
+              <span className="font-bold text-[#D8B779]">Mâu thuẫn dân tộc gay gắt hơn</span>
               <p className="mt-0.5 text-[#BFB299]">
-                Toàn thể dân tộc Việt Nam đối đầu trực diện với đế quốc Pháp – Nhật.
+                Sự thống trị của Pháp và Nhật làm yêu cầu giải phóng dân tộc thêm cấp bách.
               </p>
             </div>
           </div>
 
           <div className="flex w-full items-center justify-center gap-2 rounded-lg border border-[#D8B779]/40 bg-[#D8B779]/10 px-3 py-2 text-xs font-semibold text-[#D8B779]">
             <Flame className="h-4 w-4 shrink-0 text-[#A83B32]" aria-hidden="true" />
-            <span>Quyền lợi giải phóng dân tộc cao hơn hết thảy!</span>
+            <span>Giải phóng dân tộc thêm cấp bách</span>
           </div>
         </div>
 
@@ -806,7 +800,7 @@ function SlideTwoDoubleYoke({
               <li className="flex items-start gap-2">
                 <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#A83B32]" />
                 <span>
-                  <strong>Gánh nặng quân phí:</strong> Bắt chính quyền Pháp nộp tiền và lương thực nuôi quân Nhật — mọi gánh nặng trút lên dân ta.
+                  <strong>Gánh nặng quân phí:</strong> Nhật buộc chính quyền Pháp cung cấp tiền và lương thực, làm tăng gánh nặng lên người dân.
                 </span>
               </li>
             </ul>
@@ -819,7 +813,7 @@ function SlideTwoDoubleYoke({
               onClick={() => onZoom(japanImg)}
               className="group mt-3 flex items-center gap-3 rounded-lg border border-[#1A1916]/25 bg-[#171613] p-2 text-left transition hover:border-[#D8B779]"
             >
-              <img
+              <ArchiveImage
                 src={japanImg.src}
                 alt={japanImg.alt}
                 className="h-24 w-36 shrink-0 rounded object-cover"
@@ -840,8 +834,8 @@ function SlideTwoDoubleYoke({
 
       {/* Bottom Takeaway Bar */}
       <div className="shrink-0 rounded-lg border-l-4 border-[#A83B32] bg-[#E4D6B8] px-4 py-2 text-xs font-medium text-[#1A1916] sm:text-sm">
-        <strong className="font-bold text-[#A83B32]">Hệ quả tất yếu: </strong>
-        Sự áp bức, bóc lột tàn bạo của cả Pháp và Nhật đẩy mâu thuẫn dân tộc lên cao chưa từng có — đặt ra yêu cầu bức thiết phải thay đổi chiến lược đấu tranh.
+        <strong className="font-bold text-[#A83B32]">Hệ quả từ 09/1940: </strong>
+        Ách thống trị Pháp – Nhật làm mâu thuẫn dân tộc gay gắt hơn và thúc đẩy việc tiếp tục chuyển hướng đã bắt đầu ở TW VI (11/1939).
       </div>
     </div>
   );
@@ -858,8 +852,8 @@ const COMPARISON_ROWS = [
   },
   {
     criteria: 'Mục tiêu chiến lược',
-    before: 'Cải thiện đời sống, bảo vệ quyền lợi dân chủ trong khuôn khổ thuộc địa.',
-    after: 'Đánh đổ đế quốc và tay sai, giành độc lập hoàn toàn cho dân tộc (tạm điều chỉnh khẩu hiệu ruộng đất).',
+    before: 'Độc lập dân tộc vẫn là mục tiêu lâu dài; các yêu sách dân chủ là nhiệm vụ trước mắt.',
+    after: 'Độc lập dân tộc vẫn là mục tiêu chiến lược, nay trở thành nhiệm vụ trực tiếp và cấp bách.',
   },
   {
     criteria: 'Phương thức đấu tranh',
@@ -883,7 +877,7 @@ function SlideThreeStrategicPivot() {
         <div>
           <span className="inline-flex items-center gap-1.5 rounded-md bg-[#A83B32]/12 px-2.5 py-0.5 text-xs font-bold text-[#A83B32]">
             <Scale className="h-3.5 w-3.5" aria-hidden="true" />
-            Slide 3/5 · Tất yếu lịch sử của bước ngoặt 1939
+            Slide 3/5 · Cơ sở của bước ngoặt 1939
           </span>
           <h2 className="mt-1 font-serif-heading text-2xl font-black uppercase tracking-tight text-[#1A1916] sm:text-3xl lg:text-[32px]">
             Tại sao phải chuyển hướng chiến lược?
@@ -892,6 +886,7 @@ function SlideThreeStrategicPivot() {
 
         {/* Highlighted Transformation Pill */}
         <div className="inline-flex items-center gap-2 rounded-full border-2 border-[#A83B32] bg-[#171613] px-4 py-1.5 text-xs font-bold text-[#F2E4C9] shadow">
+          <span>Ưu tiên trước mắt:</span>
           <span className="text-[#BFB299]">Dân sinh, dân chủ</span>
           <motion.span
             animate={prefersReducedMotion ? undefined : { x: [0, 4, 0] }}
@@ -969,7 +964,7 @@ function SlideThreeStrategicPivot() {
       {/* Bottom Analytical Synthesis */}
       <div className="shrink-0 rounded-lg border-l-4 border-[#A83B32] bg-[#E4D6B8] px-4 py-2 text-xs font-medium text-[#1A1916] sm:text-sm">
         <strong className="font-bold text-[#A83B32]">Lý do cốt lõi: </strong>
-        Khi chiến tranh thế giới bùng nổ và quyền tự do bị xóa bỏ, giữ nguyên khẩu hiệu cũ không còn phản ánh thực tiễn — chỉ có đặt <strong>độc lập dân tộc</strong> lên trước hết mới tập hợp được toàn dân.
+        Thế chiến II bùng nổ và Pháp tăng đàn áp ở Đông Dương. Trong bối cảnh đó, Đảng đưa <strong>giải phóng dân tộc</strong> lên hàng đầu để tập hợp rộng rãi các lực lượng yêu nước.
       </div>
     </div>
   );
@@ -983,7 +978,7 @@ const TW6_POLICIES = [
     num: '01',
     title: 'Đặt giải phóng dân tộc lên hàng đầu',
     detail:
-      'Khẳng định nhiệm vụ chống đế quốc, giải phóng dân tộc là nhiệm vụ bức thiết nhất, đứng trên mọi lợi ích bộ phận.',
+      'Xác định chống đế quốc, giải phóng dân tộc là nhiệm vụ cấp bách trước mắt.',
   },
   {
     num: '02',
@@ -1046,7 +1041,7 @@ function SlideFourTW6({ onZoom }: { onZoom: (img: HistoricalImage) => void }) {
           {/* Portrait Container */}
           {nvcImg && (
             <div className="group relative flex min-h-[210px] flex-1 items-center justify-center overflow-hidden rounded-lg border border-[#D8B779]/40 bg-[#24211C] p-2">
-              <img
+              <ArchiveImage
                 src={nvcImg.src}
                 alt={nvcImg.alt}
                 className="max-h-full max-w-full rounded object-contain transition duration-300 group-hover:scale-[1.03]"
@@ -1132,7 +1127,7 @@ function SlideFourTW6({ onZoom }: { onZoom: (img: HistoricalImage) => void }) {
               <span>Ý nghĩa lịch sử của Hội nghị Trung ương VI:</span>
             </div>
             <p className="mt-1 leading-relaxed">
-              <strong>Mở đầu</strong> quá trình chuyển hướng chỉ đạo chiến lược của Đảng (1939–1945) — đánh dấu sự nhạy bén trong việc nắm bắt chuyển biến tình hình quốc tế để đặt giải phóng dân tộc lên hàng đầu.
+              <strong>Mở đầu</strong> quá trình chuyển hướng trong bối cảnh Thế chiến II bùng nổ và Pháp tăng đàn áp. TW VI (11/1939) diễn ra trước khi Nhật vào Đông Dương (09/1940), nên sự kiện này không phải nguyên nhân của quyết định TW VI.
             </p>
           </div>
         </div>
@@ -1268,7 +1263,7 @@ function SlideFiveTW7({
                 className="group flex min-h-0 h-full flex-col overflow-hidden rounded-xl border border-[#1A1916]/30 bg-[#171613] text-left transition hover:border-[#D8B779]"
               >
                 <div className="relative min-h-0 w-full flex-1 overflow-hidden bg-[#171613]">
-                  <img
+                  <ArchiveImage
                     src={img.src}
                     alt={img.alt}
                     className={`h-full w-full transition duration-200 group-hover:scale-105 ${
@@ -1476,15 +1471,15 @@ function Chapter1ResearchB() {
     },
     {
       time: '00:50–01:30 · Slide 2 (Việt Nam: Một cổ hai tròng)',
-      text: '“Pháp không mất quyền cai trị ngay năm 1940 mà thỏa hiệp với Nhật, duy trì bộ máy thống trị đến tháng 3/1945. Nhân dân Việt Nam chịu cảnh ‘một cổ hai tròng’: vừa bị Pháp đàn áp, vơ vét theo kinh tế chỉ huy, vừa bị Nhật cướp tài nguyên, ép nhổ lúa trồng đay. Mâu thuẫn dân tộc đẩy lên gay gắt hơn bao giờ hết.”',
+      text: '“Pháp không mất quyền cai trị ngay năm 1940 mà thỏa hiệp với Nhật, duy trì bộ máy thống trị đến tháng 3/1945. Nhân dân Việt Nam chịu cảnh ‘một cổ hai tròng’: vừa bị Pháp đàn áp, vơ vét theo kinh tế chỉ huy, vừa bị Nhật cướp tài nguyên, ép nhổ lúa trồng đay. Mâu thuẫn dân tộc vì thế trở nên gay gắt hơn.”',
     },
     {
       time: '01:30–02:10 · Slide 3 (Tại sao phải chuyển hướng?)',
-      text: '“Khi hoàn cảnh thay đổi căn bản, đường lối phải phản ánh thực tế. So sánh hai giai đoạn cho thấy sự chuyển đổi rõ rệt: nhiệm vụ từ dân sinh, dân chủ chuyển sang giải phóng dân tộc; phương thức từ công khai hợp pháp sang bí mật, tiến tới vũ trang; mặt trận từ Mặt trận Dân chủ sang Mặt trận phản đế.”',
+      text: '“Độc lập dân tộc vẫn là mục tiêu chiến lược. Điều thay đổi là thứ tự ưu tiên trước mắt: từ các yêu sách dân sinh, dân chủ sang đặt giải phóng dân tộc lên hàng đầu. Phương thức chuyển trọng tâm từ hoạt động công khai, hợp pháp sang hoạt động bí mật và chuẩn bị khởi nghĩa; mặt trận chuyển từ Mặt trận Dân chủ sang Mặt trận phản đế.”',
     },
     {
       time: '02:10–02:50 · Slide 4 (Hội nghị Trung ương VI – 11/1939)',
-      text: '“Ngày 6–9/11/1939 tại Bà Điểm, Hóc Môn, Gia Định, Hội nghị Trung ương VI do Tổng Bí thư Nguyễn Văn Cừ chủ trì đã đề ra 4 chủ trương lớn: đặt giải phóng dân tộc lên hàng đầu, điều chỉnh khẩu hiệu ruộng đất, chủ trương lập Mặt trận thống nhất dân tộc phản đế Đông Dương và chuyển hình thức đấu tranh. Đây là bước ngoặt mở đầu quá trình chuyển hướng chiến lược.”',
+      text: '“Ngày 6–9/11/1939 tại Bà Điểm, Hóc Môn, Gia Định, Hội nghị Trung ương VI do Tổng Bí thư Nguyễn Văn Cừ chủ trì đã đặt giải phóng dân tộc lên hàng đầu, điều chỉnh khẩu hiệu ruộng đất, chủ trương lập Mặt trận phản đế và chuyển hình thức đấu tranh. Hội nghị mở đầu chuyển hướng trong bối cảnh chiến tranh và Pháp tăng đàn áp. Nhật đến tháng 9/1940 mới vào Đông Dương, nên không phải nguyên nhân của quyết định TW VI.”',
     },
     {
       time: '02:50–03:20 · Slide 5 (Hội nghị Trung ương VII – 11/1940 & chuyển giao)',

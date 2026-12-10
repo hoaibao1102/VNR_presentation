@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import { ArrowRight, Calendar } from 'lucide-react';
 import { CHAPTERS_MAP } from '../data/chapters';
 import { EVENTS_MAP, HISTORICAL_EVENTS, MAJOR_MILESTONES } from '../data/events';
@@ -20,16 +19,11 @@ export function TimelineOverview({
   onOpenChapter,
 }: TimelineOverviewProps) {
   const activeEvent = EVENTS_MAP[selectedEventId] ?? HISTORICAL_EVENTS[0];
-  const [activeMajorId, setActiveMajorId] = useState<string>(activeEvent.majorId);
+  const activeMajorId = activeEvent.majorId;
 
   const subEvents = HISTORICAL_EVENTS.filter((e) => e.majorId === activeMajorId);
   const currentMajor = MAJOR_MILESTONES.find((m) => m.id === activeMajorId) ?? MAJOR_MILESTONES[0];
   const targetChapter = CHAPTERS_MAP[activeEvent.chapterId];
-
-  const handleMajorClick = (majorId: string, defaultEventId: string) => {
-    setActiveMajorId(majorId);
-    onSelectEvent(defaultEventId);
-  };
 
   return (
     <section className="flex min-h-0 flex-1 flex-col gap-3 overflow-hidden rounded-2xl border border-[#524838] bg-[#24211C] p-4 lg:p-5">
@@ -61,7 +55,8 @@ export function TimelineOverview({
             <button
               key={m.id}
               type="button"
-              onClick={() => handleMajorClick(m.id, m.defaultEventId)}
+              onClick={() => onSelectEvent(m.defaultEventId)}
+              aria-pressed={isCurrent}
               className={`rounded-xl border p-3 text-left transition ${
                 isCurrent
                   ? 'border-[#D8B779] bg-[#D8B779]/15'
@@ -102,6 +97,7 @@ export function TimelineOverview({
                   key={ev.id}
                   type="button"
                   onClick={() => onSelectEvent(ev.id)}
+                  aria-pressed={selected}
                   className={`flex items-start gap-3 rounded-lg border p-3 text-left transition ${
                     selected
                       ? 'border-[#D8B779] bg-[#D8B779]/12'
