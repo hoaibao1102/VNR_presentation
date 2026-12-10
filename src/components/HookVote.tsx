@@ -7,12 +7,14 @@ import {
   ChevronRight,
   Eye,
   Lightbulb,
+  PartyPopper,
   Pause,
   Play,
   RotateCcw,
   Sparkles,
 } from 'lucide-react';
 import { RebusIllustration, type RebusId } from './RebusIllustration';
+import { triggerCelebration } from '../utils/celebrate';
 
 interface HookVoteProps {
   onProceedToTimeline: () => void;
@@ -261,11 +263,15 @@ export function HookVote({ onProceedToTimeline }: HookVoteProps) {
 
             {isRevealed && (
               <motion.div
-                initial={prefersReducedMotion ? false : { opacity: 0, y: 6 }}
-                animate={{ opacity: 1, y: 0 }}
-                className="w-full rounded-xl border border-[#D8B779]/50 bg-[#EFE5CF] px-5 py-3 text-center text-sm font-medium text-[#1A1916] sm:text-base"
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 6, scale: 0.96 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                className="flex w-full items-center justify-center gap-2 rounded-xl border border-[#D8B779]/50 bg-[#EFE5CF] px-5 py-3 text-center text-sm font-medium text-[#1A1916] sm:text-base"
               >
-                {puzzle.note}
+                <PartyPopper className="h-5 w-5 shrink-0 text-[#A83B32]" aria-hidden="true" />
+                <span>
+                  <strong className="text-[#A83B32]">Chúc mừng! </strong>
+                  {puzzle.note}
+                </span>
               </motion.div>
             )}
           </motion.div>
@@ -290,12 +296,23 @@ export function HookVote({ onProceedToTimeline }: HookVoteProps) {
             onClick={() => {
               setTimerRunning(false);
               setRevealedMap((prev) => ({ ...prev, [puzzle.id]: true }));
+              triggerCelebration(puzzle.isBridge ? 'grand' : 'normal', Boolean(prefersReducedMotion));
             }}
             disabled={isRevealed}
             className="inline-flex items-center gap-1.5 rounded-lg bg-[#D8B779] px-4 py-2 text-sm font-semibold text-[#171613] transition hover:bg-[#E5C992] disabled:opacity-50"
           >
             <Eye className="h-4 w-4" aria-hidden="true" />
             <span>{isRevealed ? 'Đã mở đáp án' : 'Mở đáp án'}</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => triggerCelebration('normal', Boolean(prefersReducedMotion))}
+            title="Bắn pháo giấy chúc mừng người trả lời đúng"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-[#A83B32]/70 bg-[#A83B32]/20 px-3 py-2 text-xs font-semibold text-[#F2E4C9] transition hover:bg-[#A83B32]"
+          >
+            <PartyPopper className="h-4 w-4 text-[#D8B779]" aria-hidden="true" />
+            <span>Chúc mừng!</span>
           </button>
 
           <button

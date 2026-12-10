@@ -6,6 +6,7 @@ import {
   Gift,
   KeyRound,
   Lightbulb,
+  PartyPopper,
   Pause,
   Play,
   RotateCcw,
@@ -13,6 +14,7 @@ import {
 } from 'lucide-react';
 import { CROSSWORD_ROWS, CROSSWORD_VERTICAL } from '../data/quiz';
 import { SOURCES_MAP } from '../data/sources';
+import { triggerCelebration } from '../utils/celebrate';
 
 interface PersistedCrosswordState {
   version: 3;
@@ -137,6 +139,7 @@ export function QuizGame() {
         ? prev.revealedRowIds
         : [...prev.revealedRowIds, activeRow.id],
     }));
+    triggerCelebration('normal', Boolean(prefersReducedMotion));
   };
 
   const revealVerticalKeyword = () => {
@@ -146,6 +149,7 @@ export function QuizGame() {
       verticalRevealed: true,
       revealedRowIds: CROSSWORD_ROWS.map((r) => r.id),
     }));
+    triggerCelebration('grand', Boolean(prefersReducedMotion));
   };
 
   const handleReset = () => {
@@ -170,6 +174,16 @@ export function QuizGame() {
         </div>
 
         <div className="flex flex-wrap items-center gap-1.5">
+          <button
+            type="button"
+            onClick={() => triggerCelebration('normal', Boolean(prefersReducedMotion))}
+            title="Bắn pháo giấy chúc mừng người trả lời đúng"
+            className="inline-flex items-center gap-1 rounded-md border border-[#A83B32]/70 bg-[#A83B32]/20 px-3 py-1.5 text-xs font-semibold text-[#F2E4C9] transition hover:bg-[#A83B32]"
+          >
+            <PartyPopper className="h-3.5 w-3.5 text-[#D8B779]" aria-hidden="true" />
+            <span>Chúc mừng!</span>
+          </button>
+
           <button
             type="button"
             onClick={revealVerticalKeyword}

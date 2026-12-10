@@ -17,7 +17,7 @@ export const CHAPTERS: Chapter[] = [
     presenter: 'Lê Phạm Hoài Bảo',
     studentId: 'SE181860',
     title: 'Bối cảnh và chuyển hướng',
-    subtitle: 'Từ phong trào dân chủ 1936–1939 đến bước ngoặt TW6 & TW7',
+    subtitle: 'Từ phong trào dân chủ 1936–1939 đến bước ngoặt TW VI & TW VII',
     durationSeconds: 200,
     extendedDurationSeconds: 300,
     eventIds: ['ww2', 'tw6', 'france', 'japan', 'tw7'],
@@ -25,7 +25,7 @@ export const CHAPTERS: Chapter[] = [
       '01/09/1939: Chiến tranh thế giới thứ hai bùng nổ.',
       '06/1940: Pháp thất bại trước Đức; 09/1940: Nhật tiến vào Đông Dương.',
       'Nhân dân chịu sự thống trị Pháp–Nhật: “một cổ hai tròng”.',
-      'TW6 (11/1939) mở đầu chuyển hướng; TW7 (11/1940) tiếp tục phát triển.',
+      'TW VI (11/1939) mở đầu chuyển hướng; TW VII (11/1940) tiếp tục phát triển.',
     ],
     significanceSummary:
       'Đặt nhiệm vụ giải phóng dân tộc lên hàng đầu, mở đầu chuyển hướng chiến lược phù hợp hoàn cảnh thời chiến.',
@@ -35,12 +35,12 @@ export const CHAPTERS: Chapter[] = [
         body: 'Giai đoạn 1936–1939, phong trào dân chủ tập trung đòi tự do, dân sinh, hòa bình bằng hình thức công khai, hợp pháp và nửa hợp pháp. Khi chiến tranh bùng nổ, chính quyền thuộc địa tăng đàn áp, vơ vét và huy động nguồn lực. Nhật tiến vào Đông Dương từ tháng 9/1940; Pháp tiếp tục duy trì bộ máy dưới sức ép của Nhật cho đến tháng 3/1945 (không nhầm Pháp đã mất hoàn toàn quyền cai trị năm 1940). Đức tấn công Liên Xô tháng 6/1941; chiến tranh Thái Bình Dương bùng nổ tháng 12/1941.',
       },
       {
-        heading: 'Hội nghị TW6 (11/1939) & TW7 (11/1940)',
-        body: 'Hội nghị TW6 ngày 6–9/11/1939 tại Bà Điểm, Hóc Môn, Gia Định, do Nguyễn Văn Cừ chủ trì: đặt nhiệm vụ chống đế quốc, giải phóng dân tộc lên trước; điều chỉnh khẩu hiệu ruộng đất; chủ trương mặt trận dân tộc thống nhất phản đế Đông Dương; chuyển hình thức hoạt động phù hợp hoàn cảnh. TW7 tháng 11/1940 tiếp tục chủ trương, duy trì lực lượng Bắc Sơn, thảo luận điều kiện khởi nghĩa và chủ trương hoãn khởi nghĩa Nam Kỳ; quyết định không đến kịp trước khi khởi nghĩa nổ ra.',
+        heading: 'Hội nghị TW VI (11/1939) & TW VII (11/1940)',
+        body: 'Hội nghị TW VI ngày 6–9/11/1939 tại Bà Điểm, Hóc Môn, Gia Định, do Nguyễn Văn Cừ chủ trì: đặt nhiệm vụ chống đế quốc, giải phóng dân tộc lên trước; điều chỉnh khẩu hiệu ruộng đất; chủ trương mặt trận dân tộc thống nhất phản đế Đông Dương; chuyển hình thức hoạt động phù hợp hoàn cảnh. TW VII tháng 11/1940 tiếp tục chủ trương, duy trì lực lượng Bắc Sơn, thảo luận điều kiện khởi nghĩa và chủ trương hoãn khởi nghĩa Nam Kỳ; quyết định không đến kịp trước khi khởi nghĩa nổ ra.',
       },
     ],
     notes:
-      '“Trước năm 1939, mục tiêu trước mắt của phong trào là dân chủ và cải thiện đời sống. Nhưng khi chiến tranh thế giới bùng nổ, hoàn cảnh thay đổi. Pháp tăng đàn áp, Nhật tiến vào Đông Dương năm 1940. Vì vậy Hội nghị Trung ương 6 mở đầu chuyển hướng, đưa nhiệm vụ giải phóng dân tộc lên trước. Hội nghị 7 tiếp tục phát triển chủ trương ấy. Điều quan trọng là đường lối phải phản ánh tình hình thực tế. Nhưng làm sao để tập hợp toàn dân vào một mục tiêu? Phần tiếp theo sẽ giải thích.”',
+      '“Trước năm 1939, mục tiêu trước mắt của phong trào là dân chủ và cải thiện đời sống. Nhưng khi chiến tranh thế giới bùng nổ, hoàn cảnh thay đổi. Pháp tăng đàn áp, Nhật tiến vào Đông Dương năm 1940. Vì vậy Hội nghị Trung ương VI mở đầu chuyển hướng, đưa nhiệm vụ giải phóng dân tộc lên trước. Hội nghị 7 tiếp tục phát triển chủ trương ấy. Điều quan trọng là đường lối phải phản ánh tình hình thực tế. Nhưng làm sao để tập hợp toàn dân vào một mục tiêu? Phần tiếp theo sẽ giải thích.”',
     transition: 'Làm sao để tập hợp toàn dân vào một mục tiêu thống nhất?',
     imageIds: ['ww2-1939', 'france-1940', 'ww2-context', 'nguyen-van-cu'],
     sourceIds: ['S01', 'S02', 'S03'],
@@ -73,22 +73,22 @@ export const CHAPTERS: Chapter[] = [
     number: 2,
     presenter: 'Đoàn Đình Huy',
     studentId: 'SE180414',
-    title: 'Hội nghị Trung ương 8 và Việt Minh',
+    title: 'Hội nghị Trung ương VIII và Việt Minh',
     subtitle: 'Hoàn chỉnh chuyển hướng chiến lược & xây dựng khối đại đoàn kết',
     durationSeconds: 200,
     extendedDurationSeconds: 300,
     eventIds: ['pacbo', 'tw8', 'vietminh', 'program'],
     slideBullets: [
       '28/01/1941: Nguyễn Ái Quốc trở về nước tại Pác Bó, Cao Bằng.',
-      '10–19/05/1941: Hội nghị Trung ương 8 hoàn chỉnh chuyển hướng chiến lược.',
+      '10–19/05/1941: Hội nghị Trung ương VIII hoàn chỉnh chuyển hướng chiến lược.',
       '19/05/1941: Mặt trận Việt Minh ra đời — ưu tiên độc lập, đoàn kết, chuẩn bị khởi nghĩa.',
     ],
     significanceSummary:
       'Hoàn chỉnh đường lối độc lập dân tộc và lập Mặt trận Việt Minh nhằm tập hợp rộng rãi mọi tầng lớp yêu nước.',
     researchSections: [
       {
-        heading: 'Hội nghị Trung ương 8 tại Pác Bó',
-        body: 'Nguyễn Ái Quốc trở về sau khoảng 30 năm hoạt động ở nước ngoài. TW8 tại lán Khuổi Nậm (Pác Bó, Cao Bằng) do Người chủ trì đã hoàn chỉnh chuyển hướng chiến lược: đặt giải phóng dân tộc lên hàng đầu; tạm gác khẩu hiệu cách mạng ruộng đất triệt để nhưng không từ bỏ quyền lợi nông dân (giảm tô, giảm tức, xử lý ruộng đất của đế quốc và Việt gian); giải quyết vấn đề dân tộc trong phạm vi từng nước Đông Dương; lập Việt Minh; coi chuẩn bị khởi nghĩa vũ trang là nhiệm vụ trung tâm; hướng tới chính quyền dân chủ cộng hòa.',
+        heading: 'Hội nghị Trung ương VIII tại Pác Bó',
+        body: 'Nguyễn Ái Quốc trở về sau khoảng 30 năm hoạt động ở nước ngoài. TW VIII tại lán Khuổi Nậm (Pác Bó, Cao Bằng) do Người chủ trì đã hoàn chỉnh chuyển hướng chiến lược: đặt giải phóng dân tộc lên hàng đầu; tạm gác khẩu hiệu cách mạng ruộng đất triệt để nhưng không từ bỏ quyền lợi nông dân (giảm tô, giảm tức, xử lý ruộng đất của đế quốc và Việt gian); giải quyết vấn đề dân tộc trong phạm vi từng nước Đông Dương; lập Việt Minh; coi chuẩn bị khởi nghĩa vũ trang là nhiệm vụ trung tâm; hướng tới chính quyền dân chủ cộng hòa.',
       },
       {
         heading: 'Bản chất Mặt trận Việt Minh',
@@ -96,7 +96,7 @@ export const CHAPTERS: Chapter[] = [
       },
     ],
     notes:
-      'Kịch bản chính thức: src/docs/HUY_SPEAKER_SCRIPT.md (5–7 phút). Mạch nói: Bối cảnh → Sáu quyết định của TW8 → Mặt trận Việt Minh → Ý nghĩa và chuyển tiếp.',
+      'Kịch bản chính thức: src/docs/HUY_SPEAKER_SCRIPT.md (5–7 phút). Mạch nói: Bối cảnh → Sáu quyết định của TW VIII → Mặt trận Việt Minh → Ý nghĩa và chuyển tiếp.',
     transition: 'Quá trình chuẩn bị lực lượng chính trị, lực lượng vũ trang và căn cứ địa đã diễn ra như thế nào? Mời Vũ Minh Quang.',
     imageIds: ['tw8-site', 'tw8-resolution'],
     sourceIds: ['S04', 'S05'],

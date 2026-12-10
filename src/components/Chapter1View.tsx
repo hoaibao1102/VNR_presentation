@@ -55,13 +55,13 @@ const C1_SLIDES = [
   {
     index: 3,
     numberLabel: '04 / 05',
-    shortTitle: 'Hội nghị TW6',
+    shortTitle: 'Hội nghị TW VI',
     duration: '02:10–02:50',
   },
   {
     index: 4,
     numberLabel: '05 / 05',
-    shortTitle: 'Hội nghị TW7',
+    shortTitle: 'Hội nghị TW VII',
     duration: '02:50–03:20',
   },
 ];
@@ -1019,7 +1019,7 @@ function SlideFourTW6({ onZoom }: { onZoom: (img: HistoricalImage) => void }) {
             Slide 4/5 · Bước ngoặt mở đầu (6–9/11/1939)
           </span>
           <h2 className="mt-1 font-serif-heading text-2xl font-black uppercase tracking-tight text-[#1A1916] sm:text-3xl lg:text-[32px]">
-            Hội nghị Trung ương 6 (11/1939)
+            Hội nghị Trung ương VI (11/1939)
           </h2>
         </div>
 
@@ -1029,7 +1029,7 @@ function SlideFourTW6({ onZoom }: { onZoom: (img: HistoricalImage) => void }) {
           rel="noreferrer"
           className="inline-flex items-center gap-1.5 rounded-lg border border-[#1A1916]/30 bg-[#F7F0DF] px-3 py-1.5 font-mono text-xs font-semibold text-[#1A1916] hover:border-[#A83B32] hover:text-[#A83B32]"
         >
-          <span>Văn kiện Nghị quyết TW6 (S01)</span>
+          <span>Văn kiện Nghị quyết TW VI (S01)</span>
           <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
         </a>
       </div>
@@ -1129,7 +1129,7 @@ function SlideFourTW6({ onZoom }: { onZoom: (img: HistoricalImage) => void }) {
           <div className="shrink-0 rounded-xl border-2 border-[#A83B32] bg-[#A83B32]/12 px-4 py-3 text-xs text-[#1A1916] sm:text-sm">
             <div className="flex items-center gap-2 font-bold text-[#A83B32]">
               <Sparkles className="h-4 w-4 shrink-0" aria-hidden="true" />
-              <span>Ý nghĩa lịch sử của Hội nghị Trung ương 6:</span>
+              <span>Ý nghĩa lịch sử của Hội nghị Trung ương VI:</span>
             </div>
             <p className="mt-1 leading-relaxed">
               <strong>Mở đầu</strong> quá trình chuyển hướng chỉ đạo chiến lược của Đảng (1939–1945) — đánh dấu sự nhạy bén trong việc nắm bắt chuyển biến tình hình quốc tế để đặt giải phóng dân tộc lên hàng đầu.
@@ -1142,13 +1142,13 @@ function SlideFourTW6({ onZoom }: { onZoom: (img: HistoricalImage) => void }) {
 }
 
 /* =========================================================================
-   SLIDE 5/5: HỘI NGHỊ TRUNG ƯƠNG 7 (11/1940) & TIMELINE TW6 → TW7 → TW8
+   SLIDE 5/5: HỘI NGHỊ TRUNG ƯƠNG 7 (11/1940) & TIMELINE TW VI → TW VII → TW VIII
    ========================================================================= */
 const TW7_DECISIONS = [
   {
     id: 'continue',
     badge: '01 · Đường lối',
-    title: 'Tiếp tục chuyển hướng TW6',
+    title: 'Tiếp tục chuyển hướng TW VI',
     detail:
       'Khẳng định chủ trương đặt giải phóng dân tộc lên hàng đầu, xác định rõ kẻ thù chính của nhân dân Đông Dương là đế quốc Pháp – Nhật.',
   },
@@ -1170,7 +1170,7 @@ const TW7_DECISIONS = [
 
 const SHIFT_CHAIN = [
   {
-    code: 'TW6',
+    code: 'TW VI',
     date: '11/1939',
     stage: 'MỞ ĐẦU',
     place: 'Bà Điểm, Gia Định',
@@ -1178,7 +1178,7 @@ const SHIFT_CHAIN = [
     status: 'done' as const,
   },
   {
-    code: 'TW7',
+    code: 'TW VII',
     date: '11/1940',
     stage: 'TIẾP TỤC',
     place: 'Đình Bảng, Bắc Ninh',
@@ -1186,7 +1186,7 @@ const SHIFT_CHAIN = [
     status: 'current' as const,
   },
   {
-    code: 'TW8',
+    code: 'TW VIII',
     date: '05/1941',
     stage: 'HOÀN CHỈNH',
     place: 'Pác Bó, Cao Bằng',
@@ -1216,7 +1216,7 @@ function SlideFiveTW7({
             Slide 5/5 · Tiếp nối chuyển hướng &amp; kết nối Chapter 2
           </span>
           <h2 className="mt-1 font-serif-heading text-2xl font-black uppercase tracking-tight text-[#1A1916] sm:text-3xl lg:text-[32px]">
-            Hội nghị Trung ương 7 (11/1940)
+            Hội nghị Trung ương VII (11/1940)
           </h2>
         </div>
         <span className="rounded-md border border-[#1A1916]/25 bg-[#F7F0DF] px-3 py-1 font-mono text-xs font-semibold text-[#524838]">
@@ -1257,7 +1257,7 @@ function SlideFiveTW7({
         {/* Paired Archival Evidence: Bắc Sơn & Nam Kỳ (Full-width clear images) */}
         <div className="grid min-h-0 grid-cols-2 gap-2.5 overflow-hidden lg:col-span-4 lg:grid-cols-1 lg:grid-rows-[minmax(0,1fr)_minmax(0,1fr)]">
           {[
-            { img: bacSonImg, tag: 'Bắc Sơn (27/09/1940)', note: 'TW7 chủ trương duy trì đội du kích', isMap: true },
+            { img: bacSonImg, tag: 'Bắc Sơn (27/09/1940)', note: 'TW VII chủ trương duy trì đội du kích', isMap: true },
             { img: namKyImg, tag: 'Nam Kỳ (23/11/1940)', note: 'Lệnh hoãn chưa đến kịp trước giờ nổ ra', isMap: false },
           ].map(({ img, tag, note, isMap }) =>
             img ? (
@@ -1295,9 +1295,9 @@ function SlideFiveTW7({
         </div>
       </div>
 
-      {/* LOWER TIER: Animated Timeline TW6 (Mở đầu) → TW7 (Tiếp tục) → TW8 (Hoàn chỉnh) */}
-      <div className="shrink-0 rounded-xl border-2 border-[#524838] bg-[#171613] p-4 text-[#F2E4C9] shadow-md">
-        <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2">
+      {/* LOWER TIER: Animated Timeline TW VI (Mở đầu) → TW VII (Tiếp tục) → TW VIII (Hoàn chỉnh) */}
+      <div className="shrink-0 rounded-xl border-2 border-[#524838] bg-[#171613] px-4 py-3 text-[#F2E4C9] shadow-md">
+        <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
           <span className="font-mono text-xs font-bold uppercase tracking-widest text-[#D8B779]">
             Tiến trình chuyển hướng chỉ đạo chiến lược (1939–1941)
           </span>
@@ -1306,35 +1306,36 @@ function SlideFiveTW7({
             onClick={onGoChapter2}
             className="inline-flex items-center gap-1.5 rounded-lg bg-[#D8B779] px-3 py-1 text-xs font-bold text-[#171613] transition hover:bg-[#E5C992]"
           >
-            <span>Chuyển sang Chapter 2 · TW8 &amp; Việt Minh</span>
+            <span>Chuyển sang Chapter 2 · TW VIII &amp; Việt Minh</span>
             <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
           </button>
         </div>
 
-        {/* Connecting Animated Track */}
-        <div className="relative">
+        {/* Dedicated Animated SVG Node Rail ABOVE the 3 cards */}
+        <div className="relative mb-2 hidden md:block">
           <svg
-            viewBox="0 0 1000 12"
+            viewBox="0 0 1000 16"
             preserveAspectRatio="none"
             aria-hidden="true"
-            className="pointer-events-none absolute left-[16%] right-[16%] top-[18px] hidden h-3 w-[68%] md:block"
+            className="pointer-events-none absolute left-[16.6%] right-[16.6%] top-1/2 h-4 w-[66.8%] -translate-y-1/2"
           >
             <line
               x1="0"
-              y1="6"
+              y1="8"
               x2="1000"
-              y2="6"
+              y2="8"
               stroke="#524838"
               strokeWidth="2.5"
               strokeDasharray="6 6"
             />
             <motion.line
               x1="0"
-              y1="6"
+              y1="8"
               x2="1000"
-              y2="6"
+              y2="8"
               stroke="#D8B779"
               strokeWidth="3"
+              strokeLinecap="round"
               initial={{ pathLength: 0 }}
               animate={{ pathLength: 1 }}
               transition={{
@@ -1344,53 +1345,70 @@ function SlideFiveTW7({
             />
           </svg>
 
-          <div className="relative z-10 grid grid-cols-1 gap-3 md:grid-cols-3">
-            {SHIFT_CHAIN.map((node, idx) => {
-              const isNext = node.status === 'next';
-              const isCurrent = node.status === 'current';
-              return (
-                <motion.div
-                  key={node.code}
-                  initial={prefersReducedMotion ? false : { opacity: 0, y: 8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{
-                    duration: prefersReducedMotion ? 0.05 : 0.3,
-                    delay: prefersReducedMotion ? 0 : idx * 0.14,
-                  }}
-                  className={`rounded-lg border p-3 ${
-                    isCurrent
-                      ? 'border-[#D8B779] bg-[#24211C] ring-1 ring-[#D8B779]/50'
-                      : isNext
-                      ? 'border-[#A83B32] bg-[#A83B32]/15'
-                      : 'border-[#524838] bg-[#24211C]/90'
+          <div className="relative z-10 grid grid-cols-3">
+            {SHIFT_CHAIN.map((node) => (
+              <div key={node.code} className="flex justify-center">
+                <span
+                  className={`flex h-4 w-4 items-center justify-center rounded-full border-2 ${
+                    node.status === 'current'
+                      ? 'border-[#D8B779] bg-[#D8B779] ring-4 ring-[#D8B779]/25'
+                      : node.status === 'next'
+                      ? 'border-[#A83B32] bg-[#A83B32] ring-4 ring-[#A83B32]/25'
+                      : 'border-[#D8B779] bg-[#24211C]'
                   }`}
                 >
-                  <div className="flex items-center justify-between gap-2">
-                    <div className="flex items-center gap-2">
-                      <span
-                        className={`rounded px-2 py-0.5 font-mono text-xs font-black ${
-                          isNext
-                            ? 'bg-[#A83B32] text-[#F2E4C9]'
-                            : 'bg-[#D8B779] text-[#171613]'
-                        }`}
-                      >
-                        {node.code} · {node.stage}
-                      </span>
-                    </div>
-                    <span className="font-mono text-xs text-[#D8B779]">
-                      {node.date}
-                    </span>
-                  </div>
-                  <p className="mt-1.5 text-xs leading-relaxed text-[#F2E4C9]/90">
-                    {node.desc}
-                  </p>
-                  <p className="mt-1 font-mono text-[10px] text-[#BFB299]">
-                    {isNext ? '➔ Tiếp nối ở Chapter 2 (Đoàn Đình Huy)' : node.place}
-                  </p>
-                </motion.div>
-              );
-            })}
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#171613]" />
+                </span>
+              </div>
+            ))}
           </div>
+        </div>
+
+        {/* 3 Solid Progression Cards */}
+        <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
+          {SHIFT_CHAIN.map((node, idx) => {
+            const isNext = node.status === 'next';
+            const isCurrent = node.status === 'current';
+            return (
+              <motion.div
+                key={node.code}
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{
+                  duration: prefersReducedMotion ? 0.05 : 0.3,
+                  delay: prefersReducedMotion ? 0 : idx * 0.14,
+                }}
+                className={`rounded-lg border p-2.5 ${
+                  isCurrent
+                    ? 'border-[#D8B779] bg-[#24211C] ring-1 ring-[#D8B779]/40'
+                    : isNext
+                    ? 'border-[#A83B32] bg-[#2C1B18]'
+                    : 'border-[#524838] bg-[#24211C]'
+                }`}
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span
+                    className={`rounded px-2 py-0.5 font-mono text-xs font-black ${
+                      isNext
+                        ? 'bg-[#A83B32] text-[#F2E4C9]'
+                        : 'bg-[#D8B779] text-[#171613]'
+                    }`}
+                  >
+                    {node.code} · {node.stage}
+                  </span>
+                  <span className="font-mono text-xs font-semibold text-[#D8B779]">
+                    {node.date}
+                  </span>
+                </div>
+                <p className="mt-1.5 text-xs leading-relaxed text-[#F2E4C9]/90">
+                  {node.desc}
+                </p>
+                <p className="mt-1 font-mono text-[10px] text-[#BFB299]">
+                  {isNext ? '➔ Tiếp nối ở Chapter 2 (Đoàn Đình Huy)' : node.place}
+                </p>
+              </motion.div>
+            );
+          })}
         </div>
       </div>
     </div>
@@ -1465,12 +1483,12 @@ function Chapter1ResearchB() {
       text: '“Khi hoàn cảnh thay đổi căn bản, đường lối phải phản ánh thực tế. So sánh hai giai đoạn cho thấy sự chuyển đổi rõ rệt: nhiệm vụ từ dân sinh, dân chủ chuyển sang giải phóng dân tộc; phương thức từ công khai hợp pháp sang bí mật, tiến tới vũ trang; mặt trận từ Mặt trận Dân chủ sang Mặt trận phản đế.”',
     },
     {
-      time: '02:10–02:50 · Slide 4 (Hội nghị Trung ương 6 – 11/1939)',
-      text: '“Ngày 6–9/11/1939 tại Bà Điểm, Hóc Môn, Gia Định, Hội nghị Trung ương 6 do Tổng Bí thư Nguyễn Văn Cừ chủ trì đã đề ra 4 chủ trương lớn: đặt giải phóng dân tộc lên hàng đầu, điều chỉnh khẩu hiệu ruộng đất, chủ trương lập Mặt trận thống nhất dân tộc phản đế Đông Dương và chuyển hình thức đấu tranh. Đây là bước ngoặt mở đầu quá trình chuyển hướng chiến lược.”',
+      time: '02:10–02:50 · Slide 4 (Hội nghị Trung ương VI – 11/1939)',
+      text: '“Ngày 6–9/11/1939 tại Bà Điểm, Hóc Môn, Gia Định, Hội nghị Trung ương VI do Tổng Bí thư Nguyễn Văn Cừ chủ trì đã đề ra 4 chủ trương lớn: đặt giải phóng dân tộc lên hàng đầu, điều chỉnh khẩu hiệu ruộng đất, chủ trương lập Mặt trận thống nhất dân tộc phản đế Đông Dương và chuyển hình thức đấu tranh. Đây là bước ngoặt mở đầu quá trình chuyển hướng chiến lược.”',
     },
     {
-      time: '02:50–03:20 · Slide 5 (Hội nghị Trung ương 7 – 11/1940 & chuyển giao)',
-      text: '“Tháng 11/1940, Hội nghị Trung ương 7 tiếp tục khẳng định đường lối chuyển hướng, chủ trương duy trì lực lượng du kích Bắc Sơn và thảo luận điều kiện khởi nghĩa, quyết định hoãn khởi nghĩa Nam Kỳ — dù lệnh không đến kịp. Như vậy TW6 mở đầu, TW7 tiếp tục; nhưng làm sao để hoàn chỉnh chiến lược và tập hợp toàn dân vào một mục tiêu? Xin mời bạn Đình Huy trình bày Chapter 2: Hội nghị Trung ương 8 và Việt Minh.”',
+      time: '02:50–03:20 · Slide 5 (Hội nghị Trung ương VII – 11/1940 & chuyển giao)',
+      text: '“Tháng 11/1940, Hội nghị Trung ương VII tiếp tục khẳng định đường lối chuyển hướng, chủ trương duy trì lực lượng du kích Bắc Sơn và thảo luận điều kiện khởi nghĩa, quyết định hoãn khởi nghĩa Nam Kỳ — dù lệnh không đến kịp. Như vậy TW VI mở đầu, TW VII tiếp tục; nhưng làm sao để hoàn chỉnh chiến lược và tập hợp toàn dân vào một mục tiêu? Xin mời bạn Đình Huy trình bày Chapter 2: Hội nghị Trung ương VIII và Việt Minh.”',
     },
   ];
 

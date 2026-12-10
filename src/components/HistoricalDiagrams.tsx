@@ -3,21 +3,21 @@ import { ArrowRight, Shield, Users, MapPin } from 'lucide-react';
 export function StrategicShiftDiagram() {
   const nodes = [
     {
-      id: 'TW6',
+      id: 'TW VI',
       date: '11/1939',
-      title: 'Hội nghị TW6',
+      title: 'Hội nghị TW VI',
       detail: 'Mở đầu chuyển hướng — đặt giải phóng dân tộc lên trước',
     },
     {
-      id: 'TW7',
+      id: 'TW VII',
       date: '11/1940',
-      title: 'Hội nghị TW7',
+      title: 'Hội nghị TW VII',
       detail: 'Tiếp tục chủ trương — giữ lực lượng Bắc Sơn',
     },
     {
-      id: 'TW8',
+      id: 'TW VIII',
       date: '05/1941',
-      title: 'Hội nghị TW8',
+      title: 'Hội nghị TW VIII',
       detail: 'Hoàn chỉnh chuyển hướng — lập Mặt trận Việt Minh',
     },
   ];
@@ -25,7 +25,7 @@ export function StrategicShiftDiagram() {
   return (
     <div
       className="rounded-xl border border-[#524838] bg-[#171613]/90 p-4"
-      aria-label="Sơ đồ ba hội nghị chuyển hướng chiến lược TW6, TW7, TW8"
+      aria-label="Sơ đồ ba hội nghị chuyển hướng chiến lược TW VI, TW VII, TW VIII"
     >
       <div className="mb-3 flex items-center justify-between text-xs uppercase tracking-wider text-[#D8B779]">
         <span>Sơ đồ học thuật · Chuyển hướng chiến lược</span>
@@ -129,9 +129,9 @@ export function BuiltInSvgDiagram({
         <div className="space-y-2.5">
           {[
             { date: '01/09/1939', text: 'Thế chiến II bùng nổ → Pháp đàn áp phong trào dân chủ' },
-            { date: '11/1939', text: 'TW6 tại Bà Điểm → đặt giải phóng dân tộc lên hàng đầu' },
+            { date: '11/1939', text: 'TW VI tại Bà Điểm → đặt giải phóng dân tộc lên hàng đầu' },
             { date: '06–09/1940', text: 'Pháp thua Đức → Nhật vào Đông Dương (“một cổ hai tròng”)' },
-            { date: '11/1940', text: 'TW7 tiếp tục chuyển hướng, giữ lực lượng Bắc Sơn' },
+            { date: '11/1940', text: 'TW VII tiếp tục chuyển hướng, giữ lực lượng Bắc Sơn' },
           ].map((step) => (
             <div
               key={step.date}

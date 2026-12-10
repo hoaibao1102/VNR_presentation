@@ -27,13 +27,32 @@ export function Chapter4View({ slideIndex, onSelectSlide }: Chapter4ViewProps) {
   const slide = SLIDES[slideIndex] ?? SLIDES[0];
 
   return (
-    <section className="c4-presentation" aria-label="Phần thuyết trình Hoàng Quốc Thịnh">
-      <header className="c4-toolbar">
-        <span>Phần 04 · Hoàng Quốc Thịnh · SE193834</span>
-        <div role="group" aria-label="Chọn slide phần 4">
+    <section
+      className="relative flex min-h-0 flex-1 flex-col overflow-hidden rounded-2xl border-2 border-[#524838] bg-[#24211C] shadow-2xl"
+      aria-label="Phần thuyết trình Hoàng Quốc Thịnh"
+    >
+      <header className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-b border-[#524838] bg-[#1C1A16] px-4 py-2">
+        <span className="inline-flex items-center gap-1.5 rounded-full border border-[#D8B779]/40 bg-[#D8B779]/10 px-3 py-0.5 text-xs font-semibold text-[#D8B779]">
+          Phần 04 · Hoàng Quốc Thịnh · SE193834
+        </span>
+        <div
+          role="group"
+          aria-label="Chọn slide phần 4"
+          className="flex flex-wrap items-center gap-1 rounded-lg border border-[#524838] bg-[#24211C] p-1"
+        >
           {SLIDES.map((item, index) => (
-            <button key={item.label} type="button" aria-pressed={index === slideIndex} onClick={() => onSelectSlide(index)}>
-              {item.label}
+            <button
+              key={item.label}
+              type="button"
+              aria-pressed={index === slideIndex}
+              onClick={() => onSelectSlide(index)}
+              className={`rounded-md px-2.5 py-1 text-xs transition ${
+                index === slideIndex
+                  ? 'bg-[#D8B779] font-bold text-[#171613] shadow'
+                  : 'text-[#BFB299] hover:bg-[#171613] hover:text-[#F2E4C9]'
+              }`}
+            >
+              {`0${index + 1} / 0${SLIDES.length} ${item.label}`}
             </button>
           ))}
         </div>

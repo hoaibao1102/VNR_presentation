@@ -41,7 +41,7 @@ const SCENE_TITLES: Record<SceneId, string> = {
   hook: 'Hook mở đầu · 1939',
   timeline: 'Toàn cảnh Timeline 1939–1945',
   c1: 'Chapter 1 · Bối cảnh & chuyển hướng',
-  c2: 'Chapter 2 · TW8 & Việt Minh',
+  c2: 'Chapter 2 · TW VIII & Việt Minh',
   c3: 'Chapter 3 · Chuẩn bị lực lượng',
   c4: 'Chapter 4 · Cao trào kháng Nhật',
   c5: 'Chapter 5 · Tổng khởi nghĩa Tháng Tám',

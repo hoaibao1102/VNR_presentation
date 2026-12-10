@@ -688,7 +688,7 @@ function SlideThreeArmy({ onZoom }: { onZoom: (img: HistoricalImage) => void }) 
             <div className="mt-2 space-y-1.5 text-xs">
               <div className="flex items-start gap-2 rounded-md bg-[#EFE5CF] p-2">
                 <span className="font-bold text-[#A83B32]">1. Đường lối:</span>
-                <span className="text-[#3A352D]">Chuyển hướng chiến lược đúng đắn tại TW6, TW7 và hoàn chỉnh tại TW8.</span>
+                <span className="text-[#3A352D]">Chuyển hướng chiến lược đúng đắn tại TW VI, TW VII và hoàn chỉnh tại TW VIII.</span>
               </div>
               <div className="flex items-start gap-2 rounded-md bg-[#EFE5CF] p-2">
                 <span className="font-bold text-[#A83B32]">2. Lực lượng chính trị:</span>
@@ -791,7 +791,7 @@ function ResearchTabB() {
       <div className="rounded-lg border border-[#1A1916]/20 bg-[#F7F0DF] p-3.5">
         <div className="font-mono font-bold text-[#A83B32]">00:00–00:45 | Dẫn nhập (Slide 1)</div>
         <p className="mt-1">
-          “Tiếp nối phần của bạn Huy về Hội nghị Trung ương 8 và sự ra đời của Việt Minh, em xin trình bày quá trình biến chủ trương giải phóng dân tộc thành lực lượng thực tế. Câu hỏi đặt ra là: trước khi có thể giành chính quyền vào tháng Tám năm 1945, cách mạng đã chuẩn bị những gì? Để trả lời, em sẽ đi qua ba cuộc nổi dậy tiêu biểu, ba mặt chuẩn bị quan trọng và sự ra đời của Đội Việt Nam Tuyên truyền Giải phóng quân.”
+          “Tiếp nối phần của bạn Huy về Hội nghị Trung ương VIII và sự ra đời của Việt Minh, em xin trình bày quá trình biến chủ trương giải phóng dân tộc thành lực lượng thực tế. Câu hỏi đặt ra là: trước khi có thể giành chính quyền vào tháng Tám năm 1945, cách mạng đã chuẩn bị những gì? Để trả lời, em sẽ đi qua ba cuộc nổi dậy tiêu biểu, ba mặt chuẩn bị quan trọng và sự ra đời của Đội Việt Nam Tuyên truyền Giải phóng quân.”
         </p>
       </div>
 
@@ -805,7 +805,7 @@ function ResearchTabB() {
       <div className="rounded-lg border border-[#1A1916]/20 bg-[#F7F0DF] p-3.5">
         <div className="font-mono font-bold text-[#A83B32]">02:30–05:15 | Ba loại lực lượng & điều kiện (Slide 2)</div>
         <p className="mt-1">
-          “Sau TW8, công việc quan trọng là tổ chức nhân dân thành lực lượng chính trị thông qua Mặt trận Việt Minh và các Hội Cứu quốc. Song song đó, lực lượng vũ trang phát triển từ Cứu quốc quân cùng các đội tự vệ địa phương. Để hoạt động lâu dài, cách mạng xây dựng căn cứ địa tại Bắc Sơn – Võ Nhai và Cao Bằng, kết nối bằng các tuyến Nam tiến cuối năm 1943. Lực lượng chính trị, lực lượng vũ trang và căn cứ địa là ba mặt bổ trợ chặt chẽ cho nhau.”
+          “Sau TW VIII, công việc quan trọng là tổ chức nhân dân thành lực lượng chính trị thông qua Mặt trận Việt Minh và các Hội Cứu quốc. Song song đó, lực lượng vũ trang phát triển từ Cứu quốc quân cùng các đội tự vệ địa phương. Để hoạt động lâu dài, cách mạng xây dựng căn cứ địa tại Bắc Sơn – Võ Nhai và Cao Bằng, kết nối bằng các tuyến Nam tiến cuối năm 1943. Lực lượng chính trị, lực lượng vũ trang và căn cứ địa là ba mặt bổ trợ chặt chẽ cho nhau.”
         </p>
       </div>
 
