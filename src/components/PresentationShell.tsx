@@ -19,11 +19,12 @@ import { TimelineBar } from './Timeline';
 
 interface PresentationShellProps {
   scene: SceneId;
+  c3Slide?: number;
   mode: PresentationMode;
   durationMode: DurationMode;
   isFullscreen: boolean;
   selectedEventId: string;
-  onSetScene: (scene: SceneId, eventId?: string) => void;
+  onSetScene: (scene: SceneId, eventId?: string, targetSlide?: number) => void;
   onPrev: () => void;
   onNext: () => void;
   onToggleMode: (mode: PresentationMode) => void;
@@ -49,6 +50,7 @@ const SCENE_TITLES: Record<SceneId, string> = {
 
 export function PresentationShell({
   scene,
+  c3Slide = 0,
   mode,
   durationMode,
   isFullscreen,
@@ -140,6 +142,11 @@ export function PresentationShell({
                 {currentChapter && (
                   <span className="rounded border border-[#D8B779]/40 bg-[#D8B779]/10 px-1.5 py-0.5 font-mono text-xs font-medium text-[#D8B779]">
                     {currentChapter.number}/6
+                  </span>
+                )}
+                {scene === 'c3' && (
+                  <span className="rounded border border-[#A83B32]/50 bg-[#A83B32]/15 px-1.5 py-0.5 font-mono text-xs font-bold text-[#F2E4C9]">
+                    Slide 0{c3Slide + 1}/03
                   </span>
                 )}
               </div>
@@ -316,7 +323,9 @@ export function PresentationShell({
 
             <div className="flex min-w-0 flex-1 items-center justify-center">
               <span className="font-mono text-xs uppercase tracking-widest text-[#BFB299]">
-                {SCENE_TITLES[scene]} · Phím ←/→ để chuyển màn hình
+                {scene === 'c3'
+                  ? `Chapter 3 · Chuẩn bị lực lượng · Slide 0${c3Slide + 1}/03 · Phím ←/→ để chuyển slide`
+                  : `${SCENE_TITLES[scene]} · Phím ←/→ để chuyển màn hình`}
               </span>
             </div>
 

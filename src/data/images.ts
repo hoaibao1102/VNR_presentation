@@ -129,6 +129,54 @@ export const HISTORICAL_IMAGES: HistoricalImage[] = [
     credit: 'Wikimedia Commons · Tư liệu 1944 (S06)',
   },
   {
+    id: 'bacson-1940',
+    src: '/assets/history/bacson-1940.png',
+    sourceUrl:
+      'https://docs.google.com/document/d/15RQFiSRvN0Z7oCFTTSj5FEw4S-WZeoH0dz_4BjsbG6c/edit?usp=sharing',
+    caption:
+      'Khởi nghĩa Bắc Sơn (27/9/1940) — Đội du kích Bắc Sơn, hạt nhân lực lượng vũ trang cách mạng.',
+    alt: 'Đội du kích Bắc Sơn trong cuộc khởi nghĩa ngày 27/9/1940',
+    kind: 'archive',
+    rights: 'verified',
+    credit: 'Nguồn tư liệu Doc 01 · Lịch sử Đảng Cộng sản Việt Nam',
+  },
+  {
+    id: 'namky-1940',
+    src: '/assets/history/namky-1940.png',
+    sourceUrl:
+      'https://docs.google.com/document/d/15RQFiSRvN0Z7oCFTTSj5FEw4S-WZeoH0dz_4BjsbG6c/edit?usp=sharing',
+    caption:
+      'Khởi nghĩa Nam Kỳ (23/11/1940) — Tinh thần đấu tranh của nhân dân Nam Bộ và sự xuất hiện của lá cờ đỏ sao vàng.',
+    alt: 'Khởi nghĩa Nam Kỳ ngày 23/11/1940 gắn với lá cờ đỏ sao vàng',
+    kind: 'archive',
+    rights: 'verified',
+    credit: 'Nguồn tư liệu Doc 01 · Lịch sử Đảng Cộng sản Việt Nam',
+  },
+  {
+    id: 'doluong-1941',
+    src: '/assets/history/doluong-1941.png',
+    sourceUrl:
+      'https://docs.google.com/document/d/15RQFiSRvN0Z7oCFTTSj5FEw4S-WZeoH0dz_4BjsbG6c/edit?usp=sharing',
+    caption:
+      'Binh biến Đô Lương (13/1/1941) do Đội Cung lãnh đạo tại Nghệ An — tinh thần phản kháng trong binh lính thuộc địa.',
+    alt: 'Binh biến Đô Lương ngày 13/1/1941 do Đội Cung lãnh đạo',
+    kind: 'archive',
+    rights: 'verified',
+    credit: 'Nguồn tư liệu Doc 01 · Bảo tàng Lịch sử quốc gia (S03)',
+  },
+  {
+    id: 'vnttgpq-doc1',
+    src: '/assets/history/vnttgpq-doc1.png',
+    sourceUrl:
+      'https://docs.google.com/document/d/15RQFiSRvN0Z7oCFTTSj5FEw4S-WZeoH0dz_4BjsbG6c/edit?usp=sharing',
+    caption:
+      'Lễ thành lập Đội Việt Nam Tuyên truyền Giải phóng quân gồm 34 chiến sĩ tại rừng Trần Hưng Đạo (22/12/1944).',
+    alt: 'Lễ thành lập Đội Việt Nam Tuyên truyền Giải phóng quân ngày 22/12/1944',
+    kind: 'archive',
+    rights: 'verified',
+    credit: 'Nguồn tư liệu Doc 01 · Báo Quân đội nhân dân (S06)',
+  },
+  {
     id: 'declaration',
     src: '/assets/history/declaration.jpg',
     sourceUrl:

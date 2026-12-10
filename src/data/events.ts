@@ -136,7 +136,7 @@ export const HISTORICAL_EVENTS: HistoricalEvent[] = [
       'Dù bị đàn áp, khởi nghĩa Bắc Sơn để lại bài học thực tiễn về xây dựng lực lượng vũ trang và căn cứ địa cách mạng ở vùng rừng núi.',
     significance: 'Bước mở đầu hình thành lực lượng vũ trang cách mạng và căn cứ Bắc Sơn–Võ Nhai.',
     sourceIds: ['S02', 'S04'],
-    imageIds: ['army-1944'],
+    imageIds: ['bacson-1940'],
   },
   {
     id: 'tw7',
@@ -170,7 +170,7 @@ export const HISTORICAL_EVENTS: HistoricalEvent[] = [
       'Cuộc khởi nghĩa bị thực dân Pháp đàn áp khốc liệt nhưng thể hiện tinh thần quật khởi và cung cấp bài học sâu sắc về điều kiện, thời cơ khởi nghĩa.',
     significance: 'Góp phần tích lũy kinh nghiệm lãnh đạo khởi nghĩa vũ trang.',
     sourceIds: ['S02'],
-    imageIds: ['army-1944'],
+    imageIds: ['namky-1940'],
   },
   {
     id: 'doluong',
@@ -187,7 +187,7 @@ export const HISTORICAL_EVENTS: HistoricalEvent[] = [
       'Cùng với Bắc Sơn và Nam Kỳ, binh biến Đô Lương là những tiếng súng báo hiệu cho thời kỳ đấu tranh mới, nhưng chưa phải thắng lợi giành chính quyền toàn quốc.',
     significance: 'Cho thấy sự rạn nứt trong bộ máy quân sự thuộc địa và nhu cầu chuẩn bị đồng bộ.',
     sourceIds: ['S02'],
-    imageIds: ['army-1944'],
+    imageIds: ['doluong-1941'],
   },
   {
     id: 'pacbo',
@@ -306,7 +306,7 @@ export const HISTORICAL_EVENTS: HistoricalEvent[] = [
       'Ngay sau khi thành lập, đội lập hai thắng lợi đầu tiên tại Phai Khắt và Nà Ngần. Ý nghĩa không chỉ ở quân số 34 chiến sĩ mà ở sự hình thành lực lượng chủ lực có tổ chức, kết hợp quân sự và chính trị. Đây là tiền thân Quân đội nhân dân Việt Nam.',
     significance: 'Đánh dấu bước trưởng thành của trụ cột lực lượng vũ trang cách mạng.',
     sourceIds: ['S06'],
-    imageIds: ['army-1944'],
+    imageIds: ['vnttgpq-doc1', 'army-1944'],
   },
   {
     id: 'coup',

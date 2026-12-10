@@ -17,7 +17,9 @@ export function TimelineBar({
 
   const selectedEvent = HISTORICAL_EVENTS.find((e) => e.id === selectedEventId);
   const activeMajorId =
-    currentScene === 'c6' || currentScene === 'game' || currentScene === 'ai' || currentScene === 'end'
+    currentScene === 'c3'
+      ? '1944'
+      : currentScene === 'c6' || currentScene === 'game' || currentScene === 'ai' || currentScene === 'end'
       ? '02-09'
       : selectedEvent?.majorId ??
         MAJOR_MILESTONES.find((m) => m.chapterId === currentScene)?.id ??

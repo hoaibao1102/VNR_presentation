@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { AnimatePresence, MotionConfig, motion, useReducedMotion } from 'motion/react';
 import { AIUsageScene } from '../components/AIUsageScene';
 import { ChapterView } from '../components/ChapterView';
+import { Chapter3View } from '../components/Chapter3View';
 import { CoverScene } from '../components/CoverScene';
 import { EndScene } from '../components/EndScene';
 import { HookVote } from '../components/HookVote';
@@ -13,6 +14,8 @@ import { usePresentation } from '../hooks/usePresentation';
 export function App() {
   const {
     scene,
+    c3Slide,
+    setC3Slide,
     setScene,
     nextScene,
     prevScene,
@@ -44,7 +47,9 @@ export function App() {
         prevScene();
       } else if (e.key === ' ') {
         const isInteractive =
-          tag === 'button' || tag === 'a' || target?.getAttribute('role') === 'button';
+          tag === 'button' ||
+          tag === 'a' ||
+          (typeof target?.getAttribute === 'function' && target.getAttribute('role') === 'button');
         if (!isInteractive) {
           e.preventDefault();
           nextScene();
@@ -69,6 +74,7 @@ export function App() {
     <MotionConfig reducedMotion="user">
       <PresentationShell
         scene={scene}
+        c3Slide={c3Slide}
         mode={mode}
         durationMode={durationMode}
         isFullscreen={isFullscreen}
@@ -110,7 +116,6 @@ export function App() {
             )}
             {(scene === 'c1' ||
               scene === 'c2' ||
-              scene === 'c3' ||
               scene === 'c4' ||
               scene === 'c5' ||
               scene === 'c6') && (
@@ -119,6 +124,13 @@ export function App() {
                 mode={mode}
                 selectedEventId={selectedEventId}
                 onSelectEvent={setSelectedEventId}
+              />
+            )}
+            {scene === 'c3' && (
+              <Chapter3View
+                slideIndex={c3Slide}
+                onSelectSlide={setC3Slide}
+                mode={mode}
               />
             )}
             {scene === 'game' && <QuizGame />}
