@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import { CHAPTER_2_TOPIC_ORDER, CHAPTER_2_TOPICS, getChapter2Topic, type Chapter2Topic } from '../data/chapter2';
 import { CHAPTERS_MAP } from '../data/chapters';
 import { EVENTS_MAP } from '../data/events';
 import { IMAGES_MAP } from '../data/images';
@@ -25,7 +26,7 @@ export interface ParsedLocation {
   scene: SceneId;
   c3Slide: number;
   c1Slide?: number;
-  c2EventId?: string;
+  c2Topic?: Chapter2Topic;
 }
 
 function parseSlideParam(segments: string[], queryPart: string | undefined, maxSlide: number): number {
@@ -59,9 +60,9 @@ export function parseHash(hashStr: string): ParsedLocation {
   }
 
   if (baseScene === 'c2') {
-    const legacySlide = segments[1] ?? new URLSearchParams(queryPart).get('slide');
-    const c2EventId = legacySlide === '2' ? 'tw8' : legacySlide === '3' ? 'vietminh' : 'pacbo';
-    return { scene: 'c2', c2EventId, c3Slide: 0 };
+    const slide = segments[1] ?? new URLSearchParams(queryPart).get('slide');
+    const c2Topic = CHAPTER_2_TOPIC_ORDER.find((_, index) => String(index + 1) === slide) ?? 'context';
+    return { scene: 'c2', c2Topic, c3Slide: 0 };
   }
 
   let c3Slide = 0;
@@ -79,6 +80,9 @@ export function getTargetHash(scene: SceneId, slideIndex = 0): string {
   if (scene === 'c1') {
     return slideIndex === 0 ? '#/c1' : `#/c1?slide=${slideIndex + 1}`;
   }
+  if (scene === 'c2') {
+    return slideIndex === 0 ? '#/c2' : `#/c2?slide=${slideIndex + 1}`;
+  }
   if (scene === 'c3') {
     return slideIndex === 0 ? '#/c3' : `#/c3?slide=${slideIndex + 1}`;
   }
@@ -87,7 +91,6 @@ export function getTargetHash(scene: SceneId, slideIndex = 0): string {
 
 const CHAPTER_DEFAULT_EVENT: Record<string, string> = {
   c1: 'ww2',
-  c2: 'pacbo',
   c3: 'army',
   c4: 'coup',
   c5: 'order',
@@ -108,6 +111,7 @@ export function usePresentation() {
   const initial = parseHash(typeof window !== 'undefined' ? window.location.hash : '');
   const [scene, setSceneState] = useState<SceneId>(initial.scene);
   const [c1Slide, setC1SlideState] = useState<number>(initial.c1Slide ?? 0);
+  const [c2Topic, setC2TopicState] = useState<Chapter2Topic>(initial.c2Topic ?? 'context');
   const [c3Slide, setC3SlideState] = useState<number>(initial.c3Slide);
   const [mode, setMode] = useState<PresentationMode>('presentation');
   const [durationMode, setDurationMode] = useState<DurationMode>('25m');
@@ -116,7 +120,7 @@ export function usePresentation() {
     if (initial.scene === 'c1') {
       return C1_SLIDE_DEFAULT_EVENTS[initial.c1Slide ?? 0] ?? 'ww2';
     }
-    if (initial.c2EventId) return initial.c2EventId;
+    if (initial.c2Topic) return CHAPTER_2_TOPICS[initial.c2Topic].eventId;
     if (initial.scene === 'c3') {
       return C3_SLIDE_DEFAULT_EVENTS[initial.c3Slide] ?? 'army';
     }
@@ -132,6 +136,7 @@ export function usePresentation() {
       setSceneState(next);
 
       let nextSlide = 0;
+      let nextC2Topic: Chapter2Topic | undefined;
       if (next === 'c1') {
         if (typeof targetSlide === 'number') {
           nextSlide = Math.max(0, Math.min(4, targetSlide));
@@ -149,6 +154,12 @@ export function usePresentation() {
           nextSlide = 0;
         }
         setC1SlideState(nextSlide);
+      } else if (next === 'c2') {
+        nextC2Topic = targetSlide === undefined
+          ? getChapter2Topic(eventId ?? '')
+          : CHAPTER_2_TOPIC_ORDER[targetSlide] ?? 'context';
+        nextSlide = CHAPTER_2_TOPIC_ORDER.indexOf(nextC2Topic);
+        setC2TopicState(nextC2Topic);
       } else if (next === 'c3') {
         if (typeof targetSlide === 'number') {
           nextSlide = Math.max(0, Math.min(2, targetSlide));
@@ -181,6 +192,9 @@ export function usePresentation() {
         } else {
           setSelectedEventId(C3_SLIDE_DEFAULT_EVENTS[nextSlide] ?? 'army');
         }
+      } else if (nextC2Topic) {
+        const chapterEvent = eventId && EVENTS_MAP[eventId]?.chapterId === 'c2' && getChapter2Topic(eventId) === nextC2Topic;
+        setSelectedEventId(chapterEvent ? eventId : CHAPTER_2_TOPICS[nextC2Topic].eventId);
       } else if (eventId && EVENTS_MAP[eventId]) {
         setSelectedEventId(eventId);
       } else if (CHAPTER_DEFAULT_EVENT[next]) {
@@ -203,6 +217,10 @@ export function usePresentation() {
     },
     [c1Slide, c3Slide, scene]
   );
+
+  const setC2Topic = useCallback((topic: Chapter2Topic) => {
+    setScene('c2', undefined, CHAPTER_2_TOPIC_ORDER.indexOf(topic));
+  }, [setScene]);
 
   const setC1Slide = useCallback(
     (slide: number) => {
@@ -260,9 +278,13 @@ export function usePresentation() {
       return;
     }
 
-    // Entering Chapter 3 from Chapter 2 -> Slide 1/3
     if (scene === 'c2') {
-      setScene('c3', undefined, 0);
+      const nextTopic = CHAPTER_2_TOPIC_ORDER[CHAPTER_2_TOPIC_ORDER.indexOf(c2Topic) + 1];
+      if (mode === 'presentation' && nextTopic) {
+        setC2Topic(nextTopic);
+      } else {
+        setScene('c3', undefined, 0);
+      }
       return;
     }
 
@@ -287,12 +309,16 @@ export function usePresentation() {
     if (idx < SCENE_ORDER.length - 1) {
       setScene(SCENE_ORDER[idx + 1]);
     }
-  }, [c1Slide, c3Slide, scene, selectedEventId, setC1Slide, setC3Slide, setScene]);
+  }, [c1Slide, c2Topic, c3Slide, mode, scene, selectedEventId, setC1Slide, setC2Topic, setC3Slide, setScene]);
 
   const prevScene = useCallback(() => {
-    // Navigating backward from Chapter 2 -> enter Chapter 1 at Slide 5/5
     if (scene === 'c2') {
-      setScene('c1', undefined, 4);
+      const previousTopic = CHAPTER_2_TOPIC_ORDER[CHAPTER_2_TOPIC_ORDER.indexOf(c2Topic) - 1];
+      if (mode === 'presentation' && previousTopic) {
+        setC2Topic(previousTopic);
+      } else {
+        setScene('c1', undefined, 4);
+      }
       return;
     }
 
@@ -320,7 +346,7 @@ export function usePresentation() {
         return;
       }
       // Backward from Slide 1/3 -> return to Chapter 2
-      setScene('c2');
+      setC2Topic(mode === 'presentation' ? 'conclusion' : 'context');
       return;
     }
 
@@ -334,7 +360,7 @@ export function usePresentation() {
     if (idx > 0) {
       setScene(SCENE_ORDER[idx - 1]);
     }
-  }, [c1Slide, c3Slide, scene, selectedEventId, setC1Slide, setC3Slide, setScene]);
+  }, [c1Slide, c2Topic, c3Slide, mode, scene, selectedEventId, setC1Slide, setC2Topic, setC3Slide, setScene]);
 
   const toggleFullscreen = useCallback(async () => {
     if (typeof document === 'undefined') return;
@@ -361,8 +387,9 @@ export function usePresentation() {
       setC3SlideState(parsed.c3Slide);
       if (parsed.scene === 'c1') {
         setSelectedEventId(C1_SLIDE_DEFAULT_EVENTS[parsed.c1Slide ?? 0] ?? 'ww2');
-      } else if (parsed.c2EventId) {
-        setSelectedEventId(parsed.c2EventId);
+      } else if (parsed.c2Topic) {
+        setC2TopicState(parsed.c2Topic);
+        setSelectedEventId(CHAPTER_2_TOPICS[parsed.c2Topic].eventId);
       } else if (parsed.scene === 'c3') {
         setSelectedEventId(C3_SLIDE_DEFAULT_EVENTS[parsed.c3Slide] ?? 'army');
       }
@@ -399,6 +426,8 @@ export function usePresentation() {
     scene,
     c1Slide,
     setC1Slide,
+    c2Topic,
+    setC2Topic,
     c3Slide,
     setC3Slide,
     setScene,

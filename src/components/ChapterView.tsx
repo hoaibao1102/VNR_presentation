@@ -1,7 +1,6 @@
-import { useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { BookOpen, ExternalLink, Sparkles } from 'lucide-react';
-import { CHAPTER_2_TOPICS, getChapter2Topic, type Chapter2Topic } from '../data/chapter2';
+import { CHAPTER_2_TOPIC_ORDER, CHAPTER_2_TOPICS, type Chapter2Topic } from '../data/chapter2';
 import { CHAPTERS_MAP } from '../data/chapters';
 import { EVENTS_MAP, HISTORICAL_EVENTS } from '../data/events';
 import { SOURCES_MAP } from '../data/sources';
@@ -12,6 +11,8 @@ import { PhotoViewer } from './PhotoViewer';
 interface ChapterViewProps {
   chapterId: 'c1' | 'c2' | 'c3' | 'c4' | 'c5' | 'c6';
   mode: PresentationMode;
+  c2Topic: Chapter2Topic;
+  onSelectC2Topic: (topic: Chapter2Topic) => void;
   selectedEventId: string;
   onSelectEvent: (eventId: string) => void;
 }
@@ -50,12 +51,13 @@ function Chapter2SpeakerCues({ topicKey }: { topicKey: Chapter2Topic }) {
 export function ChapterView({
   chapterId,
   mode,
+  c2Topic: topicKey,
+  onSelectC2Topic,
   selectedEventId,
   onSelectEvent,
 }: ChapterViewProps) {
   const chapter = CHAPTERS_MAP[chapterId];
   const prefersReducedMotion = useReducedMotion();
-  const [showConclusion, setShowConclusion] = useState(false);
 
   if (!chapter) return null;
 
@@ -64,9 +66,6 @@ export function ChapterView({
     chapterEvents.find((e) => e.id === selectedEventId) ?? chapterEvents[0];
   const isChapter2 = chapterId === 'c2';
   const showSpeakerCues = isChapter2 && mode === 'presentation';
-  const topicKey = showConclusion && activeEvent?.id === 'vietminh'
-    ? 'conclusion'
-    : getChapter2Topic(activeEvent?.id ?? '');
   const activeImageIds = showSpeakerCues
     ? CHAPTER_2_TOPICS[topicKey].imageIds
     : [...new Set([...(activeEvent?.imageIds ?? []), ...chapter.imageIds])];
@@ -107,20 +106,17 @@ export function ChapterView({
             aria-label="Mạch trình bày phần 02"
             className="order-last flex w-full flex-wrap gap-1 rounded-lg border border-[#524838] bg-[#24211C] p-1 sm:order-none sm:w-auto"
           >
-            {Object.entries(CHAPTER_2_TOPICS).map(([id, topic]) => (
+            {CHAPTER_2_TOPIC_ORDER.map((id) => (
               <button
                 key={id}
                 type="button"
                 aria-pressed={id === topicKey}
-                onClick={() => {
-                  setShowConclusion(id === 'conclusion');
-                  onSelectEvent(topic.eventId);
-                }}
+                onClick={() => onSelectC2Topic(id)}
                 className={`flex-1 rounded-md px-2 py-1.5 text-xs font-semibold whitespace-nowrap transition sm:flex-none sm:px-3 ${
                   id === topicKey ? 'bg-[#D8B779] text-[#171613]' : 'text-[#BFB299] hover:bg-[#171613] hover:text-[#F2E4C9]'
                 }`}
               >
-                {topic.label}
+                {CHAPTER_2_TOPICS[id].label}
               </button>
             ))}
           </div>
@@ -304,10 +300,7 @@ export function ChapterView({
                   <button
                     key={event.id}
                     type="button"
-                    onClick={() => {
-                      if (isChapter2) setShowConclusion(false);
-                      onSelectEvent(event.id);
-                    }}
+                    onClick={() => onSelectEvent(event.id)}
                     className={`rounded-md border px-2 py-1 text-xs transition ${
                       event.id === activeEvent?.id
                         ? 'border-[#1A1916] bg-[#1A1916] font-semibold text-[#EFE5CF]'

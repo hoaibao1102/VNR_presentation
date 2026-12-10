@@ -23,7 +23,7 @@ describe('Chapter 3 Multi-Slide Navigation (TC-01 to TC-20)', () => {
   });
 
   it('TC-02 to TC-05: Forward navigation C2 -> C3 Slide 1 -> Slide 2 -> Slide 3 -> C4', async () => {
-    window.location.hash = '#/c2';
+    window.location.hash = '#/c2?slide=4';
     render(<App />);
 
     expect(
@@ -103,7 +103,7 @@ describe('Chapter 3 Multi-Slide Navigation (TC-01 to TC-20)', () => {
   });
 
   it('TC-10: Complete sequence using ArrowRight and ArrowLeft keyboard shortcuts', async () => {
-    window.location.hash = '#/c2';
+    window.location.hash = '#/c2?slide=4';
     render(<App />);
 
     expect(
@@ -255,6 +255,11 @@ describe('Chapter 3 Multi-Slide Navigation (TC-01 to TC-20)', () => {
     // Chapter 1 Slide 5 -> Chapter 2
     fireEvent.click(screen.getByRole('button', { name: /Màn hình tiếp theo/i }));
     expect(await screen.findByRole('heading', { name: /Hội nghị Trung ương 8 và Việt Minh/i })).toBeInTheDocument();
+
+    for (const heading of ['Sáu quyết định của Hội nghị Trung ương 8', 'Sự ra đời của Mặt trận Việt Minh', 'Ý nghĩa và chuyển tiếp']) {
+      fireEvent.click(screen.getByRole('button', { name: /Màn hình tiếp theo/i }));
+      expect(await screen.findByRole('heading', { name: heading })).toBeInTheDocument();
+    }
 
     // Chapter 2 -> Chapter 3 Slide 1
     fireEvent.click(screen.getByRole('button', { name: /Màn hình tiếp theo/i }));

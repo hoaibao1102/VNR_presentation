@@ -32,17 +32,23 @@ describe('Phần 02 · Đoàn Đình Huy', () => {
     expect(within(decisions).getByText(/tập hợp cả địa chủ yêu nước/i)).toBeInTheDocument();
     expect(within(decisions).getByText(/Việt Nam, Lào, Campuchia.*quyền dân tộc tự quyết/i)).toBeInTheDocument();
 
-    fireEvent.click(within(selector).getByRole('button', { name: 'Việt Minh' }));
+    fireEvent.keyDown(window, { key: 'ArrowRight' });
+    expect(within(selector).getByRole('button', { name: 'Việt Minh' })).toHaveAttribute('aria-pressed', 'true');
     expect(screen.getByText(/19\/5\/1941 · Việt Nam Độc lập Đồng minh/)).toBeInTheDocument();
     expect(screen.getByText(/Việt Minh và các Hội Cứu quốc/)).toBeInTheDocument();
     expect(screen.getByRole('img', { name: /Báo Việt Nam Độc lập số 101/i })).toBeInTheDocument();
     expect(screen.getByRole('img', { name: /báo Cứu quốc/i })).toBeInTheDocument();
 
-    fireEvent.click(within(selector).getByRole('button', { name: 'Ý nghĩa' }));
+    fireEvent.keyDown(window, { key: 'ArrowRight' });
     expect(screen.getByRole('heading', { name: 'Ý nghĩa và chuyển tiếp' })).toBeInTheDocument();
-    expect(screen.getByText('Chuyển phần cho Vũ Minh Quang')).toBeInTheDocument();
+    expect(within(selector).getByRole('button', { name: 'Ý nghĩa' })).toHaveAttribute('aria-pressed', 'true');
     expect(screen.getByRole('img', { name: /Bắc Bộ phủ.*19\/8\/1945/i })).toBeInTheDocument();
-    expect(window.location.hash).toBe('#/c2');
+    expect(window.location.hash).toBe('#/c2?slide=4');
+    fireEvent.keyDown(window, { key: 'ArrowLeft' });
+    expect(window.location.hash).toBe('#/c2?slide=3');
+    expect(screen.getByRole('img', { name: /Báo Việt Nam Độc lập số 101/i })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Màn hình tiếp theo' }));
+    expect(window.location.hash).toBe('#/c2?slide=4');
     fireEvent.keyDown(window, { key: 'ArrowRight' });
     expect(await screen.findByText('01 / 03')).toBeInTheDocument();
     expect(window.location.hash).toBe('#/c3');

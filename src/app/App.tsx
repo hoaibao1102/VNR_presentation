@@ -17,6 +17,8 @@ export function App() {
     scene,
     c1Slide,
     setC1Slide,
+    c2Topic,
+    setC2Topic,
     c3Slide,
     setC3Slide,
     setScene,
@@ -133,8 +135,10 @@ export function App() {
               <ChapterView
                 chapterId={scene}
                 mode={mode}
+                c2Topic={c2Topic}
+                onSelectC2Topic={setC2Topic}
                 selectedEventId={selectedEventId}
-                onSelectEvent={setSelectedEventId}
+                onSelectEvent={scene === 'c2' ? (eventId) => setScene('c2', eventId) : setSelectedEventId}
               />
             )}
             {scene === 'c3' && (

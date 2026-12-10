@@ -56,6 +56,7 @@ export const CHAPTER_2_TOPICS = {
 };
 
 export type Chapter2Topic = keyof typeof CHAPTER_2_TOPICS;
+export const CHAPTER_2_TOPIC_ORDER = Object.keys(CHAPTER_2_TOPICS) as Chapter2Topic[];
 
 export function getChapter2Topic(eventId: string): Chapter2Topic {
   if (eventId === 'tw8') return 'decisions';
