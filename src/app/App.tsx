@@ -4,6 +4,7 @@ import { AIUsageScene } from '../components/AIUsageScene';
 import { Chapter1View } from '../components/Chapter1View';
 import { ChapterView } from '../components/ChapterView';
 import { Chapter3View } from '../components/Chapter3View';
+import { Chapter4View } from '../components/Chapter4View';
 import { Chapter5View } from '../components/Chapter5View';
 import { CoverScene } from '../components/CoverScene';
 import { EndScene } from '../components/EndScene';
@@ -23,6 +24,8 @@ export function App() {
     setC2Topic,
     c3Slide,
     setC3Slide,
+    c4Slide,
+    setC4Slide,
     c5Step,
     setScene,
     nextScene,
@@ -84,6 +87,7 @@ export function App() {
         scene={scene}
         c1Slide={c1Slide}
         c3Slide={c3Slide}
+        c4Slide={c4Slide}
         c5Step={c5Step}
         mode={mode}
         durationMode={durationMode}
@@ -132,7 +136,7 @@ export function App() {
                 mode={mode}
               />
             )}
-            {(scene === 'c2' || scene === 'c4' || scene === 'c6') && (
+            {(scene === 'c2' || (scene === 'c4' && mode === 'research') || scene === 'c6') && (
               <ChapterView
                 chapterId={scene}
                 mode={mode}
@@ -148,6 +152,9 @@ export function App() {
                 onSelectSlide={setC3Slide}
                 mode={mode}
               />
+            )}
+            {scene === 'c4' && mode === 'presentation' && (
+              <Chapter4View slideIndex={c4Slide} onSelectSlide={setC4Slide} />
             )}
             {scene === 'c5' && (
               mode === 'research' || c5Step === C5_STEP.overview ? (

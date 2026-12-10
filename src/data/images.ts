@@ -2,6 +2,16 @@ import type { HistoricalImage } from '../types/presentation';
 
 export const HISTORICAL_IMAGES: HistoricalImage[] = [
   {
+    id: 'c4-directive',
+    src: '/assets/history/c4-directive.jpg',
+    sourceUrl: 'https://baotanglichsu.vn/vi/Articles/1002/73335/suu-tap-hien-vat-ve-cach-mang-thang-tam-nam-1945-tai-bao-tang-lich-su-quoc-gia.html',
+    caption: 'Sách in Chỉ thị “Nhật – Pháp bắn nhau và hành động của chúng ta”, ngày 12/3/1945.',
+    alt: 'Hiện vật sách in Chỉ thị ngày 12/3/1945 do Bảo tàng Lịch sử quốc gia giới thiệu',
+    kind: 'artifact',
+    rights: 'review-required',
+    credit: 'Bảo tàng Lịch sử quốc gia (S05)',
+  },
+  {
     id: 'c2-viet-nam-doc-lap-101',
     src: '/assets/history/c2-viet-nam-doc-lap-101.jpg',
     sourceUrl: 'https://commons.wikimedia.org/wiki/File:Newspaper_Vi%E1%BB%87t_Nam_%C4%90%E1%BB%99c_l%E1%BA%ADp_no.101_(1941-08-01).jpg',

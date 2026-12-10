@@ -21,6 +21,7 @@ interface PresentationShellProps {
   scene: SceneId;
   c1Slide?: number;
   c3Slide?: number;
+  c4Slide?: number;
   c5Step?: number;
   mode: PresentationMode;
   durationMode: DurationMode;
@@ -54,6 +55,7 @@ export function PresentationShell({
   scene,
   c1Slide = 0,
   c3Slide = 0,
+  c4Slide = 0,
   c5Step = 0,
   mode,
   durationMode,
@@ -151,6 +153,11 @@ export function PresentationShell({
                 {scene === 'c1' && (
                   <span className="rounded border border-[#A83B32]/50 bg-[#A83B32]/15 px-1.5 py-0.5 font-mono text-xs font-bold text-[#F2E4C9]">
                     Slide 0{c1Slide + 1}/05
+                  </span>
+                )}
+                {scene === 'c4' && (
+                  <span className="rounded border border-[#A83B32]/50 bg-[#A83B32]/15 px-1.5 py-0.5 font-mono text-xs font-bold text-[#F2E4C9]">
+                    Slide 0{c4Slide + 1}/03
                   </span>
                 )}
                 {scene === 'c3' && (
@@ -344,6 +351,8 @@ export function PresentationShell({
                   ? `Chapter 1 · Bối cảnh & chuyển hướng · Slide 0${c1Slide + 1}/05 · Phím ←/→ để chuyển slide`
                   : scene === 'c3'
                   ? `Chapter 3 · Chuẩn bị lực lượng · Slide 0${c3Slide + 1}/03 · Phím ←/→ để chuyển slide`
+                  : scene === 'c4'
+                  ? `Chapter 4 · Cao trào kháng Nhật · Slide 0${c4Slide + 1}/03 · Phím ←/→ để chuyển slide`
                   : scene === 'c5'
                   ? `Chapter 5 · ${c5Step === C5_STEP.overview ? 'Tổng quan' : `Slide 0${Math.min(c5Step, C5_STEP.uprising)}/03`} · Phím ←/→ để chuyển màn hình`
                   : `${SCENE_TITLES[scene]} · Phím ←/→ để chuyển màn hình`}

@@ -165,7 +165,7 @@ export const CHAPTERS: Chapter[] = [
     notes:
       '“Ngày 9/3, Nhật đảo chính Pháp. Nhưng loại bỏ một thế lực cai trị không đồng nghĩa nhân dân đã có độc lập. Chỉ thị 12/3 nhận định phải phát động cao trào kháng Nhật, chưa tổng khởi nghĩa ngay. Truyền đơn trên màn hình cho thấy cuộc vận động gắn với nhu cầu cứu đói của nhân dân. Ba Tơ, thống nhất lực lượng vũ trang và Khu giải phóng Việt Bắc là những bước phát triển tiếp theo. Đến tháng Tám, tình hình quốc tế tạo ra một bước ngoặt khác.”',
     transition: 'Bước ngoặt tháng Tám đã biến cao trào thành Tổng khởi nghĩa ra sao?',
-    imageIds: ['hunger-leaflet', 'bato-august', 'vietbac-map'],
+    imageIds: ['c4-directive', 'hunger-leaflet', 'bato-august', 'vietbac-map'],
     sourceIds: ['S05', 'S07', 'S08', 'S09', 'S10'],
     comparison: {
       title: 'Phân biệt tình thế Tháng 3 và Tháng 8/1945',
