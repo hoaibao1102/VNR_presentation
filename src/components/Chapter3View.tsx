@@ -335,11 +335,13 @@ function SlideOneEvents({ onZoom }: { onZoom: (img: HistoricalImage) => void }) 
 
               {/* Authentic Source Image with Zoom */}
               {img && (
-                <div className="group relative my-2 flex h-32 w-full overflow-hidden rounded-lg border border-[#1A1916]/20 bg-[#171613]">
+                <div className="group relative my-2 flex min-h-[190px] flex-1 w-full overflow-hidden rounded-lg border border-[#1A1916]/20 bg-[#171613]">
                   <img
                     src={img.src}
                     alt={img.alt}
-                    className="h-full w-full object-contain p-1 transition duration-200 group-hover:scale-105"
+                    className={`h-full w-full transition duration-200 group-hover:scale-105 ${
+                      ev.id === 'bacson' ? 'object-contain p-1' : 'object-cover object-center'
+                    }`}
                   />
                   <button
                     type="button"
@@ -444,7 +446,7 @@ function SlideTwoPillars({ onZoom }: { onZoom: (img: HistoricalImage) => void })
 
           {cuuQuocImg && (
             <div
-              className="group relative my-2 flex h-28 cursor-pointer items-center justify-center overflow-hidden rounded-lg border border-[#1A1916]/20 bg-[#171613]"
+              className="group relative my-2 flex min-h-[160px] flex-1 cursor-pointer items-center justify-center overflow-hidden rounded-lg border border-[#1A1916]/20 bg-[#171613]"
               onClick={() => onZoom(cuuQuocImg)}
             >
               <img
@@ -625,13 +627,13 @@ function SlideThreeArmy({ onZoom }: { onZoom: (img: HistoricalImage) => void }) 
           {/* Authentic Document Photo */}
           {armyImg && (
             <div
-              className="group relative my-2 flex h-36 cursor-pointer items-center justify-center overflow-hidden rounded-lg border border-[#1A1916]/20 bg-[#171613]"
+              className="group relative my-2 flex min-h-[210px] flex-1 cursor-pointer items-center justify-center overflow-hidden rounded-lg border border-[#1A1916]/20 bg-[#171613]"
               onClick={() => onZoom(armyImg)}
             >
               <img
                 src={armyImg.src}
                 alt={armyImg.alt}
-                className="h-full w-full object-contain p-1 transition duration-200 group-hover:scale-105"
+                className="h-full w-full object-cover object-[50%_30%] transition duration-200 group-hover:scale-105"
               />
               <button
                 type="button"

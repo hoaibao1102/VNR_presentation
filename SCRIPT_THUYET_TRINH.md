@@ -46,13 +46,20 @@
 
 ---
 
-## 3. Chapter 1 – Bối cảnh và chuyển hướng (Hoài Bảo · 3:20)
+## 3. Chapter 1 – Bối cảnh và chuyển hướng (Hoài Bảo · 3:20 – 5:00 · 5 slide)
 
-- **Nội dung trọng tâm:** 01/09/1939 Thế chiến II; 06/1940 Pháp thua Đức; 09/1940 Nhật vào Đông Dương; TW6 (11/1939) & TW7 (11/1940); bảng so sánh 1936–1939 và 1939–1945.
-- **Lời nói:**
-  > “Trước năm 1939, mục tiêu trước mắt của phong trào là đòi dân sinh, dân chủ bằng hình thức công khai, hợp pháp. Nhưng khi Chiến tranh thế giới thứ hai bùng nổ vào tháng 9/1939, hoàn cảnh thay đổi hoàn toàn. Chính quyền thuộc địa tăng cường đàn áp; đến tháng 6/1940 Pháp thua Đức và tháng 9/1940 Nhật tiến vào Đông Dương. Nhân dân ta rơi vào cảnh ‘một cổ hai tròng’ Pháp–Nhật — lưu ý là Pháp vẫn duy trì bộ máy cai trị dưới sức ép của Nhật đến tận tháng 3/1945 chứ chưa mất quyền hoàn toàn năm 1940.
-  >
-  > Trước bước ngoặt ấy, Hội nghị Trung ương 6 tháng 11/1939 tại Bà Điểm đã mở đầu chuyển hướng, đặt nhiệm vụ giải phóng dân tộc lên hàng đầu, và Hội nghị Trung ương 7 tháng 11/1940 tiếp tục phát triển chủ trương này. **Ý nghĩa trọng tâm** của giai đoạn này là đặt nhiệm vụ giải phóng dân tộc lên trước hết, chuyển phương thức hoạt động phù hợp hoàn cảnh thời chiến. Nhưng làm sao để tập hợp toàn dân vào một mục tiêu thống nhất? Mời bạn Đình Huy trình bày tiếp Chapter 2.”
+- **Thao tác:** Chapter 1 gồm **5 slide nội bộ** (`#/c1` đến `#/c1?slide=5`), chuyển tuần tự bằng phím `→` / `←` hoặc thanh tab `01/05`–`05/05`. Riêng ở **Slide 1**, bấm lần lượt 3 mốc trên trục thời gian (`01/09/1939` → `06/1940` → `09/1940`) để đổi ảnh tư liệu và phân tích tác động.
+- **Lời nói theo từng slide:**
+  - **Slide 1/5 – Bối cảnh thế giới (`00:00–00:50` | bản 40p: `00:00–01:15`):**
+    > “Trước năm 1939, phong trào cách mạng nước ta tập trung đòi dân sinh, dân chủ bằng hình thức công khai, hợp pháp. Nhưng cục diện thay đổi hoàn toàn khi **ngày 01/09/1939 Chiến tranh thế giới thứ hai bùng nổ** *(bấm mốc 01/09/1939)*: chính quyền thuộc địa lập tức đàn áp phong trào dân chủ, chuyển sang thời chiến. Đến **tháng 6/1940, Pháp thất bại trước Đức** *(bấm mốc 06/1940)* khiến địa vị thực dân ở Đông Dương suy yếu nghiêm trọng. Chớp thời cơ đó, **tháng 9/1940 phát xít Nhật tiến vào Đông Dương** *(bấm mốc 09/1940)*.”
+  - **Slide 2/5 – Việt Nam: “Một cổ hai tròng” (`00:50–01:30` | bản 40p: `01:15–02:10`):**
+    > “Cần lưu ý là Pháp không mất hoàn toàn quyền cai trị năm 1940, mà thỏa hiệp với Nhật và tiếp tục duy trì bộ máy đến tận tháng 3/1945. Như sơ đồ trên màn hình, nhân dân Việt Nam rơi vào cảnh **‘một cổ hai tròng’**: một bên là thực dân Pháp tăng thuế, bắt lính, áp dụng kinh tế chỉ huy và đàn áp; một bên là phát xít Nhật cướp nguyên liệu, ép nhổ lúa trồng đay, bắt nộp lương thực và quân phí. Mâu thuẫn giữa toàn thể dân tộc Việt Nam với đế quốc Pháp–Nhật trở nên gay gắt hơn bao giờ hết.”
+  - **Slide 3/5 – Tại sao phải chuyển hướng chiến lược? (`01:30–02:10` | bản 40p: `02:10–03:05`):**
+    > “Khi hoàn cảnh thay đổi căn bản, đường lối phải phản ánh thực tế. Bảng so sánh hai giai đoạn **1936–1939** và **1939–1945** cho thấy bước chuyển toàn diện: nhiệm vụ trước mắt chuyển từ *dân sinh, dân chủ* sang *giải phóng dân tộc*; mục tiêu chuyển sang đánh đổ đế quốc và tay sai giành độc lập; phương thức chuyển từ công khai hợp pháp sang bí mật, kết hợp chính trị với vũ trang; và tổ chức mặt trận chuyển từ Mặt trận Dân chủ sang Mặt trận phản đế, sau đó là Việt Minh.”
+  - **Slide 4/5 – Hội nghị Trung ương 6 (`02:10–02:50` | bản 40p: `03:05–04:05`):**
+    > “Bước ngoặt đó bắt đầu tại **Hội nghị Trung ương 6 (6–9/11/1939)** ở Bà Điểm, Hóc Môn, Gia Định do **Tổng Bí thư Nguyễn Văn Cừ** chủ trì — trên màn hình là ảnh chân dung tư liệu của đồng chí năm 1939. Hội nghị đề ra 4 chủ trương trọng tâm: đặt giải phóng dân tộc lên hàng đầu; tạm điều chỉnh khẩu hiệu ruộng đất để mở rộng đoàn kết; chủ trương lập Mặt trận thống nhất dân tộc phản đế Đông Dương; và chuyển sang hoạt động bí mật. Ý nghĩa lớn nhất của TW6 là **mở đầu** quá trình chuyển hướng chỉ đạo chiến lược giai đoạn 1939–1945.”
+  - **Slide 5/5 – Hội nghị Trung ương 7 & chuyển giao (`02:50–03:20` | bản 40p: `04:05–05:00`):**
+    > “Một năm sau, **Hội nghị Trung ương 7 (tháng 11/1940)** tiếp tục phát triển chủ trương chuyển hướng của TW6, quyết định **duy trì lực lượng vũ trang Bắc Sơn** làm hạt nhân lâu dài, đồng thời thảo luận điều kiện khởi nghĩa và chủ trương **hoãn khởi nghĩa Nam Kỳ** vì thời cơ chưa chín muồi — dù lệnh không đến kịp trước khi khởi nghĩa nổ ra. Nhìn lại trục chuyển hướng: **TW6 mở đầu → TW7 tiếp tục → TW8 hoàn chỉnh**. Vậy Hội nghị Trung ương 8 đã hoàn chỉnh đường lối và tập hợp toàn dân vào một khối thống nhất ra sao? Mời bạn Đình Huy trình bày Chapter 2.”
 
 ---
 

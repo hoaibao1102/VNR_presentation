@@ -105,6 +105,42 @@ export const HISTORICAL_IMAGES: HistoricalImage[] = [
     credit: 'Bảo tàng Lịch sử quốc gia (S04)',
   },
   {
+    id: 'ww2-1939',
+    src: '/assets/history/ww2-1939.jpg',
+    sourceUrl:
+      'https://commons.wikimedia.org/wiki/File:Schleswig_Holstein_firing_Westerplatte_September_1939.jpg',
+    caption:
+      'Thiết giáp hạm Đức Schleswig-Holstein nã pháo vào Westerplatte (Ba Lan) sáng 01/09/1939 — mở màn Chiến tranh thế giới thứ hai.',
+    alt: 'Thiết giáp hạm Schleswig-Holstein nã pháo vào Westerplatte tháng 9/1939',
+    kind: 'archive',
+    rights: 'verified',
+    credit: 'Wikimedia Commons · Public Domain (S03)',
+  },
+  {
+    id: 'france-1940',
+    src: '/assets/history/france-1940.jpg',
+    sourceUrl:
+      'https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_101I-126-0350-26A,_Paris,_Einmarsch,_Parade_deutscher_Truppen.jpg',
+    caption:
+      'Quân đội phát xít Đức tiến vào Paris tháng 6/1940 sau khi Pháp thất bại, làm suy yếu nghiêm trọng bộ máy thực dân tại Đông Dương.',
+    alt: 'Quân đội Đức tiến vào Paris tháng 6/1940 gần Khải Hoàn Môn',
+    kind: 'archive',
+    rights: 'verified',
+    credit: 'Bundesarchiv / Wikimedia Commons · CC BY-SA 3.0 de (S03)',
+  },
+  {
+    id: 'nguyen-van-cu',
+    src: '/assets/history/nguyen-van-cu.jpg',
+    sourceUrl:
+      'https://commons.wikimedia.org/wiki/File:Nguy%E1%BB%85n_V%C4%83n_C%E1%BB%AB.jpg',
+    caption:
+      'Tổng Bí thư Nguyễn Văn Cừ (1912–1941) — người chủ trì Hội nghị Trung ương 6 (6–9/11/1939) tại Bà Điểm, Hóc Môn, Gia Định.',
+    alt: 'Chân dung Tổng Bí thư Nguyễn Văn Cừ (ảnh tư liệu năm 1939)',
+    kind: 'archive',
+    rights: 'verified',
+    credit: 'Wikimedia Commons · Public Domain (S01)',
+  },
+  {
     id: 'ww2-context',
     src: '/assets/history/ww2-context.jpg',
     sourceUrl:

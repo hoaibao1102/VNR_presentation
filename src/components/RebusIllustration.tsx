@@ -29,8 +29,8 @@ const REBUS_IMAGES: Record<RebusId, RebusPair> = {
   'bao-thuc': {
     leftSrc: '/assets/rebus/bao.jpg',
     leftAlt: 'Tờ báo',
-    rightSrc: '/assets/rebus/thuc.jpg',
-    rightAlt: 'Đồng hồ báo thức buổi sáng',
+    rightSrc: '/assets/rebus/thuc-day.jpg',
+    rightAlt: 'Người thức dậy buổi sáng',
   },
   'can-bang': {
     leftSrc: '/assets/rebus/can.jpg',
@@ -52,8 +52,8 @@ const REBUS_IMAGES: Record<RebusId, RebusPair> = {
     rightAlt: 'Tảng đá',
   },
   'mat-ma': {
-    leftSrc: '/assets/rebus/mat.jpg',
-    leftAlt: 'Hũ mật ong',
+    leftSrc: '/assets/rebus/mat-ong.jpg',
+    leftAlt: 'Hũ mật ong vàng óng',
     rightSrc: '/assets/rebus/ngua.jpg',
     rightAlt: 'Con ngựa (Mã)',
   },

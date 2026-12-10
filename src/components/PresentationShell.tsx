@@ -19,6 +19,7 @@ import { TimelineBar } from './Timeline';
 
 interface PresentationShellProps {
   scene: SceneId;
+  c1Slide?: number;
   c3Slide?: number;
   mode: PresentationMode;
   durationMode: DurationMode;
@@ -50,6 +51,7 @@ const SCENE_TITLES: Record<SceneId, string> = {
 
 export function PresentationShell({
   scene,
+  c1Slide = 0,
   c3Slide = 0,
   mode,
   durationMode,
@@ -142,6 +144,11 @@ export function PresentationShell({
                 {currentChapter && (
                   <span className="rounded border border-[#D8B779]/40 bg-[#D8B779]/10 px-1.5 py-0.5 font-mono text-xs font-medium text-[#D8B779]">
                     {currentChapter.number}/6
+                  </span>
+                )}
+                {scene === 'c1' && (
+                  <span className="rounded border border-[#A83B32]/50 bg-[#A83B32]/15 px-1.5 py-0.5 font-mono text-xs font-bold text-[#F2E4C9]">
+                    Slide 0{c1Slide + 1}/05
                   </span>
                 )}
                 {scene === 'c3' && (
@@ -323,7 +330,9 @@ export function PresentationShell({
 
             <div className="flex min-w-0 flex-1 items-center justify-center">
               <span className="font-mono text-xs uppercase tracking-widest text-[#BFB299]">
-                {scene === 'c3'
+                {scene === 'c1'
+                  ? `Chapter 1 · Bối cảnh & chuyển hướng · Slide 0${c1Slide + 1}/05 · Phím ←/→ để chuyển slide`
+                  : scene === 'c3'
                   ? `Chapter 3 · Chuẩn bị lực lượng · Slide 0${c3Slide + 1}/03 · Phím ←/→ để chuyển slide`
                   : `${SCENE_TITLES[scene]} · Phím ←/→ để chuyển màn hình`}
               </span>

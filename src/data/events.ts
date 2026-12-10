@@ -68,7 +68,7 @@ export const HISTORICAL_EVENTS: HistoricalEvent[] = [
       'Giai đoạn 1936–1939, phong trào dân chủ sử dụng hình thức công khai, hợp pháp và nửa hợp pháp. Khi chiến tranh bùng nổ tháng 9/1939, chính quyền thuộc địa đàn áp phong trào dân chủ, cấm tự do báo chí và tăng cường huy động nguồn lực phục vụ chiến tranh.',
     significance: 'Làm thay đổi căn bản bối cảnh quốc tế và trong nước, đòi hỏi Đảng điều chỉnh chiến lược.',
     sourceIds: ['S01', 'S03'],
-    imageIds: ['ww2-context'],
+    imageIds: ['ww2-1939'],
   },
   {
     id: 'tw6',
@@ -85,7 +85,7 @@ export const HISTORICAL_EVENTS: HistoricalEvent[] = [
       'Hội nghị điều chỉnh khẩu hiệu ruộng đất, chủ trương lập Mặt trận dân tộc thống nhất phản đế Đông Dương, chuyển hình thức hoạt động từ công khai hợp pháp sang bí mật, bất hợp pháp phù hợp hoàn cảnh thời chiến.',
     significance: 'Mở đầu quá trình chuyển hướng chỉ đạo chiến lược giai đoạn 1939–1945.',
     sourceIds: ['S01', 'S02'],
-    imageIds: ['ww2-context'],
+    imageIds: ['nguyen-van-cu'],
   },
   {
     id: 'france',
@@ -102,7 +102,7 @@ export const HISTORICAL_EVENTS: HistoricalEvent[] = [
       'Sự sụp đổ của chính quốc Pháp tạo khoảng trống quyền lực tại Đông Dương, mở đường cho quân phiệt Nhật gây sức ép và tiến vào Đông Dương.',
     significance: 'Tác động trực tiếp đến cục diện chính trị – quân sự ở Đông Dương.',
     sourceIds: ['S03'],
-    imageIds: ['ww2-context'],
+    imageIds: ['france-1940'],
   },
   {
     id: 'japan',

@@ -32,7 +32,7 @@ export const CHAPTERS: Chapter[] = [
     notes:
       '“Trước năm 1939, mục tiêu trước mắt của phong trào là dân chủ và cải thiện đời sống. Nhưng khi chiến tranh thế giới bùng nổ, hoàn cảnh thay đổi. Pháp tăng đàn áp, Nhật tiến vào Đông Dương năm 1940. Vì vậy Hội nghị Trung ương 6 mở đầu chuyển hướng, đưa nhiệm vụ giải phóng dân tộc lên trước. Hội nghị 7 tiếp tục phát triển chủ trương ấy. Điều quan trọng là đường lối phải phản ánh tình hình thực tế. Nhưng làm sao để tập hợp toàn dân vào một mục tiêu? Phần tiếp theo sẽ giải thích.”',
     transition: 'Làm sao để tập hợp toàn dân vào một mục tiêu thống nhất?',
-    imageIds: ['ww2-context'],
+    imageIds: ['ww2-1939', 'france-1940', 'ww2-context', 'nguyen-van-cu'],
     sourceIds: ['S01', 'S02', 'S03'],
     comparison: {
       title: 'So sánh đường lối trước và sau 1939',

@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { AnimatePresence, MotionConfig, motion, useReducedMotion } from 'motion/react';
 import { AIUsageScene } from '../components/AIUsageScene';
+import { Chapter1View } from '../components/Chapter1View';
 import { ChapterView } from '../components/ChapterView';
 import { Chapter3View } from '../components/Chapter3View';
 import { CoverScene } from '../components/CoverScene';
@@ -14,6 +15,8 @@ import { usePresentation } from '../hooks/usePresentation';
 export function App() {
   const {
     scene,
+    c1Slide,
+    setC1Slide,
     c3Slide,
     setC3Slide,
     setScene,
@@ -74,6 +77,7 @@ export function App() {
     <MotionConfig reducedMotion="user">
       <PresentationShell
         scene={scene}
+        c1Slide={c1Slide}
         c3Slide={c3Slide}
         mode={mode}
         durationMode={durationMode}
@@ -114,8 +118,15 @@ export function App() {
                 onOpenChapter={(ch, evId) => setScene(ch, evId)}
               />
             )}
-            {(scene === 'c1' ||
-              scene === 'c2' ||
+            {scene === 'c1' && (
+              <Chapter1View
+                slideIndex={c1Slide}
+                onSelectSlide={setC1Slide}
+                onGoChapter2={() => setScene('c2')}
+                mode={mode}
+              />
+            )}
+            {(scene === 'c2' ||
               scene === 'c4' ||
               scene === 'c5' ||
               scene === 'c6') && (

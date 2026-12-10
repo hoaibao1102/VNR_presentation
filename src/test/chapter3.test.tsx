@@ -241,10 +241,18 @@ describe('Chapter 3 Multi-Slide Navigation (TC-01 to TC-20)', () => {
     window.location.hash = '#/c1';
     render(<App />);
 
-    // Chapter 1
-    expect(await screen.findByRole('heading', { name: /Bối cảnh và chuyển hướng/i })).toBeInTheDocument();
+    // Chapter 1 (5 slides)
+    expect(await screen.findByText('01 / 05')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: /Màn hình tiếp theo/i }));
+    expect(await screen.findByText('02 / 05')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: /Màn hình tiếp theo/i }));
+    expect(await screen.findByText('03 / 05')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: /Màn hình tiếp theo/i }));
+    expect(await screen.findByText('04 / 05')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: /Màn hình tiếp theo/i }));
+    expect(await screen.findByText('05 / 05')).toBeInTheDocument();
 
-    // Chapter 1 -> Chapter 2
+    // Chapter 1 Slide 5 -> Chapter 2
     fireEvent.click(screen.getByRole('button', { name: /Màn hình tiếp theo/i }));
     expect(await screen.findByRole('heading', { name: /Hội nghị Trung ương 8 và Việt Minh/i })).toBeInTheDocument();
 
