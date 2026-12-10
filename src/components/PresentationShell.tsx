@@ -162,7 +162,7 @@ export function PresentationShell({
                   Trình bày: <span className="text-[#F2E4C9]">{currentChapter.presenter}</span> ·{' '}
                   {currentChapter.studentId} ·{' '}
                   <span className="font-mono text-[#D8B779]">
-                    {durationMode === '25m' ? '3:20' : '5:00'}
+                    {scene === 'c2' ? '5–7 phút' : durationMode === '25m' ? '3:20' : '5:00'}
                   </span>
                 </p>
               ) : (
@@ -225,6 +225,7 @@ export function PresentationShell({
                 type="button"
                 onClick={() => onToggleMode('presentation')}
                 aria-pressed={mode === 'presentation'}
+                aria-label={scene === 'c2' ? 'Chiếu' : undefined}
                 className={`inline-flex items-center gap-1 rounded px-2 py-1 text-xs transition ${
                   mode === 'presentation'
                     ? 'bg-[#D8B779] font-semibold text-[#171613]'
@@ -238,6 +239,7 @@ export function PresentationShell({
                 type="button"
                 onClick={() => onToggleMode('research')}
                 aria-pressed={mode === 'research'}
+                aria-label={scene === 'c2' ? 'Nghiên cứu' : undefined}
                 className={`inline-flex items-center gap-1 rounded px-2 py-1 text-xs transition ${
                   mode === 'research'
                     ? 'bg-[#D8B779] font-semibold text-[#171613]'

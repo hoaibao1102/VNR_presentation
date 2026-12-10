@@ -86,8 +86,8 @@ export const CHAPTERS: Chapter[] = [
       },
     ],
     notes:
-      '“Tháng 5/1941, Hội nghị Trung ương 8 hoàn chỉnh quá trình chuyển hướng. Mục tiêu trước mắt là độc lập dân tộc. Để có thể tập hợp những người thuộc nhiều tầng lớp khác nhau, hội nghị điều chỉnh khẩu hiệu ruộng đất và quyết định lập Việt Minh. Việt Minh không phải tên gọi khác của Đảng mà là một mặt trận rộng rãi. Hiện vật nghị quyết trên màn hình cho thấy đây là quyết định có văn kiện lịch sử, không phải nội dung dựng lại bằng AI. Vậy mặt trận đã biến chủ trương thành lực lượng thực tế ra sao?”',
-    transition: 'Mặt trận đã biến chủ trương thành lực lượng thực tế ra sao?',
+      'Kịch bản chính thức: src/docs/HUY_SPEAKER_SCRIPT.md (5–7 phút). Mạch nói: Bối cảnh → Sáu quyết định của TW8 → Mặt trận Việt Minh → Ý nghĩa và chuyển tiếp.',
+    transition: 'Quá trình chuẩn bị lực lượng chính trị, lực lượng vũ trang và căn cứ địa đã diễn ra như thế nào? Mời Vũ Minh Quang.',
     imageIds: ['tw8-site', 'tw8-resolution'],
     sourceIds: ['S04', 'S05'],
   },

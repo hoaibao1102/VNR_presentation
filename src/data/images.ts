@@ -2,6 +2,26 @@ import type { HistoricalImage } from '../types/presentation';
 
 export const HISTORICAL_IMAGES: HistoricalImage[] = [
   {
+    id: 'c2-viet-nam-doc-lap-101',
+    src: '/assets/history/c2-viet-nam-doc-lap-101.jpg',
+    sourceUrl: 'https://commons.wikimedia.org/wiki/File:Newspaper_Vi%E1%BB%87t_Nam_%C4%90%E1%BB%99c_l%E1%BA%ADp_no.101_(1941-08-01).jpg',
+    caption: 'Một trang báo Việt Nam Độc lập, số 101 ra ngày 1/8/1941.',
+    alt: 'Trang báo Việt Nam Độc lập số 101 ngày 1/8/1941',
+    kind: 'artifact',
+    rights: 'verified',
+    credit: 'Bảo tàng Lịch sử Quốc gia · Wikimedia Commons (PD-Vietnam)',
+  },
+  {
+    id: 'c2-hanoi-1945-08-19',
+    src: '/assets/history/c2-hanoi-1945-08-19.jpg',
+    sourceUrl: 'https://commons.wikimedia.org/wiki/File:C%C3%A1ch_m%E1%BA%A1ng_th%C3%A1ng_8_b.jpg',
+    caption: 'Người dân trước Bắc Bộ phủ trong cuộc Tổng khởi nghĩa tại Hà Nội, ngày 19/8/1945.',
+    alt: 'Người dân trước Bắc Bộ phủ tại Hà Nội ngày 19/8/1945',
+    kind: 'archive',
+    rights: 'verified',
+    credit: 'Vũ Năng An · Wikimedia Commons (Public domain)',
+  },
+  {
     id: 'tw8-site',
     src: '/assets/history/tw8-site.jpg',
     sourceUrl:

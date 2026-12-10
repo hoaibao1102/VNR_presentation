@@ -25,6 +25,7 @@ export interface ParsedLocation {
   scene: SceneId;
   c3Slide: number;
   c1Slide?: number;
+  c2EventId?: string;
 }
 
 function parseSlideParam(segments: string[], queryPart: string | undefined, maxSlide: number): number {
@@ -57,6 +58,12 @@ export function parseHash(hashStr: string): ParsedLocation {
     return { scene: 'c1', c1Slide, c3Slide: 0 };
   }
 
+  if (baseScene === 'c2') {
+    const legacySlide = segments[1] ?? new URLSearchParams(queryPart).get('slide');
+    const c2EventId = legacySlide === '2' ? 'tw8' : legacySlide === '3' ? 'vietminh' : 'pacbo';
+    return { scene: 'c2', c2EventId, c3Slide: 0 };
+  }
+
   let c3Slide = 0;
   if (baseScene === 'c3') {
     c3Slide = parseSlideParam(segments, queryPart, 3);
@@ -80,7 +87,7 @@ export function getTargetHash(scene: SceneId, slideIndex = 0): string {
 
 const CHAPTER_DEFAULT_EVENT: Record<string, string> = {
   c1: 'ww2',
-  c2: 'tw8',
+  c2: 'pacbo',
   c3: 'army',
   c4: 'coup',
   c5: 'order',
@@ -109,6 +116,7 @@ export function usePresentation() {
     if (initial.scene === 'c1') {
       return C1_SLIDE_DEFAULT_EVENTS[initial.c1Slide ?? 0] ?? 'ww2';
     }
+    if (initial.c2EventId) return initial.c2EventId;
     if (initial.scene === 'c3') {
       return C3_SLIDE_DEFAULT_EVENTS[initial.c3Slide] ?? 'army';
     }
@@ -353,6 +361,8 @@ export function usePresentation() {
       setC3SlideState(parsed.c3Slide);
       if (parsed.scene === 'c1') {
         setSelectedEventId(C1_SLIDE_DEFAULT_EVENTS[parsed.c1Slide ?? 0] ?? 'ww2');
+      } else if (parsed.c2EventId) {
+        setSelectedEventId(parsed.c2EventId);
       } else if (parsed.scene === 'c3') {
         setSelectedEventId(C3_SLIDE_DEFAULT_EVENTS[parsed.c3Slide] ?? 'army');
       }
