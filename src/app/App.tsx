@@ -4,12 +4,14 @@ import { AIUsageScene } from '../components/AIUsageScene';
 import { Chapter1View } from '../components/Chapter1View';
 import { ChapterView } from '../components/ChapterView';
 import { Chapter3View } from '../components/Chapter3View';
+import { Chapter5View } from '../components/Chapter5View';
 import { CoverScene } from '../components/CoverScene';
 import { EndScene } from '../components/EndScene';
 import { HookVote } from '../components/HookVote';
 import { PresentationShell } from '../components/PresentationShell';
 import { QuizGame } from '../components/QuizGame';
 import { TimelineOverview } from '../components/TimelineOverview';
+import { C5_STEP } from '../data/chapters';
 import { usePresentation } from '../hooks/usePresentation';
 
 export function App() {
@@ -21,6 +23,7 @@ export function App() {
     setC2Topic,
     c3Slide,
     setC3Slide,
+    c5Step,
     setScene,
     nextScene,
     prevScene,
@@ -81,6 +84,7 @@ export function App() {
         scene={scene}
         c1Slide={c1Slide}
         c3Slide={c3Slide}
+        c5Step={c5Step}
         mode={mode}
         durationMode={durationMode}
         isFullscreen={isFullscreen}
@@ -128,10 +132,7 @@ export function App() {
                 mode={mode}
               />
             )}
-            {(scene === 'c2' ||
-              scene === 'c4' ||
-              scene === 'c5' ||
-              scene === 'c6') && (
+            {(scene === 'c2' || scene === 'c4' || scene === 'c6') && (
               <ChapterView
                 chapterId={scene}
                 mode={mode}
@@ -147,6 +148,25 @@ export function App() {
                 onSelectSlide={setC3Slide}
                 mode={mode}
               />
+            )}
+            {scene === 'c5' && (
+              mode === 'research' || c5Step === C5_STEP.overview ? (
+                <ChapterView
+                  chapterId="c5"
+                  mode={mode}
+                  c2Topic={c2Topic}
+                  onSelectC2Topic={setC2Topic}
+                  selectedEventId={selectedEventId}
+                  onSelectEvent={mode === 'research'
+                    ? (eventId) => setScene('c5', eventId)
+                    : setSelectedEventId}
+                />
+              ) : (
+                <Chapter5View
+                  step={c5Step}
+                  onSelectStep={(step) => setScene('c5', undefined, step)}
+                />
+              )
             )}
             {scene === 'game' && <QuizGame />}
             {scene === 'ai' && <AIUsageScene />}

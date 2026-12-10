@@ -41,7 +41,7 @@ export const MAJOR_MILESTONES: MajorMilestone[] = [
     label: '08/1945',
     sublabel: 'Tổng khởi nghĩa',
     chapterId: 'c5',
-    defaultEventId: 'hanoi',
+    defaultEventId: 'surrender',
   },
   {
     id: '02-09',
@@ -424,25 +424,25 @@ export const HISTORICAL_EVENTS: HistoricalEvent[] = [
     research:
       'Ngay khi có tin Nhật sắp đầu hàng sau các biến cố 6/8 (Hiroshima) và 9/8 (Liên Xô tiến công Mãn Châu, Nagasaki), Trung ương lập tức phát Quân lệnh số 1 để nắm bắt thời cơ.',
     significance: 'Chuyển thời cơ lịch sử thành hành động quân sự – chính trị có tổ chức.',
-    sourceIds: ['S08'],
+    sourceIds: ['S16', 'S17'],
     imageIds: ['order-one'],
   },
   {
     id: 'conference',
-    dateLabel: '13–15/08/1945',
+    dateLabel: '14–15/08/1945',
     sortOrder: 23,
     majorId: '08-1945',
     chapterId: 'c5',
     title: 'Hội nghị toàn quốc của Đảng',
     bullets: [
-      'Họp tại Tân Trào (một số tài liệu ghi 14–15/8 cho phiên họp chính).',
+      'Họp tại Tân Trào ngày 14–15/8 theo giáo trình, tr. 111–112.',
       'Đề ra ba nguyên tắc hành động: tập trung, thống nhất, kịp thời.',
     ],
     research:
       'Hội nghị khẳng định cơ hội rất tốt cho ta giành quyền độc lập đã tới và quyết định phát động toàn dân nổi dậy trước khi quân Đồng minh vào Đông Dương giải giáp quân Nhật.',
     significance: 'Hoàn tất quyết sách lãnh đạo Tổng khởi nghĩa của Đảng.',
-    sourceIds: ['S08'],
-    imageIds: ['order-one', 'tantrao-site'],
+    sourceIds: ['S16', 'S17'],
+    imageIds: [],
   },
   {
     id: 'surrender',
@@ -459,7 +459,7 @@ export const HISTORICAL_EVENTS: HistoricalEvent[] = [
       'Quân Nhật ở Đông Dương mất tinh thần chiến đấu, chính quyền Trần Trọng Kim hoang mang rệu rã, tạo khoảng trống quyền lực quý giá trước khi quân Đồng minh tiến vào.',
     significance: 'Điều kiện khách quan thuận lợi nhất của thời cơ Cách mạng Tháng Tám.',
     sourceIds: ['S03', 'S11'],
-    imageIds: ['declaration'],
+    imageIds: [],
   },
   {
     id: 'congress',
@@ -469,7 +469,7 @@ export const HISTORICAL_EVENTS: HistoricalEvent[] = [
     chapterId: 'c5',
     title: 'Quốc dân Đại hội Tân Trào',
     bullets: [
-      'Họp tại đình Tân Trào, tán thành chủ trương Tổng khởi nghĩa của Đảng.',
+      'Khai mạc ngày 16/8 tại đình Tân Trào, tán thành chủ trương Tổng khởi nghĩa của Đảng.',
       'Thông qua Mười chính sách Việt Minh; bầu Ủy ban Dân tộc Giải phóng do Hồ Chí Minh làm Chủ tịch.',
     ],
     research:
@@ -493,7 +493,7 @@ export const HISTORICAL_EVENTS: HistoricalEvent[] = [
       'Thắng lợi sớm ở 4 tỉnh lỵ cổ vũ mạnh mẽ khí thế tiến công của nhân dân tại các đô thị lớn.',
     significance: 'Mở màn thắng lợi dây chuyền trên quy mô tỉnh.',
     sourceIds: ['S07', 'S08'],
-    imageIds: ['august-crowd'],
+    imageIds: [],
   },
   {
     id: 'hanoi',
@@ -503,14 +503,14 @@ export const HISTORICAL_EVENTS: HistoricalEvent[] = [
     chapterId: 'c5',
     title: 'Hà Nội giành chính quyền',
     bullets: [
-      'Cuộc mít tinh lớn tại Nhà hát Lớn biến thành biểu tình vũ trang chiếm các cơ quan đầu não.',
-      'Thắng lợi tại Thủ đô tạo ảnh hưởng quyết định đến cả nước.',
+      '17/8, cuộc mít tinh của Tổng hội Viên chức ở Nhà hát Lớn chuyển thành cuộc biểu dương lực lượng ủng hộ Việt Minh.',
+      '19/8, quần chúng mít tinh, biểu tình và tiếp quản các công sở trọng yếu như Phủ Khâm sai.',
     ],
     research:
-      'Quần chúng nhân dân dưới sự lãnh đạo của Thành ủy Hà Nội và Việt Minh đã làm chủ hoàn toàn thành phố chỉ trong một ngày.',
+      'Từ cuộc biểu dương lực lượng ngày 17/8, Thành ủy Hà Nội quyết định khởi nghĩa vào ngày 19/8. Quần chúng tham gia mít tinh, biểu tình và tiếp quản các công sở trọng yếu như Phủ Khâm sai, Tòa Thị chính và Trại Bảo an binh.',
     significance: 'Bước ngoặt mang tính quyết định của Tổng khởi nghĩa Tháng Tám.',
-    sourceIds: ['S07'],
-    imageIds: ['august-crowd'],
+    sourceIds: ['S16', 'S17'],
+    imageIds: ['phu-kham-sai'],
   },
   {
     id: 'hue',
@@ -527,7 +527,7 @@ export const HISTORICAL_EVENTS: HistoricalEvent[] = [
       'Thắng lợi tại Huế tạo sức ép trực tiếp buộc triều đình nhà Nguyễn chấp nhận thoái vị.',
     significance: 'Đánh sập trung tâm chế độ quân chủ chuyên chế.',
     sourceIds: ['S07'],
-    imageIds: ['august-crowd'],
+    imageIds: [],
   },
   {
     id: 'saigon',
@@ -544,7 +544,7 @@ export const HISTORICAL_EVENTS: HistoricalEvent[] = [
       'Thắng lợi ở trung tâm kinh tế – chính trị lớn nhất miền Nam hoàn thiện thế đứng làm chủ tại cả ba đô thị lớn: Hà Nội – Huế – Sài Gòn.',
     significance: 'Khẳng định thắng lợi thống nhất của cách mạng từ Bắc chí Nam.',
     sourceIds: ['S07'],
-    imageIds: ['august-crowd'],
+    imageIds: [],
   },
   {
     id: 'victory',
@@ -555,13 +555,13 @@ export const HISTORICAL_EVENTS: HistoricalEvent[] = [
     title: 'Tổng khởi nghĩa cơ bản thắng lợi',
     bullets: [
       'Đến ngày 28/08/1945, Tổng khởi nghĩa cơ bản thắng lợi trên phạm vi cả nước.',
-      'Chính quyền về tay nhân dân chỉ trong khoảng 15 ngày.',
+      'Ngày 28/8, Chính phủ Lâm thời công bố thành phần sau khi cải tổ Ủy ban Dân tộc Giải phóng Việt Nam.',
     ],
     research:
       'Một số địa phương vùng sâu, hải đảo hoàn tất giành chính quyền ngay sau đó; tốc độ nhanh gọn hạn chế tối đa đổ máu.',
     significance: 'Chứng minh sức mạnh tổng hợp của thời cơ và sự chuẩn bị chu đáo.',
-    sourceIds: ['S07', 'S08'],
-    imageIds: ['august-crowd'],
+    sourceIds: ['S16', 'S18'],
+    imageIds: [],
   },
   {
     id: 'abdication',
@@ -578,7 +578,7 @@ export const HISTORICAL_EVENTS: HistoricalEvent[] = [
       'Câu nói nổi tiếng “Thà làm dân một nước tự do còn hơn làm vua một nước nô lệ” đánh dấu sự chuyển giao hòa bình về mặt thể chế.',
     significance: 'Mở đường cho sự ra đời của chính thể Dân chủ Cộng hòa.',
     sourceIds: ['S07'],
-    imageIds: ['declaration'],
+    imageIds: [],
   },
   {
     id: 'independence',

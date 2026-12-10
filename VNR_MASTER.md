@@ -148,28 +148,32 @@ Hội nghị quân sự cách mạng Bắc Kỳ 15–20/4/1945 tại Hiệp Hòa
 ## 8. Chapter 5 – Tổng khởi nghĩa Tháng Tám (Văn Minh)
 
 ### Nội dung chiếu
-Thời cơ = điều kiện khách quan thuận lợi + sự chuẩn bị chủ quan. 13–15/8 Hội nghị toàn quốc của Đảng; 13/8 Quân lệnh số 1; 15/8 Nhật công bố chấp nhận đầu hàng; 16–17/8 Quốc dân Đại hội; 19/8 Hà Nội → 23/8 Huế → 25/8 Sài Gòn → 2/9 Tuyên ngôn Độc lập.
+Mở bằng slide tổng quan với các mốc sự kiện và bốn ảnh tư liệu. Bấm tiếp để đi vào ba slide chi tiết.
 
-![Quân lệnh số 1 ngày 13/8/1945](https://baotanglichsu.vn/DataFiles/Uploaded/image/data%20Hung/thang%207%20nam%202016/tan%20trao%20thu%20do%20khu%20giai%20phong/3.jpg)
-*Hiện vật văn kiện, S08.*
+1. **Thời cơ.** Ngày 15/8, Nhật hoàng công bố chấp nhận đầu hàng. Chính quyền Trần Trọng Kim mất chỗ dựa, quân Đồng minh chưa vào Đông Dương giải giáp và Việt Minh đã chuẩn bị lực lượng.
+2. **Tân Trào.** Quân lệnh số 1 đêm 13/8, Hội nghị toàn quốc của Đảng ngày 14–15/8 và Quốc dân Đại hội khai mạc ngày 16/8. Ba nguyên tắc chỉ đạo là tập trung, thống nhất và kịp thời.
+3. **Giành chính quyền.** Hà Nội biểu dương lực lượng ngày 17/8 và giành chính quyền ngày 19/8. Huế giành chính quyền ngày 23/8, Sài Gòn ngày 25/8. Bấm tiếp để chuyển sang Tuyên ngôn Độc lập ngày 2/9 tại Ba Đình.
+
+![Quân lệnh số 1 ngày 13/8/1945](public/assets/history/order-one-scan.jpg)
+*Bản chụp văn kiện, S17.*
 
 ![Đình Tân Trào, địa điểm Quốc dân Đại hội](https://baotanglichsu.vn/DataFiles/Uploaded/image/data%20Hung/thang%207%20nam%202016/tan%20trao%20thu%20do%20khu%20giai%20phong/4.jpg)
-*Ảnh di tích, không phải ảnh đại hội năm 1945. S08.*
+*Ảnh di tích dùng trong chế độ Nghiên cứu, S08.*
 
-![Nhân dân tham gia phong trào giành chính quyền tháng 8/1945](https://baotanglichsu.vn/DataFiles/Uploaded/image/data%20Hung/thang%205%20n%C4%83m%202014/19%20thang%205%20thanh%20lap%20viet%20minh/5.jpg)
-*Ảnh tư liệu do Bảo tàng Lịch sử quốc gia giới thiệu; không gán ngày cụ thể nếu chưa có chú thích xác nhận. S04.*
+![Nhân dân Hà Nội tiếp quản Phủ Khâm sai ngày 19/8/1945](public/assets/history/phu-kham-sai.webp)
+*Ảnh tư liệu do Bảo tàng Lịch sử quốc gia giới thiệu, S17.*
 
 ### Nghiên cứu mở rộng
 8/5/1945 Đức đầu hàng; 6/8 Mỹ ném bom nguyên tử xuống Hiroshima; 9/8 Liên Xô tiến công quân Nhật ở Mãn Châu và Mỹ ném bom Nagasaki; 15/8 Nhật công bố chấp nhận đầu hàng Đồng minh; 2/9 ký văn kiện đầu hàng chính thức. S03, S11. Phân biệt hai mốc Nhật đầu hàng; không nói Nhật ký văn kiện ngày 13/8.
 
 Thời cơ thuận lợi: Pháp đã bị Nhật loại khỏi bộ máy cai trị tháng 3, Nhật chấp nhận đầu hàng, chính quyền Trần Trọng Kim khủng hoảng, quân Đồng minh chưa vào giải giáp, lực lượng cách mạng đã được chuẩn bị. Không phải toàn bộ quân Nhật lập tức mất khả năng chiến đấu, cũng không phải tình hình mọi địa phương giống nhau. Cần hành động kịp thời trước khi điều kiện thay đổi.
 
-13/8 thành lập Ủy ban Khởi nghĩa toàn quốc, ban hành Quân lệnh số 1; Hội nghị toàn quốc của Đảng tại Tân Trào 13–15/8 theo cách ghi thường dùng trong giáo trình (một số tài liệu ghi 14–15/8 đối với phiên họp chính), đề ra nguyên tắc tập trung, thống nhất, kịp thời. Quốc dân Đại hội tại đình Tân Trào 16–17/8 tán thành tổng khởi nghĩa, thông qua mười chính sách Việt Minh, bầu Ủy ban Dân tộc Giải phóng Việt Nam do Hồ Chí Minh làm Chủ tịch. S08.
+Đêm 13/8, Ủy ban Khởi nghĩa toàn quốc ban hành Quân lệnh số 1 khi có tin Nhật sắp đầu hàng. Hội nghị toàn quốc của Đảng ngày 14–15/8 thống nhất nguyên tắc tập trung, thống nhất và kịp thời (S16, tr. 111–112). Quốc dân Đại hội khai mạc ngày 16/8 tại đình Tân Trào, tán thành Tổng khởi nghĩa, thông qua mười chính sách Việt Minh và bầu Ủy ban Dân tộc Giải phóng Việt Nam do Hồ Chí Minh làm Chủ tịch (S08, S16).
 
-18/8 Bắc Giang, Hải Dương, Hà Tĩnh, Quảng Nam giành chính quyền tại tỉnh lỵ sớm; 19/8 Hà Nội; 23/8 Huế; 25/8 Sài Gòn; 28/8 tổng khởi nghĩa cơ bản thắng lợi trên cả nước; 30/8 Bảo Đại làm lễ thoái vị; 2/9 Hồ Chí Minh đọc Tuyên ngôn Độc lập tại Ba Đình, khai sinh nước Việt Nam Dân chủ Cộng hòa. S07, S08, S12. Ảnh và bản ghi âm Tuyên ngôn có thể chọn tại S12; chưa gán giấy phép cho từng tệp. Không đánh đồng tuyên bố độc lập với việc kết thúc mọi cuộc chiến tranh.
+Ngày 17/8, cuộc mít tinh tại Nhà hát Lớn Hà Nội chuyển thành biểu dương lực lượng ủng hộ Việt Minh. Ngày 18/8, Bắc Giang, Hải Dương, Hà Tĩnh và Quảng Nam giành chính quyền tại tỉnh lỵ. Hà Nội giành chính quyền ngày 19/8, Huế ngày 23/8 và Sài Gòn ngày 25/8. Ngày 28/8, Tổng khởi nghĩa cơ bản thắng lợi và Chính phủ Lâm thời công bố thành phần. Ngày 30/8, Bảo Đại làm lễ thoái vị. Ngày 2/9, Chủ tịch Hồ Chí Minh đọc Tuyên ngôn Độc lập tại Ba Đình, khai sinh nước Việt Nam Dân chủ Cộng hòa (S12, S16–S18).
 
 ### Script
-“Tháng Tám, Nhật chấp nhận đầu hàng Đồng minh. Điều kiện quốc tế thay đổi đúng lúc lực lượng trong nước đã trưởng thành. Quân lệnh số 1 và Quốc dân Đại hội Tân Trào cho thấy thời cơ được chuyển thành quyết định có tổ chức. Hà Nội, Huế, Sài Gòn lần lượt giành chính quyền; ngày 2/9, nước Việt Nam Dân chủ Cộng hòa ra đời. Nếu chỉ có Nhật đầu hàng mà không có quá trình chuẩn bị trước đó, độc lập không tự động xuất hiện. Đó là mối quan hệ giữa thời cơ và năng lực hành động.”
+Lời trình bày và nhịp bấm theo từng màn hình nằm trong [kịch bản thuyết trình](SCRIPT_THUYET_TRINH.md#7-chapter-5--tổng-khởi-nghĩa-tháng-tám--0209-văn-minh--320).
 
 ## 9. Chapter 6 – Nguyên nhân, ý nghĩa và liên hệ thực tiễn (Hồng Minh)
 
@@ -218,7 +222,7 @@ Tình huống liên hệ: một nhóm sinh viên muốn tận dụng AI để l�
 | merge | 15/05/1945 | Việt Nam Giải phóng quân | c4 |
 | liberated | 04/06/1945 | Khu giải phóng Việt Bắc | c4 |
 | order | 13/08/1945 | Quân lệnh số 1 | c5 |
-| conference | 13–15/08/1945 | Hội nghị toàn quốc của Đảng | c5 |
+| conference | 14–15/08/1945 | Hội nghị toàn quốc của Đảng | c5 |
 | surrender | 15/08/1945 | Nhật công bố chấp nhận đầu hàng | c5 |
 | congress | 16–17/08/1945 | Quốc dân Đại hội Tân Trào | c5 |
 | provinces | 18/08/1945 | Bốn tỉnh giành chính quyền tại tỉnh lỵ | c5 |

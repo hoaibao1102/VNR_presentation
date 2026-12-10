@@ -42,6 +42,7 @@ describe('Phần 02 · Đoàn Đình Huy', () => {
     fireEvent.keyDown(window, { key: 'ArrowRight' });
     expect(screen.getByRole('heading', { name: 'Ý nghĩa và chuyển tiếp' })).toBeInTheDocument();
     expect(within(selector).getByRole('button', { name: 'Ý nghĩa' })).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByText('Quá trình chuẩn bị đó đã diễn ra như thế nào?')).toBeInTheDocument();
     expect(screen.getByRole('img', { name: /Bắc Bộ phủ.*19\/8\/1945/i })).toBeInTheDocument();
     expect(window.location.hash).toBe('#/c2?slide=4');
     fireEvent.keyDown(window, { key: 'ArrowLeft' });

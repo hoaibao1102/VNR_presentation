@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { CHAPTER_2_TOPIC_ORDER, CHAPTER_2_TOPICS, getChapter2Topic, type Chapter2Topic } from '../data/chapter2';
-import { CHAPTERS_MAP } from '../data/chapters';
+import { C5_STEP, CHAPTERS_MAP } from '../data/chapters';
 import { EVENTS_MAP } from '../data/events';
 import { IMAGES_MAP } from '../data/images';
 import type { DurationMode, PresentationMode, SceneId } from '../types/presentation';
@@ -27,22 +27,23 @@ export interface ParsedLocation {
   c3Slide: number;
   c1Slide?: number;
   c2Topic?: Chapter2Topic;
+  c5Step?: number;
 }
 
-function parseSlideParam(segments: string[], queryPart: string | undefined, maxSlide: number): number {
+function parseSlideParam(segments: string[], queryPart: string | undefined, maxSlide: number, fallback = 0): number {
   if (segments.length > 1 && !isNaN(Number(segments[1]))) {
     const num = parseInt(segments[1], 10);
-    return num >= 1 && num <= maxSlide ? num - 1 : 0;
+    return num >= 1 && num <= maxSlide ? num - 1 : fallback;
   }
   if (queryPart) {
     const params = new URLSearchParams(queryPart);
     const s = params.get('slide');
     if (s && !isNaN(Number(s))) {
       const num = parseInt(s, 10);
-      return num >= 1 && num <= maxSlide ? num - 1 : 0;
+      return num >= 1 && num <= maxSlide ? num - 1 : fallback;
     }
   }
-  return 0;
+  return fallback;
 }
 
 export function parseHash(hashStr: string): ParsedLocation {
@@ -63,6 +64,12 @@ export function parseHash(hashStr: string): ParsedLocation {
     const slide = segments[1] ?? new URLSearchParams(queryPart).get('slide');
     const c2Topic = CHAPTER_2_TOPIC_ORDER.find((_, index) => String(index + 1) === slide) ?? 'context';
     return { scene: 'c2', c2Topic, c3Slide: 0 };
+  }
+
+  if (baseScene === 'c5') {
+    const slide = parseSlideParam(segments, queryPart, 3, -1) + 1;
+    const independence = new URLSearchParams(queryPart).get('event') === 'independence';
+    return { scene: 'c5', c3Slide: 0, c5Step: slide === C5_STEP.uprising && independence ? C5_STEP.independence : slide };
   }
 
   let c3Slide = 0;
@@ -86,6 +93,11 @@ export function getTargetHash(scene: SceneId, slideIndex = 0): string {
   if (scene === 'c3') {
     return slideIndex === 0 ? '#/c3' : `#/c3?slide=${slideIndex + 1}`;
   }
+  if (scene === 'c5') {
+    if (slideIndex === C5_STEP.overview) return '#/c5';
+    if (slideIndex === C5_STEP.independence) return '#/c5?slide=3&event=independence';
+    return `#/c5?slide=${slideIndex}`;
+  }
   return `#/${scene}`;
 }
 
@@ -93,7 +105,6 @@ const CHAPTER_DEFAULT_EVENT: Record<string, string> = {
   c1: 'ww2',
   c3: 'army',
   c4: 'coup',
-  c5: 'order',
   c6: 'independence',
 };
 
@@ -106,6 +117,20 @@ const C1_EVENT_TO_SLIDE: Record<string, number> = {
   tw7: 4,
 };
 const C3_SLIDE_DEFAULT_EVENTS = ['bacson', 'cuuquoc', 'army'];
+const C5_STEP_DEFAULT_EVENTS = ['order', 'surrender', 'order', 'hanoi', 'independence'];
+const C5_EVENT_TO_STEP: Record<string, number> = {
+  surrender: C5_STEP.opportunity,
+  order: C5_STEP.tanTrao,
+  conference: C5_STEP.tanTrao,
+  congress: C5_STEP.tanTrao,
+  provinces: C5_STEP.uprising,
+  hanoi: C5_STEP.uprising,
+  hue: C5_STEP.uprising,
+  saigon: C5_STEP.uprising,
+  victory: C5_STEP.uprising,
+  abdication: C5_STEP.uprising,
+  independence: C5_STEP.independence,
+};
 
 export function usePresentation() {
   const initial = parseHash(typeof window !== 'undefined' ? window.location.hash : '');
@@ -113,6 +138,7 @@ export function usePresentation() {
   const [c1Slide, setC1SlideState] = useState<number>(initial.c1Slide ?? 0);
   const [c2Topic, setC2TopicState] = useState<Chapter2Topic>(initial.c2Topic ?? 'context');
   const [c3Slide, setC3SlideState] = useState<number>(initial.c3Slide);
+  const [c5Step, setC5Step] = useState(initial.c5Step ?? 0);
   const [mode, setMode] = useState<PresentationMode>('presentation');
   const [durationMode, setDurationMode] = useState<DurationMode>('25m');
   const [showNotes, setShowNotes] = useState(false);
@@ -123,6 +149,9 @@ export function usePresentation() {
     if (initial.c2Topic) return CHAPTER_2_TOPICS[initial.c2Topic].eventId;
     if (initial.scene === 'c3') {
       return C3_SLIDE_DEFAULT_EVENTS[initial.c3Slide] ?? 'army';
+    }
+    if (initial.scene === 'c5') {
+      return C5_STEP_DEFAULT_EVENTS[initial.c5Step ?? 0];
     }
     return CHAPTER_DEFAULT_EVENT[initial.scene] ?? 'ww2';
   });
@@ -171,6 +200,11 @@ export function usePresentation() {
           nextSlide = 0;
         }
         setC3SlideState(nextSlide);
+      } else if (next === 'c5') {
+        nextSlide = typeof targetSlide === 'number'
+          ? Math.max(C5_STEP.overview, Math.min(C5_STEP.independence, targetSlide))
+          : C5_EVENT_TO_STEP[eventId ?? ''] ?? (scene === 'c5' ? c5Step : 0);
+        setC5Step(nextSlide);
       }
 
       if (typeof window !== 'undefined') {
@@ -195,6 +229,12 @@ export function usePresentation() {
       } else if (nextC2Topic) {
         const chapterEvent = eventId && EVENTS_MAP[eventId]?.chapterId === 'c2' && getChapter2Topic(eventId) === nextC2Topic;
         setSelectedEventId(chapterEvent ? eventId : CHAPTER_2_TOPICS[nextC2Topic].eventId);
+      } else if (next === 'c5') {
+        setSelectedEventId(
+          eventId && C5_EVENT_TO_STEP[eventId] === nextSlide
+            ? eventId
+            : C5_STEP_DEFAULT_EVENTS[nextSlide]
+        );
       } else if (eventId && EVENTS_MAP[eventId]) {
         setSelectedEventId(eventId);
       } else if (CHAPTER_DEFAULT_EVENT[next]) {
@@ -215,7 +255,7 @@ export function usePresentation() {
         });
       }
     },
-    [c1Slide, c3Slide, scene]
+    [c1Slide, c3Slide, c5Step, scene]
   );
 
   const setC2Topic = useCallback((topic: Chapter2Topic) => {
@@ -299,9 +339,8 @@ export function usePresentation() {
       return;
     }
 
-    // Chapter 5 milestone step
-    if (scene === 'c5' && selectedEventId !== 'independence') {
-      setSelectedEventId('independence');
+    if (scene === 'c5' && c5Step < C5_STEP.independence) {
+      setScene('c5', undefined, c5Step + 1);
       return;
     }
 
@@ -309,7 +348,7 @@ export function usePresentation() {
     if (idx < SCENE_ORDER.length - 1) {
       setScene(SCENE_ORDER[idx + 1]);
     }
-  }, [c1Slide, c2Topic, c3Slide, mode, scene, selectedEventId, setC1Slide, setC2Topic, setC3Slide, setScene]);
+  }, [c1Slide, c2Topic, c3Slide, c5Step, mode, scene, setC1Slide, setC2Topic, setC3Slide, setScene]);
 
   const prevScene = useCallback(() => {
     if (scene === 'c2') {
@@ -350,9 +389,13 @@ export function usePresentation() {
       return;
     }
 
-    // Chapter 5 reverse step
-    if (scene === 'c5' && selectedEventId === 'independence') {
-      setSelectedEventId('order');
+    if (scene === 'c6') {
+      setScene('c5', undefined, C5_STEP.independence);
+      return;
+    }
+
+    if (scene === 'c5' && c5Step > C5_STEP.overview) {
+      setScene('c5', undefined, c5Step - 1);
       return;
     }
 
@@ -360,7 +403,7 @@ export function usePresentation() {
     if (idx > 0) {
       setScene(SCENE_ORDER[idx - 1]);
     }
-  }, [c1Slide, c2Topic, c3Slide, mode, scene, selectedEventId, setC1Slide, setC2Topic, setC3Slide, setScene]);
+  }, [c1Slide, c2Topic, c3Slide, c5Step, mode, scene, setC1Slide, setC2Topic, setC3Slide, setScene]);
 
   const toggleFullscreen = useCallback(async () => {
     if (typeof document === 'undefined') return;
@@ -385,6 +428,7 @@ export function usePresentation() {
       setSceneState(parsed.scene);
       setC1SlideState(parsed.c1Slide ?? 0);
       setC3SlideState(parsed.c3Slide);
+      setC5Step(parsed.c5Step ?? 0);
       if (parsed.scene === 'c1') {
         setSelectedEventId(C1_SLIDE_DEFAULT_EVENTS[parsed.c1Slide ?? 0] ?? 'ww2');
       } else if (parsed.c2Topic) {
@@ -392,6 +436,10 @@ export function usePresentation() {
         setSelectedEventId(CHAPTER_2_TOPICS[parsed.c2Topic].eventId);
       } else if (parsed.scene === 'c3') {
         setSelectedEventId(C3_SLIDE_DEFAULT_EVENTS[parsed.c3Slide] ?? 'army');
+      } else if (parsed.scene === 'c5') {
+        setSelectedEventId(C5_STEP_DEFAULT_EVENTS[parsed.c5Step ?? 0]);
+      } else if (CHAPTER_DEFAULT_EVENT[parsed.scene]) {
+        setSelectedEventId(CHAPTER_DEFAULT_EVENT[parsed.scene]);
       }
     };
 
@@ -430,6 +478,7 @@ export function usePresentation() {
     setC2Topic,
     c3Slide,
     setC3Slide,
+    c5Step,
     setScene,
     nextScene,
     prevScene,

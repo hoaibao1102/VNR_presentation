@@ -12,7 +12,7 @@ import {
   Map,
   Cpu,
 } from 'lucide-react';
-import { CHAPTERS_MAP } from '../data/chapters';
+import { C5_STEP, CHAPTERS_MAP } from '../data/chapters';
 import { SCENE_ORDER } from '../hooks/usePresentation';
 import type { DurationMode, PresentationMode, SceneId } from '../types/presentation';
 import { TimelineBar } from './Timeline';
@@ -21,6 +21,7 @@ interface PresentationShellProps {
   scene: SceneId;
   c1Slide?: number;
   c3Slide?: number;
+  c5Step?: number;
   mode: PresentationMode;
   durationMode: DurationMode;
   isFullscreen: boolean;
@@ -53,6 +54,7 @@ export function PresentationShell({
   scene,
   c1Slide = 0,
   c3Slide = 0,
+  c5Step = 0,
   mode,
   durationMode,
   isFullscreen,
@@ -287,7 +289,13 @@ export function PresentationShell({
             <TimelineBar
               currentScene={scene}
               selectedEventId={selectedEventId}
-              onSelectMilestone={(ch, evId) => onSetScene(ch, evId)}
+              onSelectMilestone={(ch, evId) => {
+                if (ch === 'c5' && evId === 'surrender') {
+                  onSetScene('c5', undefined, C5_STEP.overview);
+                } else {
+                  onSetScene(ch, evId);
+                }
+              }}
             />
           </div>
         </div>
@@ -336,6 +344,8 @@ export function PresentationShell({
                   ? `Chapter 1 · Bối cảnh & chuyển hướng · Slide 0${c1Slide + 1}/05 · Phím ←/→ để chuyển slide`
                   : scene === 'c3'
                   ? `Chapter 3 · Chuẩn bị lực lượng · Slide 0${c3Slide + 1}/03 · Phím ←/→ để chuyển slide`
+                  : scene === 'c5'
+                  ? `Chapter 5 · ${c5Step === C5_STEP.overview ? 'Tổng quan' : `Slide 0${Math.min(c5Step, C5_STEP.uprising)}/03`} · Phím ←/→ để chuyển màn hình`
                   : `${SCENE_TITLES[scene]} · Phím ←/→ để chuyển màn hình`}
               </span>
             </div>

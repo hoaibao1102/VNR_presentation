@@ -79,6 +79,21 @@ export const SOURCES: SourceRef[] = [
     label: 'Vite on Vercel',
     url: 'https://vercel.com/docs/frameworks/frontend/vite',
   },
+  {
+    id: 'S16',
+    label: 'Giáo trình Lịch sử Đảng Cộng sản Việt Nam (2021), mục d), tr. 109–đầu 119',
+    url: 'https://drive.google.com/file/d/1Umffgfsd7daUQ8vQFlOc6YxlhBcr-mQ8/view?pli=1',
+  },
+  {
+    id: 'S17',
+    label: 'Tổng khởi nghĩa Cách mạng Tháng Tám năm 1945, Bảo tàng Lịch sử quốc gia',
+    url: 'https://baotanglichsu.vn/vi/Articles/2002/68253/tong-khoi-nghia-cach-mang-thang-tam-nam-1945.html',
+  },
+  {
+    id: 'S18',
+    label: 'Cách mạng tháng Tám và sự ra đời của Chính phủ Lâm thời, Trung tâm Lưu trữ quốc gia III',
+    url: 'https://luutru.gov.vn/cong-bo-gioi-thieu-tai-lieu/cach-mang-thang-tam-va-su-ra-doi-cua-chinh-phu-lam-thoi-qua-mot-so-tu-lieu-tai-lieu-luu-tru-tiep-theo.htm',
+  },
 ];
 
 export const SOURCES_MAP: Record<string, SourceRef> = Object.fromEntries(

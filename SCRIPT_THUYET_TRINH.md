@@ -95,13 +95,25 @@
 
 ## 7. Chapter 5 – Tổng khởi nghĩa Tháng Tám & 02/09 (Văn Minh · 3:20)
 
-- **Thao tác:** Trình bày nửa đầu (`08/1945`), sau đó bấm **Tiếp (`→`)** một lần để thanh Timeline chuyển sang **`02/09 – Tuyên ngôn Độc lập`** cùng ảnh Ba Đình!
-- **Lời nói:**
-  > “Tháng 8/1945, tình hình quốc tế chuyển biến cực nhanh: ngày 15/8, Nhật hoàng công bố chấp nhận đầu hàng Đồng minh (lưu ý ngày 2/9 mới ký văn kiện đầu hàng chính thức). Đây là thời cơ ‘ngàn năm có một’ vì bộ máy thống trị đã rệu rã, trong khi quân Đồng minh chưa kịp vào giải giáp.
-  >
-  > Ngay lập tức, đêm 13/8 Ủy ban Khởi nghĩa toàn quốc ban hành **Quân lệnh số 1**; Hội nghị toàn quốc của Đảng và Quốc dân Đại hội Tân Trào (16–17/8) thống nhất quyết tâm Tổng khởi nghĩa. Chính quyền lần lượt về tay nhân dân tại Hà Nội (19/8), Huế (23/8), Sài Gòn (25/8), cơ bản thắng lợi cả nước ngày 28/8 và vua Bảo Đại thoái vị ngày 30/8.”
-- *(Bấm **Tiếp (`→`)** để chuyển Timeline sang **`02/09`**)*
-  > “Ngày 02/09/1945 tại Quảng trường Ba Đình, Chủ tịch Hồ Chí Minh đọc Tuyên ngôn Độc lập, khai sinh nước Việt Nam Dân chủ Cộng hòa. Nếu chỉ có Nhật đầu hàng mà không có 6 năm chuẩn bị trước đó, độc lập không tự động xuất hiện. Vậy thắng lợi này để lại bài học gì cho sinh viên chúng ta hôm nay? Mời bạn Hồng Minh tổng kết Chapter 6.”
+- **Tổng quan (0:00–0:15).** Mở Chapter 5 từ slide tổng quan. Nhìn lớp khi chuyển lời từ phần của Thịnh.
+  > “Cảm ơn Thịnh. Sang tháng Tám năm 1945, câu hỏi là vì sao thời cơ xuất hiện đúng lúc và đã được chuyển thành hành động như thế nào. Mình sẽ đi từ quyết định ở Tân Trào, qua diễn biến giành chính quyền, rồi khép lại ở Ba Đình.”
+- **Thời cơ (0:15–0:55).** Bấm →. Chỉ mốc 15.08 rồi chỉ hai đầu dải thời cơ.
+  > “Ngày 15 tháng 8, Nhật hoàng công bố chấp nhận đầu hàng Đồng minh. Chính quyền Trần Trọng Kim mất chỗ dựa, trong khi quân Đồng minh chưa vào Đông Dương giải giáp quân Nhật. Khoảng thời gian đó rất ngắn. Nhưng thời cơ chỉ có thể biến thành hành động vì trước đó Việt Minh đã xây dựng được cơ sở quần chúng và chuẩn bị lực lượng. Khi có tin Nhật sắp đầu hàng, phía cách mạng đã chủ động nắm lấy thời cơ. Quyết định đó được thể hiện rõ ở Tân Trào.”
+- **Quyết định tại Tân Trào (0:55–1:45).** Bấm →. Nhấn lần lượt 13/8, 14–15/8 và 16/8. Dừng ở ảnh Quân lệnh số 1.
+  > “Ngay từ đêm 13 tháng 8, khi có tin Nhật sắp đầu hàng, Ủy ban Khởi nghĩa toàn quốc đã ban hành Quân lệnh số 1. Các bạn có thể thấy bản chụp văn kiện ở bên phải. Ngày 14 và 15 tháng 8, Hội nghị toàn quốc của Đảng quyết định Tổng khởi nghĩa theo ba nguyên tắc. Tập trung là dồn sức vào việc trọng yếu. Thống nhất là phối hợp theo một chủ trương chung. Kịp thời là hành động ngay trong khoảng thời cơ vừa nói. Ngày 16 tháng 8, Quốc dân Đại hội khai mạc, tán thành chủ trương và cử Ủy ban Dân tộc Giải phóng Việt Nam do Hồ Chí Minh làm Chủ tịch. Vậy chủ trương chung ấy được thực hiện ở địa phương ra sao?”
+- **Giành chính quyền (1:45–2:55).** Bấm →. Chỉ lần lượt mốc 17/8 và 19/8 ở Hà Nội. Chỉ ảnh Phủ Khâm sai khi nói đến việc tiếp quản. Nói tiếp 28/8 và 30/8 trên cùng màn hình.
+  > “Hà Nội cho thấy rõ bước chuyển này. Ngày 17 tháng 8, cuộc mít tinh tại Nhà hát Lớn chuyển thành một cuộc biểu dương lực lượng ủng hộ Việt Minh. Hai ngày sau, quần chúng xuống đường giành chính quyền và tiếp quản những công sở trọng yếu. Trên ảnh là Phủ Khâm sai, một trong những nơi được tiếp quản ngày 19 tháng 8. Sau Hà Nội, Huế giành chính quyền ngày 23 tháng 8 ở trung tâm triều đình nhà Nguyễn. Ngày 25 tháng 8, Sài Gòn giành chính quyền, mở rộng thắng lợi ở trung tâm lớn của Nam Bộ. Đến ngày 28 tháng 8, Tổng khởi nghĩa cơ bản thắng lợi trên cả nước và Chính phủ Lâm thời công bố thành phần. Ngày 30 tháng 8, Bảo Đại làm lễ thoái vị và trao ấn kiếm tại Huế. Từ thắng lợi ở các địa phương, chính quyền mới đã được tổ chức ở cấp quốc gia.”
+- **Tuyên ngôn Độc lập (2:55–3:20).** Bấm →. Chờ ảnh Ba Đình hiện rồi nói. Bấm → một lần nữa sau khi chuyển lời cho Hồng Minh.
+  > “Ngày 2 tháng 9 năm 1945, tại Quảng trường Ba Đình, Chủ tịch Hồ Chí Minh đọc Tuyên ngôn Độc lập, khai sinh nước Việt Nam Dân chủ Cộng hòa. Từ những diễn biến đó, mình xin chuyển lời cho bạn Lê Hồng Minh để phân tích vì sao cuộc Tổng khởi nghĩa thắng lợi.”
+
+**Phần mở rộng cho bản 40 phút**
+
+- **Sau mốc 15/8 ở màn Thời cơ.**
+  > “Ngày 14 tháng 8, Chính phủ Nhật thông báo chấp nhận các điều khoản Potsdam. Ngày 15, Nhật hoàng công bố qua phát thanh. Văn kiện đầu hàng chính thức được ký ngày 2 tháng 9. Ba mốc này giúp chúng ta hiểu vì sao Quân lệnh đề ngày 13 tháng 8 và vẫn xuất hiện trước buổi phát thanh.”
+- **Ở màn Giành chính quyền, trước khi nói mốc 19/8.**
+  > “Ngay ngày 18 tháng 8, Bắc Giang, Hải Dương, Hà Tĩnh và Quảng Nam đã giành chính quyền tại tỉnh lỵ. Như vậy, cùng một chủ trương, các địa phương hành động theo tình hình cụ thể. Hà Nội là một trường hợp tiêu biểu trong quá trình giành chính quyền trên cả nước.”
+- **Ở màn Giành chính quyền, sau khi nhắc mốc 28/8.**
+  > “Ủy ban Dân tộc Giải phóng do Quốc dân Đại hội bầu ở Tân Trào được cải tổ thành Chính phủ Lâm thời. Việc công bố thành phần Chính phủ ngày 28 tháng 8 cho thấy thắng lợi ở các địa phương đã dẫn tới quá trình tổ chức chính quyền mới trên phạm vi quốc gia.”
 
 ---
 

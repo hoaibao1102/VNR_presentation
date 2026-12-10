@@ -1,7 +1,7 @@
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { BookOpen, ExternalLink, Sparkles } from 'lucide-react';
 import { CHAPTER_2_TOPIC_ORDER, CHAPTER_2_TOPICS, type Chapter2Topic } from '../data/chapter2';
-import { CHAPTERS_MAP } from '../data/chapters';
+import { C5_OVERVIEW_IMAGES, CHAPTERS_MAP } from '../data/chapters';
 import { EVENTS_MAP, HISTORICAL_EVENTS } from '../data/events';
 import { SOURCES_MAP } from '../data/sources';
 import type { PresentationMode } from '../types/presentation';
@@ -66,9 +66,13 @@ export function ChapterView({
     chapterEvents.find((e) => e.id === selectedEventId) ?? chapterEvents[0];
   const isChapter2 = chapterId === 'c2';
   const showSpeakerCues = isChapter2 && mode === 'presentation';
+  const isChapter5Overview = chapterId === 'c5' && mode === 'presentation';
+  const chapterImages = chapterId === 'c5'
+    ? isChapter5Overview && activeEvent?.id === 'order' ? C5_OVERVIEW_IMAGES : []
+    : chapter.imageIds;
   const activeImageIds = showSpeakerCues
     ? CHAPTER_2_TOPICS[topicKey].imageIds
-    : [...new Set([...(activeEvent?.imageIds ?? []), ...chapter.imageIds])];
+    : [...new Set([...(activeEvent?.imageIds ?? []), ...chapterImages])];
   const sources = (
     <div className="flex flex-wrap gap-1">
       {chapter.sourceIds.map((id) => {
@@ -301,6 +305,7 @@ export function ChapterView({
                     key={event.id}
                     type="button"
                     onClick={() => onSelectEvent(event.id)}
+                    aria-pressed={event.id === activeEvent?.id}
                     className={`rounded-md border px-2 py-1 text-xs transition ${
                       event.id === activeEvent?.id
                         ? 'border-[#1A1916] bg-[#1A1916] font-semibold text-[#EFE5CF]'
@@ -316,9 +321,21 @@ export function ChapterView({
         </div>
 
         {/* RIGHT PANE: Full-Bleed Archival Image / Chapter 6 Matrix (6 cols ~ 50%) */}
-        <div className={`flex min-h-0 flex-col bg-[#171613] lg:col-span-6 ${isChapter2 ? 'h-[26rem] lg:h-auto' : ''}`}>
+        <div className={`flex min-h-0 flex-col bg-[#171613] lg:col-span-6 ${isChapter2 ? 'h-[26rem] lg:h-auto' : ''} ${chapterId === 'c5' ? 'min-h-72 lg:min-h-0' : ''}`}>
           {activeImageIds.length > 0 ? (
-            <PhotoViewer key={showSpeakerCues ? topicKey : 'events'} imageIds={activeImageIds} fullBleed />
+            <PhotoViewer
+              key={showSpeakerCues ? topicKey : chapterId === 'c5' ? activeEvent?.id : 'events'}
+              imageIds={activeImageIds}
+              fullBleed
+            />
+          ) : chapterId === 'c5' && activeEvent ? (
+            <article className="flex flex-1 flex-col justify-center gap-4 p-6 sm:p-9">
+              <p className="font-mono text-sm font-bold text-[#D8B779]">{activeEvent.dateLabel}</p>
+              <h3 className="text-2xl font-bold text-[#F2E4C9]">{activeEvent.title}</h3>
+              <ul className="list-disc space-y-2 pl-5 text-sm leading-relaxed text-[#F2E4C9] marker:text-[#D8B779]">
+                {activeEvent.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}
+              </ul>
+            </article>
           ) : (
             /* Chapter 6 Right Pane: Lessons Matrix & Student AI Scenario */
             chapter.lessons && (

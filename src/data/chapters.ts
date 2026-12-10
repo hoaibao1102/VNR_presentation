@@ -1,5 +1,15 @@
 import type { Chapter } from '../types/presentation';
 
+export const C5_STEP = {
+  overview: 0,
+  opportunity: 1,
+  tanTrao: 2,
+  uprising: 3,
+  independence: 4,
+} as const;
+
+export const C5_OVERVIEW_IMAGES = ['order-one', 'tantrao-site', 'august-crowd', 'declaration'];
+
 export const CHAPTERS: Chapter[] = [
   {
     id: 'c1',
@@ -201,28 +211,28 @@ export const CHAPTERS: Chapter[] = [
       'independence',
     ],
     slideBullets: [
-      '13–15/08: Hội nghị toàn quốc của Đảng; 13/08: Quân lệnh số 1.',
-      '15/08: Nhật công bố chấp nhận đầu hàng; 16–17/08: Quốc dân Đại hội Tân Trào.',
-      '19/08 Hà Nội → 23/08 Huế → 25/08 Sài Gòn → 28/08 cơ bản thắng lợi.',
+      '13/08: Quân lệnh số 1. 14–15/08: Hội nghị toàn quốc của Đảng.',
+      '15/08: Nhật công bố chấp nhận đầu hàng. 16/08: Quốc dân Đại hội khai mạc.',
+      '17/08: Hà Nội biểu dương lực lượng. 19/08 Hà Nội, 23/08 Huế và 25/08 Sài Gòn giành chính quyền.',
       '02/09/1945: Chủ tịch Hồ Chí Minh đọc Tuyên ngôn Độc lập tại Ba Đình.',
     ],
     significanceSummary:
       'Chuyển thời cơ khách quan thành hành động thống nhất, giành chính quyền nhanh gọn trên cả nước.',
     researchSections: [
       {
-        heading: 'Cục diện quốc tế và bản chất Thời cơ',
-        body: '8/5/1945 Đức đầu hàng; 6/8 Mỹ ném bom nguyên tử xuống Hiroshima; 9/8 Liên Xô tiến công quân Nhật ở Mãn Châu và Mỹ ném bom Nagasaki; 15/8 Nhật công bố chấp nhận đầu hàng Đồng minh (khác ngày ký văn kiện đầu hàng chính thức 2/9). Thời cơ thuận lợi xuất hiện khi Pháp đã bị loại, Nhật đầu hàng, chính quyền Trần Trọng Kim khủng hoảng, quân Đồng minh chưa vào giải giáp và lực lượng cách mạng đã được chuẩn bị. Cần hành động kịp thời trước khi điều kiện thay đổi.',
+        heading: 'Cục diện quốc tế và thời cơ',
+        body: 'Ngày 13/8, cách mạng Việt Nam phát lệnh khi có tin Nhật sắp đầu hàng. Ngày 15/8, Nhật hoàng công bố chấp nhận đầu hàng Đồng minh qua phát thanh. Nhật ký văn kiện đầu hàng chính thức ngày 2/9. Chính quyền Trần Trọng Kim mất chỗ dựa, quân Đồng minh chưa vào Đông Dương giải giáp và lực lượng cách mạng đã được chuẩn bị.',
       },
       {
         heading: 'Từ Tân Trào đến Ba Đình (13/08 – 02/09/1945)',
-        body: '13/8 lập Ủy ban Khởi nghĩa toàn quốc, ban hành Quân lệnh số 1; Hội nghị toàn quốc tại Tân Trào (13–15/8) đề ra nguyên tắc tập trung, thống nhất, kịp thời. Quốc dân Đại hội tại đình Tân Trào (16–17/8) tán thành tổng khởi nghĩa, thông qua 10 chính sách Việt Minh, bầu Ủy ban Dân tộc Giải phóng do Hồ Chí Minh làm Chủ tịch. 18/8 Bắc Giang, Hải Dương, Hà Tĩnh, Quảng Nam giành chính quyền sớm; 19/8 Hà Nội; 23/8 Huế; 25/8 Sài Gòn; 28/8 cơ bản thắng lợi cả nước; 30/8 Bảo Đại thoái vị; 2/9 đọc Tuyên ngôn Độc lập.',
+        body: 'Đêm 13/8, Ủy ban Khởi nghĩa toàn quốc ban hành Quân lệnh số 1. Hội nghị toàn quốc tại Tân Trào (14–15/8 theo giáo trình) đề ra nguyên tắc tập trung, thống nhất, kịp thời. Quốc dân Đại hội khai mạc 16/8, tán thành Tổng khởi nghĩa, thông qua 10 chính sách Việt Minh và bầu Ủy ban Dân tộc Giải phóng do Hồ Chí Minh làm Chủ tịch. Ngày 17/8, cuộc mít tinh tại Nhà hát Lớn Hà Nội chuyển thành cuộc biểu dương lực lượng ủng hộ Việt Minh. Ngày 18/8, Bắc Giang, Hải Dương, Hà Tĩnh, Quảng Nam giành chính quyền tại tỉnh lỵ. Hà Nội giành chính quyền ngày 19/8, Huế ngày 23/8, Sài Gòn ngày 25/8. Ngày 28/8, Chính phủ Lâm thời công bố thành phần. Ngày 30/8, Bảo Đại làm lễ thoái vị. Ngày 2/9, Chủ tịch Hồ Chí Minh đọc Tuyên ngôn Độc lập tại Ba Đình.',
       },
     ],
     notes:
       '“Tháng Tám, Nhật chấp nhận đầu hàng Đồng minh. Điều kiện quốc tế thay đổi đúng lúc lực lượng trong nước đã trưởng thành. Quân lệnh số 1 và Quốc dân Đại hội Tân Trào cho thấy thời cơ được chuyển thành quyết định có tổ chức. Hà Nội, Huế, Sài Gòn lần lượt giành chính quyền; ngày 2/9, nước Việt Nam Dân chủ Cộng hòa ra đời. Nếu chỉ có Nhật đầu hàng mà không có quá trình chuẩn bị trước đó, độc lập không tự động xuất hiện. Đó là mối quan hệ giữa thời cơ và năng lực hành động.”',
     transition: 'Tổng kết những nguyên nhân thắng lợi và bài học cho sinh viên hôm nay?',
-    imageIds: ['order-one', 'tantrao-site', 'august-crowd', 'declaration'],
-    sourceIds: ['S03', 'S07', 'S08', 'S11', 'S12'],
+    imageIds: [...C5_OVERVIEW_IMAGES, 'order-one-scan', 'phu-kham-sai'],
+    sourceIds: ['S11', 'S12', 'S16', 'S17', 'S18'],
   },
   {
     id: 'c6',

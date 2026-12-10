@@ -101,6 +101,28 @@ export const HISTORICAL_IMAGES: HistoricalImage[] = [
     credit: 'Bảo tàng Lịch sử quốc gia (S08)',
   },
   {
+    id: 'order-one-scan',
+    src: '/assets/history/order-one-scan.jpg',
+    sourceUrl:
+      'https://baotanglichsu.vn/vi/Articles/2002/68253/tong-khoi-nghia-cach-mang-thang-tam-nam-1945.html',
+    caption: 'Quân lệnh số 1 của Ủy ban Khởi nghĩa toàn quốc, ngày 13/08/1945.',
+    alt: 'Bản chụp Quân lệnh số 1 ngày 13/08/1945',
+    kind: 'artifact',
+    rights: 'review-required',
+    credit: 'Bảo tàng Lịch sử quốc gia (S17)',
+  },
+  {
+    id: 'phu-kham-sai',
+    src: '/assets/history/phu-kham-sai.webp',
+    sourceUrl:
+      'https://baotanglichsu.vn/vi/Articles/2002/68253/tong-khoi-nghia-cach-mang-thang-tam-nam-1945.html',
+    caption: 'Nhân dân Hà Nội tiếp quản Phủ Khâm sai ngày 19/08/1945.',
+    alt: 'Quần chúng trước Phủ Khâm sai ở Hà Nội ngày 19/08/1945',
+    kind: 'archive',
+    rights: 'review-required',
+    credit: 'Bảo tàng Lịch sử quốc gia (S17)',
+  },
+  {
     id: 'tantrao-site',
     src: '/assets/history/tantrao-site.jpg',
     sourceUrl:

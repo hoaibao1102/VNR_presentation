@@ -122,8 +122,13 @@ describe('App Navigation, Timeline Visibility & Shortcuts', () => {
     const timelineNav = await screen.findByLabelText(/Trục thời gian 7 mốc lớn/i);
     expect(timelineNav).toBeInTheDocument();
 
-    // Jump to 08/1945 on Timeline -> Next advances to 02/09 before Chapter 6
+    // Chapter 5 keeps August active until the 2 September conclusion.
     fireEvent.click(within(timelineNav).getByRole('button', { name: /08\/1945/i }));
+    expect(within(timelineNav).getByRole('button', { name: /08\/1945/i })).toHaveAttribute('aria-current', 'step');
+    fireEvent.click(screen.getByRole('button', { name: /Màn hình tiếp theo/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Màn hình tiếp theo/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Màn hình tiếp theo/i }));
+    expect(within(timelineNav).getByRole('button', { name: /08\/1945/i })).toHaveAttribute('aria-current', 'step');
     fireEvent.click(screen.getByRole('button', { name: /Màn hình tiếp theo/i }));
     const step0209 = within(timelineNav).getByRole('button', { name: /02\/09/i });
     expect(step0209).toHaveAttribute('aria-current', 'step');

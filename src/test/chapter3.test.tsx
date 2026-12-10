@@ -280,13 +280,28 @@ describe('Chapter 3 Multi-Slide Navigation (TC-01 to TC-20)', () => {
     // Chapter 4 -> Chapter 5
     fireEvent.click(screen.getByRole('button', { name: /Màn hình tiếp theo/i }));
     expect(await screen.findByRole('heading', { name: /Tổng khởi nghĩa Tháng Tám/i })).toBeInTheDocument();
-
-    // Chapter 5 part 1 -> part 2 (independence)
+    expect(screen.getByRole('img', { name: /Hiện vật Quân lệnh số 1/i })).toBeInTheDocument();
+    expect(screen.getByRole('img', { name: /Di tích Đình Tân Trào/i })).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: /Màn hình tiếp theo/i }));
+    expect(await screen.findByRole('heading', { name: /Thời cơ ngàn năm có một/i })).toBeInTheDocument();
+    expect(window.location.hash).toBe('#/c5?slide=1');
+
+    // Chapter 5 slides and the 2 September conclusion
+    fireEvent.click(screen.getByRole('button', { name: /Màn hình tiếp theo/i }));
+    expect(await screen.findByRole('heading', { name: /Quyết định tại Tân Trào/i })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: /Màn hình tiếp theo/i }));
+    expect(await screen.findByRole('heading', { name: /Nhân dân giành chính quyền/i })).toBeInTheDocument();
+    expect(screen.getByRole('img', { name: /Phủ Khâm sai/i })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: /Màn hình tiếp theo/i }));
+    expect(await screen.findByRole('heading', { name: /Tuyên ngôn Độc lập/i })).toBeInTheDocument();
+    const timelineNav = screen.getByLabelText(/Trục thời gian 7 mốc lớn/i);
+    expect(within(timelineNav).getByRole('button', { name: /02\/09/i })).toHaveAttribute('aria-current', 'step');
 
     // Chapter 5 -> Chapter 6
     fireEvent.click(screen.getByRole('button', { name: /Màn hình tiếp theo/i }));
     expect(await screen.findByRole('heading', { name: /Ý nghĩa, bài học và liên hệ/i })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: /Màn hình trước/i }));
+    expect(await screen.findByRole('heading', { name: /Tuyên ngôn Độc lập/i })).toBeInTheDocument();
   });
 
   it('TC-19 & TC-20: Single key advance, Presentation/Research mode toggle, and Fullscreen shortcut', async () => {
