@@ -664,37 +664,37 @@ function SlideTwoDoubleYoke({
               </div>
             </div>
 
-            <ul className="mt-3 space-y-2.5 text-sm leading-relaxed text-[#3A352D]">
+            <ul className="mt-3 space-y-2.5 text-sm leading-relaxed text-[#3A352D] sm:text-base">
               <li className="flex items-start gap-2">
                 <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#1A1916]" />
                 <span>
-                  <strong>Tăng đàn áp:</strong> Thu hẹp các quyền dân chủ, bắt bớ và tù đày cán bộ, quần chúng yêu nước.
+                  <strong>Tăng đàn áp:</strong> Thu hẹp dân chủ, bắt bớ cán bộ yêu nước.
                 </span>
               </li>
               <li className="flex items-start gap-2">
                 <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#1A1916]" />
                 <span>
-                  <strong>“Kinh tế chỉ huy”:</strong> Tăng sưu thuế, độc quyền kiểm soát sản xuất, lưu thông và trưng thu tài sản.
+                  <strong>“Kinh tế chỉ huy”:</strong> Tăng thuế, độc quyền sản xuất, trưng thu.
                 </span>
               </li>
               <li className="flex items-start gap-2">
                 <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#1A1916]" />
                 <span>
-                  <strong>Bắt lính, phu dịch:</strong> Huy động sức người, sức của phục vụ chiến tranh và bộ máy cai trị.
+                  <strong>Bắt lính, phu dịch:</strong> Huy động sức người, sức của cho chiến tranh.
                 </span>
               </li>
             </ul>
           </div>
 
-          <div className="mt-3 rounded-lg border border-[#1A1916]/20 bg-[#E4D6B8] px-3 py-2 text-xs text-[#1A1916]">
-            <strong>Lưu ý lịch sử:</strong> Pháp không mất quyền cai trị năm 1940 mà duy trì bộ máy dưới sức ép Nhật đến 09/03/1945.
+          <div className="mt-3 rounded-lg border border-[#1A1916]/20 bg-[#E4D6B8] px-3 py-2 text-xs text-[#1A1916] sm:text-sm">
+            <strong>Lưu ý:</strong> Pháp duy trì bộ máy dưới sức ép Nhật đến 09/03/1945.
           </div>
         </motion.div>
 
         {/* CENTER CONVERGING DIAGRAM CORE: Nhân dân Việt Nam */}
-        <div className="flex flex-col items-center justify-center gap-3 rounded-xl border-2 border-[#A83B32] bg-[#171613] p-4 text-center text-[#F2E4C9] shadow-lg lg:col-span-4">
+        <div className="flex flex-col justify-between gap-4 rounded-xl border-2 border-[#A83B32] bg-[#171613] p-5 text-center text-[#F2E4C9] shadow-lg lg:col-span-4">
           {/* Animated Converging Arrows Visual */}
-          <div className="flex w-full items-center justify-center gap-3">
+          <div className="flex w-full items-center justify-center gap-3.5 pt-1">
             <motion.div
               animate={
                 prefersReducedMotion
@@ -702,14 +702,14 @@ function SlideTwoDoubleYoke({
                   : { x: [0, 7, 0] }
               }
               transition={{ duration: 1.6, repeat: Infinity, ease: 'easeInOut' }}
-              className="flex items-center gap-1 rounded-full border border-[#D8B779]/50 bg-[#24211C] px-2.5 py-1 font-mono text-[11px] font-bold text-[#D8B779]"
+              className="flex items-center gap-1.5 rounded-full border border-[#D8B779]/50 bg-[#24211C] px-3.5 py-1.5 font-mono text-xs font-bold text-[#D8B779] sm:text-sm"
             >
               <span>PHÁP</span>
-              <ArrowRight className="h-3.5 w-3.5 text-[#A83B32]" aria-hidden="true" />
+              <ArrowRight className="h-4 w-4 text-[#A83B32]" aria-hidden="true" />
             </motion.div>
 
-            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border-2 border-[#A83B32] bg-[#A83B32]/20 text-[#D8B779]">
-              <Users className="h-5 w-5" aria-hidden="true" />
+            <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full border-2 border-[#A83B32] bg-[#A83B32]/20 text-[#D8B779]">
+              <Users className="h-6 w-6" aria-hidden="true" />
             </span>
 
             <motion.div
@@ -719,42 +719,42 @@ function SlideTwoDoubleYoke({
                   : { x: [0, -7, 0] }
               }
               transition={{ duration: 1.6, repeat: Infinity, ease: 'easeInOut' }}
-              className="flex items-center gap-1 rounded-full border border-[#A83B32]/60 bg-[#24211C] px-2.5 py-1 font-mono text-[11px] font-bold text-[#D8B779]"
+              className="flex items-center gap-1.5 rounded-full border border-[#A83B32]/60 bg-[#24211C] px-3.5 py-1.5 font-mono text-xs font-bold text-[#D8B779] sm:text-sm"
             >
-              <ChevronLeft className="h-3.5 w-3.5 text-[#A83B32]" aria-hidden="true" />
+              <ChevronLeft className="h-4 w-4 text-[#A83B32]" aria-hidden="true" />
               <span>NHẬT</span>
             </motion.div>
           </div>
 
           <div>
-            <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#D8B779]">
+            <p className="font-mono text-xs uppercase tracking-[0.22em] text-[#D8B779] sm:text-sm">
               Áp bức kép chồng chất
             </p>
-            <h3 className="mt-1 font-serif-heading text-2xl font-black uppercase text-[#F2E4C9]">
+            <h3 className="mt-1.5 font-serif-heading text-2xl font-black uppercase text-[#F2E4C9] sm:text-3xl lg:text-[32px]">
               Nhân dân Việt Nam
             </h3>
-            <span className="mt-1.5 inline-block rounded-full bg-[#A83B32] px-3.5 py-0.5 font-mono text-xs font-bold uppercase tracking-wider text-[#F2E4C9]">
+            <span className="mt-2.5 inline-block rounded-full bg-[#A83B32] px-5 py-1.5 font-mono text-sm font-extrabold uppercase tracking-wider text-[#F2E4C9] shadow sm:text-base">
               “Một cổ hai tròng”
             </span>
           </div>
 
           {/* Pressure Breakdown Pills */}
-          <div className="grid w-full grid-cols-2 gap-2 text-left text-xs">
-            <div className="rounded-lg border border-[#524838] bg-[#24211C] p-2.5">
+          <div className="grid w-full grid-cols-2 gap-2.5 text-left text-xs sm:text-sm">
+            <div className="rounded-lg border border-[#524838] bg-[#24211C] p-3">
               <span className="font-bold text-[#D8B779]">Nhiều tầng lớp chịu sức ép</span>
-              <p className="mt-0.5 text-[#BFB299]">
-                Đời sống công nhân, nông dân và các tầng lớp khác chịu tác động ở mức độ khác nhau.
+              <p className="mt-1 leading-snug text-[#BFB299]">
+                Công nhân, nông dân đều bị tác động nặng nề.
               </p>
             </div>
-            <div className="rounded-lg border border-[#524838] bg-[#24211C] p-2.5">
-              <span className="font-bold text-[#D8B779]">Mâu thuẫn dân tộc gay gắt hơn</span>
-              <p className="mt-0.5 text-[#BFB299]">
-                Sự thống trị của Pháp và Nhật làm yêu cầu giải phóng dân tộc thêm cấp bách.
+            <div className="rounded-lg border border-[#524838] bg-[#24211C] p-3">
+              <span className="font-bold text-[#D8B779]">Mâu thuẫn dân tộc gay gắt</span>
+              <p className="mt-1 leading-snug text-[#BFB299]">
+                Yêu cầu giải phóng dân tộc thêm cấp bách.
               </p>
             </div>
           </div>
 
-          <div className="flex w-full items-center justify-center gap-2 rounded-lg border border-[#D8B779]/40 bg-[#D8B779]/10 px-3 py-2 text-xs font-semibold text-[#D8B779]">
+          <div className="flex w-full items-center justify-center gap-2 rounded-lg border border-[#D8B779]/40 bg-[#D8B779]/10 px-4 py-2.5 text-sm font-bold text-[#D8B779] sm:text-base">
             <Flame className="h-4 w-4 shrink-0 text-[#A83B32]" aria-hidden="true" />
             <span>Giải phóng dân tộc thêm cấp bách</span>
           </div>
@@ -784,23 +784,23 @@ function SlideTwoDoubleYoke({
               </div>
             </div>
 
-            <ul className="mt-3 space-y-2.5 text-sm leading-relaxed text-[#3A352D]">
+            <ul className="mt-3 space-y-2.5 text-sm leading-relaxed text-[#3A352D] sm:text-base">
               <li className="flex items-start gap-2">
                 <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#A83B32]" />
                 <span>
-                  <strong>Cướp đoạt tài nguyên:</strong> Vơ vét nguyên liệu chiến lược (than, cao su, kim loại) phục vụ chiến tranh.
+                  <strong>Cướp đoạt tài nguyên:</strong> Vơ vét than, cao su, kim loại cho chiến tranh.
                 </span>
               </li>
               <li className="flex items-start gap-2">
                 <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#A83B32]" />
                 <span>
-                  <strong>Bóc lột nông nghiệp:</strong> Ép nông dân nhổ lúa, hoa màu để trồng đay, thầu dầu; thu mua lương thực giá rẻ mạt.
+                  <strong>Bóc lột nông nghiệp:</strong> Ép nhổ lúa trồng đay, thầu dầu; thu mua giá rẻ.
                 </span>
               </li>
               <li className="flex items-start gap-2">
                 <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#A83B32]" />
                 <span>
-                  <strong>Gánh nặng quân phí:</strong> Nhật buộc chính quyền Pháp cung cấp tiền và lương thực, làm tăng gánh nặng lên người dân.
+                  <strong>Gánh nặng quân phí:</strong> Buộc Pháp nộp tiền, lương thực → dân gánh nặng.
                 </span>
               </li>
             </ul>
@@ -833,9 +833,9 @@ function SlideTwoDoubleYoke({
       </div>
 
       {/* Bottom Takeaway Bar */}
-      <div className="shrink-0 rounded-lg border-l-4 border-[#A83B32] bg-[#E4D6B8] px-4 py-2 text-xs font-medium text-[#1A1916] sm:text-sm">
+      <div className="shrink-0 rounded-lg border-l-4 border-[#A83B32] bg-[#E4D6B8] px-4 py-2 text-sm font-medium text-[#1A1916] sm:text-base">
         <strong className="font-bold text-[#A83B32]">Hệ quả từ 09/1940: </strong>
-        Ách thống trị Pháp – Nhật làm mâu thuẫn dân tộc gay gắt hơn và thúc đẩy việc tiếp tục chuyển hướng đã bắt đầu ở TW lần thứ 6 (11/1939).
+        Mâu thuẫn dân tộc gay gắt hơn → thúc đẩy tiếp tục chuyển hướng từ TW lần thứ 6 (11/1939).
       </div>
     </div>
   );
@@ -847,23 +847,23 @@ function SlideTwoDoubleYoke({
 const COMPARISON_ROWS = [
   {
     criteria: 'Nhiệm vụ trước mắt',
-    before: 'Đòi tự do, dân sinh, dân chủ, cơm áo và hòa bình.',
-    after: 'Đặt nhiệm vụ chống đế quốc, giải phóng dân tộc lên hàng đầu.',
+    before: 'Tự do, dân sinh, dân chủ, cơm áo, hòa bình.',
+    after: 'Chống đế quốc, giải phóng dân tộc lên hàng đầu.',
   },
   {
     criteria: 'Mục tiêu chiến lược',
-    before: 'Độc lập dân tộc vẫn là mục tiêu lâu dài; các yêu sách dân chủ là nhiệm vụ trước mắt.',
-    after: 'Độc lập dân tộc vẫn là mục tiêu chiến lược, nay trở thành nhiệm vụ trực tiếp và cấp bách.',
+    before: 'Độc lập lâu dài; yêu sách dân chủ là trước mắt.',
+    after: 'Độc lập dân tộc thành nhiệm vụ trực tiếp, cấp bách.',
   },
   {
     criteria: 'Phương thức đấu tranh',
-    before: 'Công khai, hợp pháp và nửa hợp pháp (báo chí, mít tinh, nghị trường).',
-    after: 'Bí mật, bất hợp pháp; kết hợp đấu tranh chính trị với chuẩn bị khởi nghĩa vũ trang.',
+    before: 'Công khai, hợp pháp, nửa hợp pháp (báo chí, nghị trường).',
+    after: 'Bí mật, bất hợp pháp; chính trị + chuẩn bị vũ trang.',
   },
   {
     criteria: 'Tổ chức mặt trận',
     before: 'Mặt trận Dân chủ Đông Dương.',
-    after: 'Mặt trận Thống nhất dân tộc phản đế Đông Dương → sau là Mặt trận Việt Minh.',
+    after: 'Mặt trận phản đế Đông Dương → Mặt trận Việt Minh.',
   },
 ];
 
@@ -930,13 +930,13 @@ function SlideThreeStrategicPivot() {
           >
             {/* Criteria */}
             <div className="flex items-center rounded-xl border border-[#1A1916]/20 bg-[#E4D6B8]/70 px-3.5 py-2 lg:col-span-2">
-              <span className="font-serif-heading text-sm font-bold text-[#1A1916]">
+              <span className="font-serif-heading text-sm font-bold text-[#1A1916] sm:text-base">
                 {row.criteria}
               </span>
             </div>
 
             {/* 1936-1939 */}
-            <div className="flex items-center rounded-xl border border-[#1A1916]/20 bg-[#F7F0DF] px-4 py-2 text-sm leading-snug text-[#3A352D] lg:col-span-4">
+            <div className="flex items-center rounded-xl border border-[#1A1916]/20 bg-[#F7F0DF] px-4 py-2 text-sm leading-snug text-[#3A352D] sm:text-base lg:col-span-4">
               {row.before}
             </div>
 
@@ -953,7 +953,7 @@ function SlideThreeStrategicPivot() {
             </div>
 
             {/* 1939-1945 Highlight */}
-            <div className="flex items-center rounded-xl border-2 border-[#A83B32]/65 bg-[#171613] px-4 py-2 text-sm font-semibold leading-snug text-[#F2E4C9] shadow-sm lg:col-span-5">
+            <div className="flex items-center rounded-xl border-2 border-[#A83B32]/65 bg-[#171613] px-4 py-2 text-sm font-semibold leading-snug text-[#F2E4C9] shadow-sm sm:text-base lg:col-span-5 lg:text-[17px]">
               <span className="mr-2.5 h-2 w-2 shrink-0 rounded-full bg-[#D8B779]" />
               <span>{row.after}</span>
             </div>
@@ -962,9 +962,9 @@ function SlideThreeStrategicPivot() {
       </div>
 
       {/* Bottom Analytical Synthesis */}
-      <div className="shrink-0 rounded-lg border-l-4 border-[#A83B32] bg-[#E4D6B8] px-4 py-2 text-xs font-medium text-[#1A1916] sm:text-sm">
+      <div className="shrink-0 rounded-lg border-l-4 border-[#A83B32] bg-[#E4D6B8] px-4 py-2.5 text-sm font-medium text-[#1A1916] sm:text-base">
         <strong className="font-bold text-[#A83B32]">Lý do cốt lõi: </strong>
-        Thế chiến II bùng nổ và Pháp tăng đàn áp ở Đông Dương. Trong bối cảnh đó, Đảng đưa <strong>giải phóng dân tộc</strong> lên hàng đầu để tập hợp rộng rãi các lực lượng yêu nước.
+        Thế chiến II bùng nổ, Pháp tăng cường đàn áp → đặt <strong>giải phóng dân tộc</strong> lên hàng đầu để tập hợp toàn dân.
       </div>
     </div>
   );
@@ -976,27 +976,23 @@ function SlideThreeStrategicPivot() {
 const TW6_POLICIES = [
   {
     num: '01',
-    title: 'Đặt giải phóng dân tộc lên hàng đầu',
-    detail:
-      'Xác định chống đế quốc, giải phóng dân tộc là nhiệm vụ cấp bách trước mắt.',
+    title: 'Giải phóng dân tộc là hàng đầu',
+    detail: 'Chống đế quốc là nhiệm vụ cấp bách trước mắt.',
   },
   {
     num: '02',
     title: 'Điều chỉnh khẩu hiệu ruộng đất',
-    detail:
-      'Tạm gác khẩu hiệu cách mạng ruộng đất triệt để; chỉ tịch thu ruộng đất của đế quốc và Việt gian để tranh thủ rộng rãi các tầng lớp.',
+    detail: 'Tạm gác cách mạng ruộng đất; tịch thu ruộng đất đế quốc, Việt gian.',
   },
   {
     num: '03',
     title: 'Lập Mặt trận phản đế Đông Dương',
-    detail:
-      'Chủ trương thành lập Mặt trận Thống nhất dân tộc phản đế Đông Dương thay cho Mặt trận Dân chủ nhằm mở rộng khối đoàn kết.',
+    detail: 'Thay Mặt trận Dân chủ để mở rộng khối đại đoàn kết.',
   },
   {
     num: '04',
-    title: 'Chuyển hình thức tổ chức & đấu tranh',
-    detail:
-      'Rút vào hoạt động bí mật, bất hợp pháp; chuyển trọng tâm công tác về nông thôn và chuẩn bị điều kiện tiến tới khởi nghĩa.',
+    title: 'Chuyển hướng tổ chức & đấu tranh',
+    detail: 'Rút vào bí mật, chuyển trọng tâm về nông thôn chuẩn bị khởi nghĩa.',
   },
 ];
 
@@ -1109,10 +1105,10 @@ function SlideFourTW6({ onZoom }: { onZoom: (img: HistoricalImage) => void }) {
                     </span>
                     <Compass className="h-4 w-4 text-[#A83B32]/70" aria-hidden="true" />
                   </div>
-                  <h3 className="mt-2 font-serif-heading text-base font-extrabold leading-snug text-[#1A1916]">
+                  <h3 className="mt-2.5 font-serif-heading text-base font-extrabold leading-snug text-[#1A1916] sm:text-lg lg:text-xl">
                     {p.title}
                   </h3>
-                  <p className="mt-1.5 text-xs leading-relaxed text-[#3A352D] sm:text-sm">
+                  <p className="mt-2 text-sm leading-relaxed text-[#3A352D] sm:text-base">
                     {p.detail}
                   </p>
                 </div>
@@ -1144,22 +1140,19 @@ const TW7_DECISIONS = [
     id: 'continue',
     badge: '01 · Đường lối',
     title: 'Tiếp tục chuyển hướng TW lần thứ 6',
-    detail:
-      'Khẳng định chủ trương đặt giải phóng dân tộc lên hàng đầu, xác định rõ kẻ thù chính của nhân dân Đông Dương là đế quốc Pháp – Nhật.',
+    detail: 'Đặt giải phóng dân tộc lên hàng đầu; kẻ thù chính là Pháp – Nhật.',
   },
   {
     id: 'bacson',
     badge: '02 · Lực lượng vũ trang',
     title: 'Duy trì lực lượng Bắc Sơn',
-    detail:
-      'Chủ trương giữ gìn và phát triển đội du kích Bắc Sơn (khởi nghĩa 27/09/1940), xây dựng căn cứ địa cách mạng lâu dài.',
+    detail: 'Giữ đội du kích Bắc Sơn (27/09/1940), xây dựng căn cứ địa lâu dài.',
   },
   {
     id: 'namky',
     badge: '03 · Bài học thời cơ',
     title: 'Chủ trương hoãn khởi nghĩa Nam Kỳ',
-    detail:
-      'Thảo luận điều kiện khởi nghĩa và quyết định hoãn khởi nghĩa Nam Kỳ vì thời cơ chưa chín muồi (lệnh không đến kịp trước khi khởi nghĩa nổ ra ngày 23/11/1940).',
+    detail: 'Thời cơ chưa chín muồi; lệnh hoãn chưa kịp đến trước 23/11/1940.',
   },
 ];
 
@@ -1238,10 +1231,10 @@ function SlideFiveTW7({
                 <span className="inline-block rounded bg-[#1A1916] px-2 py-0.5 font-mono text-[11px] font-bold text-[#D8B779]">
                   {item.badge}
                 </span>
-                <h3 className="mt-2 font-serif-heading text-base font-extrabold leading-snug text-[#1A1916]">
+                <h3 className="mt-2.5 font-serif-heading text-base font-extrabold leading-snug text-[#1A1916] sm:text-lg lg:text-xl">
                   {item.title}
                 </h3>
-                <p className="mt-1.5 text-xs leading-relaxed text-[#3A352D] sm:text-sm">
+                <p className="mt-2 text-sm leading-relaxed text-[#3A352D] sm:text-base">
                   {item.detail}
                 </p>
               </div>
