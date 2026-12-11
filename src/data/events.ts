@@ -4,21 +4,21 @@ export const MAJOR_MILESTONES: MajorMilestone[] = [
   {
     id: '1939',
     label: '1939',
-    sublabel: 'Chuyển hướng TW VI',
+    sublabel: 'Chuyển hướng TW lần thứ 6',
     chapterId: 'c1',
     defaultEventId: 'ww2',
   },
   {
     id: '1940',
     label: '1940',
-    sublabel: 'Pháp–Nhật & TW VII',
+    sublabel: 'Pháp–Nhật & TW lần thứ 7',
     chapterId: 'c1',
     defaultEventId: 'japan',
   },
   {
     id: '1941',
     label: '1941',
-    sublabel: 'TW VIII & Việt Minh',
+    sublabel: 'TW lần thứ 8 & Việt Minh',
     chapterId: 'c2',
     defaultEventId: 'tw8',
   },
@@ -76,7 +76,7 @@ export const HISTORICAL_EVENTS: HistoricalEvent[] = [
     sortOrder: 2,
     majorId: '1939',
     chapterId: 'c1',
-    title: 'Hội nghị Trung ương VI',
+    title: 'Hội nghị Trung ương lần thứ 6',
     bullets: [
       'Họp ngày 6–9/11/1939 tại Bà Điểm (Hóc Môn, Gia Định) do Nguyễn Văn Cừ chủ trì.',
       'Đặt nhiệm vụ giải phóng dân tộc lên hàng đầu; mở đầu chuyển hướng chiến lược.',
@@ -144,9 +144,9 @@ export const HISTORICAL_EVENTS: HistoricalEvent[] = [
     sortOrder: 6,
     majorId: '1940',
     chapterId: 'c1',
-    title: 'Hội nghị Trung ương VII',
+    title: 'Hội nghị Trung ương lần thứ 7',
     bullets: [
-      'Tiếp tục khẳng định và phát triển chủ trương chuyển hướng của TW VI.',
+      'Tiếp tục khẳng định và phát triển chủ trương chuyển hướng của TW lần thứ 6.',
       'Chủ trương duy trì lực lượng Bắc Sơn và hoãn khởi nghĩa Nam Kỳ.',
     ],
     research:
@@ -202,7 +202,7 @@ export const HISTORICAL_EVENTS: HistoricalEvent[] = [
     ],
     research:
       'Sự trở về của Người vào thời điểm chiến tranh thế giới chuyển biến mạnh mẽ đã đáp ứng yêu cầu thống nhất sự lãnh đạo và hoàn chỉnh đường lối cách mạng.',
-    significance: 'Tạo bước ngoặt trực tiếp dẫn đến Hội nghị Trung ương VIII.',
+    significance: 'Tạo bước ngoặt trực tiếp dẫn đến Hội nghị Trung ương lần thứ 8.',
     sourceIds: ['S04'],
     imageIds: ['tw8-site'],
   },
@@ -212,7 +212,7 @@ export const HISTORICAL_EVENTS: HistoricalEvent[] = [
     sortOrder: 10,
     majorId: '1941',
     chapterId: 'c2',
-    title: 'Hội nghị Trung ương VIII',
+    title: 'Hội nghị Trung ương lần thứ 8',
     bullets: [
       'Họp tại lán Khuổi Nậm (Pác Bó, Cao Bằng) do Nguyễn Ái Quốc chủ trì.',
       'Hoàn chỉnh chuyển hướng chiến lược, đặt giải phóng dân tộc lên hàng đầu.',

@@ -3,21 +3,21 @@ import { ArrowRight, Shield, Users, MapPin } from 'lucide-react';
 export function StrategicShiftDiagram() {
   const nodes = [
     {
-      id: 'TW VI',
+      id: 'TW lần thứ 6',
       date: '11/1939',
-      title: 'Hội nghị TW VI',
+      title: 'Hội nghị TW lần thứ 6',
       detail: 'Mở đầu chuyển hướng trong bối cảnh Thế chiến II, trước khi Nhật vào Đông Dương (09/1940)',
     },
     {
-      id: 'TW VII',
+      id: 'TW lần thứ 7',
       date: '11/1940',
-      title: 'Hội nghị TW VII',
+      title: 'Hội nghị TW lần thứ 7',
       detail: 'Tiếp tục chủ trương — giữ lực lượng Bắc Sơn',
     },
     {
-      id: 'TW VIII',
+      id: 'TW lần thứ 8',
       date: '05/1941',
-      title: 'Hội nghị TW VIII',
+      title: 'Hội nghị TW lần thứ 8',
       detail: 'Hoàn chỉnh chuyển hướng — lập Mặt trận Việt Minh, dự kiến từ khởi nghĩa từng phần tiến lên tổng khởi nghĩa',
     },
   ];
@@ -25,7 +25,7 @@ export function StrategicShiftDiagram() {
   return (
     <div
       className="rounded-xl border border-[#524838] bg-[#171613]/90 p-4"
-      aria-label="Sơ đồ ba hội nghị chuyển hướng chiến lược TW VI, TW VII, TW VIII"
+      aria-label="Sơ đồ ba hội nghị chuyển hướng chiến lược TW lần thứ 6, TW lần thứ 7, TW lần thứ 8"
     >
       <div className="mb-3 flex items-center justify-between text-xs uppercase tracking-wider text-[#D8B779]">
         <span>Sơ đồ học thuật · Chuyển hướng chiến lược</span>
@@ -133,9 +133,9 @@ export function BuiltInSvgDiagram({
         <div className="space-y-2.5">
           {[
             { date: '01/09/1939', text: 'Thế chiến II bùng nổ → Pháp đàn áp phong trào dân chủ' },
-            { date: '11/1939', text: 'TW VI tại Bà Điểm → đặt giải phóng dân tộc lên hàng đầu' },
-            { date: '06–09/1940', text: 'Pháp thua Đức; Nhật vào Đông Dương sau TW VI, làm mâu thuẫn dân tộc gay gắt hơn' },
-            { date: '11/1940', text: 'TW VII tiếp tục chuyển hướng, giữ lực lượng Bắc Sơn' },
+            { date: '11/1939', text: 'TW lần thứ 6 tại Bà Điểm → đặt giải phóng dân tộc lên hàng đầu' },
+            { date: '06–09/1940', text: 'Pháp thua Đức; Nhật vào Đông Dương sau TW lần thứ 6, làm mâu thuẫn dân tộc gay gắt hơn' },
+            { date: '11/1940', text: 'TW lần thứ 7 tiếp tục chuyển hướng, giữ lực lượng Bắc Sơn' },
           ].map((step) => (
             <div
               key={step.date}

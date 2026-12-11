@@ -7,9 +7,9 @@ describe('Phần 02 · Đoàn Đình Huy', () => {
     window.history.replaceState(null, '', '#/c2');
     render(<App />);
 
-    expect(await screen.findByRole('heading', { name: 'Từ chuyển hướng đến Hội nghị Trung ương VIII' })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: 'Từ chuyển hướng đến Hội nghị Trung ương lần thứ 8' })).toBeInTheDocument();
     expect(screen.getByText('3:20')).toBeInTheDocument();
-    expect(screen.getByText(/TW VI.*mở đầu.*TW VII.*tiếp tục.*TW VIII.*hoàn chỉnh/)).toBeInTheDocument();
+    expect(screen.getByText(/TW lần thứ 6.*mở đầu.*TW lần thứ 7.*tiếp tục.*TW lần thứ 8.*hoàn chỉnh/)).toBeInTheDocument();
     expect(screen.getByRole('img', { name: /lán Khuổi Nậm/i })).toBeInTheDocument();
 
     const selector = screen.getByRole('group', { name: 'Mạch trình bày phần 02' });
@@ -17,9 +17,9 @@ describe('Phần 02 · Đoàn Đình Huy', () => {
       'Bối cảnh', 'Quyết định', 'Việt Minh', 'Ý nghĩa',
     ]);
     fireEvent.click(within(selector).getByRole('button', { name: 'Quyết định' }));
-    expect(screen.getByRole('img', { name: /Nghị quyết Hội nghị Trung ương VIII/i })).toBeInTheDocument();
+    expect(screen.getByRole('img', { name: /Nghị quyết Hội nghị Trung ương lần thứ 8/i })).toBeInTheDocument();
     expect(screen.queryByRole('img', { name: /lán Khuổi Nậm/i })).not.toBeInTheDocument();
-    const decisions = screen.getByRole('list', { name: 'Sáu quyết định của Hội nghị Trung ương VIII' });
+    const decisions = screen.getByRole('list', { name: 'Sáu quyết định của Hội nghị Trung ương lần thứ 8' });
     const decisionTitles = within(decisions).getAllByRole('listitem').map((item) => item.querySelector('strong')?.textContent);
     expect(decisionTitles).toEqual([
       '1.Giải phóng dân tộc lên hàng đầu',
@@ -59,7 +59,7 @@ describe('Phần 02 · Đoàn Đình Huy', () => {
   it('opens the previous decisions URL and keeps the topic when toggling research', async () => {
     window.history.replaceState(null, '', '#/c2?slide=2');
     render(<App />);
-    expect(await screen.findByRole('heading', { name: 'Sáu quyết định của Hội nghị Trung ương VIII' })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: 'Sáu quyết định của Hội nghị Trung ương lần thứ 8' })).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole('button', { name: 'Nghiên cứu' }));
     expect(await screen.findByText('Chi tiết mốc 10–19/05/1941:')).toBeInTheDocument();
@@ -68,16 +68,16 @@ describe('Phần 02 · Đoàn Đình Huy', () => {
   });
 
   it.each([
-    ['Nguyễn Ái Quốc trở về', 'Từ chuyển hướng đến Hội nghị Trung ương VIII', '28/01/1941'],
-    ['Hội nghị Trung ương VIII', 'Sáu quyết định của Hội nghị Trung ương VIII', '10–19/05/1941'],
+    ['Nguyễn Ái Quốc trở về', 'Từ chuyển hướng đến Hội nghị Trung ương lần thứ 8', '28/01/1941'],
+    ['Hội nghị Trung ương lần thứ 8', 'Sáu quyết định của Hội nghị Trung ương lần thứ 8', '10–19/05/1941'],
     ['Thành lập Việt Minh', 'Sự ra đời của Mặt trận Việt Minh', '19/05/1941'],
     ['Chương trình, điều lệ Việt Minh', 'Sự ra đời của Mặt trận Việt Minh', '25/10/1941'],
   ])('opens the speaking topic and retains the research date for %s', async (eventTitle, heading, researchDate) => {
     window.history.replaceState(null, '', '#/timeline');
     render(<App />);
-    fireEvent.click(await screen.findByRole('button', { name: /1941.*TW VIII/i }));
+    fireEvent.click(await screen.findByRole('button', { name: /1941.*TW lần thứ 8/i }));
     fireEvent.click(screen.getByRole('button', { name: new RegExp(`${eventTitle}$`, 'i') }));
-    fireEvent.click(screen.getByRole('button', { name: /Mở Hội nghị Trung ương VIII và Việt Minh/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Mở Hội nghị Trung ương lần thứ 8 và Việt Minh/i }));
     expect(await screen.findByRole('heading', { name: heading })).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Nghiên cứu' }));
     expect(await screen.findByText(`Chi tiết mốc ${researchDate}:`)).toBeInTheDocument();

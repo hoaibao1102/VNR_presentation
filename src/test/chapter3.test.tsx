@@ -27,7 +27,7 @@ describe('Chapter 3 Multi-Slide Navigation (TC-01 to TC-20)', () => {
     render(<App />);
 
     expect(
-      await screen.findByRole('heading', { name: /Hội nghị Trung ương VIII và Việt Minh/i })
+      await screen.findByRole('heading', { name: /Hội nghị Trung ương lần thứ 8 và Việt Minh/i })
     ).toBeInTheDocument();
 
     // Next on C2 -> C3 Slide 1/3 (TC-02)
@@ -98,7 +98,7 @@ describe('Chapter 3 Multi-Slide Navigation (TC-01 to TC-20)', () => {
     // Prev on Slide 1/3 -> Chapter 2 (TC-09)
     fireEvent.click(screen.getByRole('button', { name: /Màn hình trước/i }));
     expect(
-      await screen.findByRole('heading', { name: /Hội nghị Trung ương VIII và Việt Minh/i })
+      await screen.findByRole('heading', { name: /Hội nghị Trung ương lần thứ 8 và Việt Minh/i })
     ).toBeInTheDocument();
   });
 
@@ -107,7 +107,7 @@ describe('Chapter 3 Multi-Slide Navigation (TC-01 to TC-20)', () => {
     render(<App />);
 
     expect(
-      await screen.findByRole('heading', { name: /Hội nghị Trung ương VIII và Việt Minh/i })
+      await screen.findByRole('heading', { name: /Hội nghị Trung ương lần thứ 8 và Việt Minh/i })
     ).toBeInTheDocument();
 
     // ArrowRight -> C3 Slide 1
@@ -149,7 +149,7 @@ describe('Chapter 3 Multi-Slide Navigation (TC-01 to TC-20)', () => {
     // ArrowLeft -> C2
     fireEvent.keyDown(window, { key: 'ArrowLeft' });
     expect(
-      await screen.findByRole('heading', { name: /Hội nghị Trung ương VIII và Việt Minh/i })
+      await screen.findByRole('heading', { name: /Hội nghị Trung ương lần thứ 8 và Việt Minh/i })
     ).toBeInTheDocument();
   });
 
@@ -250,9 +250,9 @@ describe('Chapter 3 Multi-Slide Navigation (TC-01 to TC-20)', () => {
 
     // Chapter 1 Slide 5 -> Chapter 2
     fireEvent.click(screen.getByRole('button', { name: /Màn hình tiếp theo/i }));
-    expect(await screen.findByRole('heading', { name: /Hội nghị Trung ương VIII và Việt Minh/i })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: /Hội nghị Trung ương lần thứ 8 và Việt Minh/i })).toBeInTheDocument();
 
-    for (const heading of ['Sáu quyết định của Hội nghị Trung ương VIII', 'Sự ra đời của Mặt trận Việt Minh', 'Ý nghĩa và chuyển tiếp']) {
+    for (const heading of ['Sáu quyết định của Hội nghị Trung ương lần thứ 8', 'Sự ra đời của Mặt trận Việt Minh', 'Ý nghĩa và chuyển tiếp']) {
       fireEvent.click(screen.getByRole('button', { name: /Màn hình tiếp theo/i }));
       expect(await screen.findByRole('heading', { name: heading })).toBeInTheDocument();
     }

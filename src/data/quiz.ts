@@ -99,10 +99,10 @@ export const QUIZ_QUESTIONS: Question[] = [
     id: 'q1',
     number: 1,
     prompt: 'Hội nghị nào mở đầu quá trình chuyển hướng chỉ đạo chiến lược của Đảng giai đoạn 1939–1945?',
-    options: ['TW VIII', 'TW VI', 'TW VII', 'Quốc dân Đại hội'],
+    options: ['TW lần thứ 8', 'TW lần thứ 6', 'TW lần thứ 7', 'Quốc dân Đại hội'],
     answerIndex: 1,
     explanation:
-      'Hội nghị Trung ương VI (11/1939 tại Bà Điểm, Gia Định) mở đầu chuyển hướng, đặt nhiệm vụ giải phóng dân tộc lên trước.',
+      'Hội nghị Trung ương lần thứ 6 (11/1939 tại Bà Điểm, Gia Định) mở đầu chuyển hướng, đặt nhiệm vụ giải phóng dân tộc lên trước.',
     sourceIds: ['S01'],
     inShortSet: true,
   },
@@ -113,14 +113,14 @@ export const QUIZ_QUESTIONS: Question[] = [
     options: ['19/05/1941', '22/12/1944', '09/03/1945', '02/09/1945'],
     answerIndex: 0,
     explanation:
-      'Hội nghị Trung ương VIII quyết định thành lập Việt Nam Độc lập Đồng minh (Việt Minh) ngày 19/05/1941.',
+      'Hội nghị Trung ương lần thứ 8 quyết định thành lập Việt Nam Độc lập Đồng minh (Việt Minh) ngày 19/05/1941.',
     sourceIds: ['S04'],
     inShortSet: false,
   },
   {
     id: 'q3',
     number: 3,
-    prompt: 'Vì sao Hội nghị Trung ương VIII chủ trương tạm gác khẩu hiệu cách mạng ruộng đất triệt để?',
+    prompt: 'Vì sao Hội nghị Trung ương lần thứ 8 chủ trương tạm gác khẩu hiệu cách mạng ruộng đất triệt để?',
     options: [
       'Từ bỏ quyền lợi nông dân',
       'Không còn vấn đề ruộng đất',
@@ -228,8 +228,8 @@ export const QUIZ_QUESTIONS: Question[] = [
 ];
 
 export const TIE_BREAKER_SEQUENCE = [
-  'Hội nghị Trung ương VI (11/1939)',
-  'Hội nghị Trung ương VIII (05/1941)',
+  'Hội nghị Trung ương lần thứ 6 (11/1939)',
+  'Hội nghị Trung ương lần thứ 8 (05/1941)',
   'Chỉ thị Nhật – Pháp bắn nhau (12/03/1945)',
   'Quân lệnh số 1 (13/08/1945)',
 ];

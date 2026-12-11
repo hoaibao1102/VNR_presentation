@@ -42,7 +42,7 @@ export const HISTORICAL_IMAGES: HistoricalImage[] = [
     src: '/assets/history/tw8-site.jpg',
     sourceUrl:
       'https://baotanglichsu.vn/VI/Articles/3097/16382/19-5-1941-thanh-lap-mat-tran-viet-minh.html',
-    caption: 'Lán Khuổi Nậm, nơi họp Hội nghị Trung ương VIII (không khẳng định ngày chụp).',
+    caption: 'Lán Khuổi Nậm, nơi họp Hội nghị Trung ương lần thứ 8 (không khẳng định ngày chụp).',
     alt: 'Lán Khuổi Nậm tại Pác Bó, Cao Bằng',
     kind: 'site',
     rights: 'review-required',
@@ -53,8 +53,8 @@ export const HISTORICAL_IMAGES: HistoricalImage[] = [
     src: '/assets/history/tw8-resolution.jpg',
     sourceUrl:
       'https://baotanglichsu.vn/vi/Articles/1002/73335/suu-tap-hien-vat-ve-cach-mang-thang-tam-nam-1945-tai-bao-tang-lich-su-quoc-gia.html',
-    caption: 'Hiện vật Nghị quyết Hội nghị Trung ương VIII năm 1941.',
-    alt: 'Hiện vật văn kiện Nghị quyết Hội nghị Trung ương VIII năm 1941',
+    caption: 'Hiện vật Nghị quyết Hội nghị Trung ương lần thứ 8 năm 1941.',
+    alt: 'Hiện vật văn kiện Nghị quyết Hội nghị Trung ương lần thứ 8 năm 1941',
     kind: 'artifact',
     rights: 'review-required',
     credit: 'Bảo tàng Lịch sử quốc gia (S05)',
@@ -192,7 +192,7 @@ export const HISTORICAL_IMAGES: HistoricalImage[] = [
     sourceUrl:
       'https://commons.wikimedia.org/wiki/File:Nguy%E1%BB%85n_V%C4%83n_C%E1%BB%AB.jpg',
     caption:
-      'Chân dung Tổng Bí thư Nguyễn Văn Cừ (1912–1941), người chủ trì Hội nghị Trung ương VI (6–9/11/1939) tại Bà Điểm. Nguồn không xác nhận ngày chụp cụ thể.',
+      'Chân dung Tổng Bí thư Nguyễn Văn Cừ (1912–1941), người chủ trì Hội nghị Trung ương lần thứ 6 (6–9/11/1939) tại Bà Điểm. Nguồn không xác nhận ngày chụp cụ thể.',
     alt: 'Chân dung Tổng Bí thư Nguyễn Văn Cừ',
     kind: 'archive',
     rights: 'verified',

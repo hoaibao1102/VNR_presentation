@@ -17,7 +17,7 @@ export const CHAPTERS: Chapter[] = [
     presenter: 'Lê Phạm Hoài Bảo',
     studentId: 'SE181860',
     title: 'Bối cảnh và chuyển hướng',
-    subtitle: 'Từ phong trào dân chủ 1936–1939 đến bước ngoặt TW VI & TW VII',
+    subtitle: 'Từ phong trào dân chủ 1936–1939 đến bước ngoặt TW lần thứ 6 & TW lần thứ 7',
     durationSeconds: 200,
     extendedDurationSeconds: 300,
     eventIds: ['ww2', 'tw6', 'france', 'japan', 'tw7'],
@@ -25,7 +25,7 @@ export const CHAPTERS: Chapter[] = [
       '01/09/1939: Chiến tranh thế giới thứ hai bùng nổ.',
       '06/1940: Pháp thất bại trước Đức; 09/1940: Nhật tiến vào Đông Dương.',
       'Nhân dân chịu sự thống trị Pháp–Nhật: “một cổ hai tròng”.',
-      'TW VI (11/1939) mở đầu chuyển hướng; TW VII (11/1940) tiếp tục phát triển.',
+      'TW lần thứ 6 (11/1939) mở đầu chuyển hướng; TW lần thứ 7 (11/1940) tiếp tục phát triển.',
     ],
     significanceSummary:
       'Đặt nhiệm vụ giải phóng dân tộc lên hàng đầu, mở đầu chuyển hướng chiến lược phù hợp hoàn cảnh thời chiến.',
@@ -35,12 +35,12 @@ export const CHAPTERS: Chapter[] = [
         body: 'Giai đoạn 1936–1939, độc lập dân tộc vẫn là mục tiêu chiến lược; nhiệm vụ trước mắt của phong trào dân chủ là đòi tự do, dân sinh và hòa bình bằng hình thức công khai, hợp pháp và nửa hợp pháp. Khi chiến tranh bùng nổ, chính quyền thuộc địa tăng đàn áp và huy động nguồn lực. Nhật tiến vào Đông Dương từ tháng 9/1940; Pháp tiếp tục duy trì bộ máy dưới sức ép của Nhật cho đến tháng 3/1945. Đức tấn công Liên Xô tháng 6/1941; chiến tranh Thái Bình Dương bùng nổ tháng 12/1941.',
       },
       {
-        heading: 'Hội nghị TW VI (11/1939) & TW VII (11/1940)',
-        body: 'Hội nghị TW VI ngày 6–9/11/1939 tại Bà Điểm, Hóc Môn, Gia Định, do Nguyễn Văn Cừ chủ trì, đặt giải phóng dân tộc lên hàng đầu trong bối cảnh Thế chiến II bùng nổ và Pháp tăng đàn áp. TW VI diễn ra trước khi Nhật vào Đông Dương tháng 9/1940; sự kiện này không phải nguyên nhân của quyết định TW VI. Hội nghị điều chỉnh khẩu hiệu ruộng đất, chủ trương lập Mặt trận Thống nhất dân tộc phản đế Đông Dương và chuyển hình thức hoạt động. TW VII tháng 11/1940 tiếp tục chủ trương, duy trì lực lượng Bắc Sơn và chủ trương hoãn khởi nghĩa Nam Kỳ; lệnh hoãn không đến kịp.',
+        heading: 'Hội nghị TW lần thứ 6 (11/1939) & TW lần thứ 7 (11/1940)',
+        body: 'Hội nghị TW lần thứ 6 ngày 6–9/11/1939 tại Bà Điểm, Hóc Môn, Gia Định, do Nguyễn Văn Cừ chủ trì, đặt giải phóng dân tộc lên hàng đầu trong bối cảnh Thế chiến II bùng nổ và Pháp tăng đàn áp. TW lần thứ 6 diễn ra trước khi Nhật vào Đông Dương tháng 9/1940; sự kiện này không phải nguyên nhân của quyết định TW lần thứ 6. Hội nghị điều chỉnh khẩu hiệu ruộng đất, chủ trương lập Mặt trận Thống nhất dân tộc phản đế Đông Dương và chuyển hình thức hoạt động. TW lần thứ 7 tháng 11/1940 tiếp tục chủ trương, duy trì lực lượng Bắc Sơn và chủ trương hoãn khởi nghĩa Nam Kỳ; lệnh hoãn không đến kịp.',
       },
     ],
     notes:
-      '“Giai đoạn 1936–1939, dân sinh và dân chủ là nhiệm vụ trước mắt, còn độc lập dân tộc vẫn là mục tiêu chiến lược. Khi Thế chiến II bùng nổ và Pháp tăng đàn áp, TW VI tháng 11/1939 đưa giải phóng dân tộc lên hàng đầu. Nhật đến tháng 9/1940 mới vào Đông Dương, làm mâu thuẫn dân tộc gay gắt hơn. TW VII sau đó tiếp tục phát triển chủ trương của TW VI.”',
+      '“Giai đoạn 1936–1939, dân sinh và dân chủ là nhiệm vụ trước mắt, còn độc lập dân tộc vẫn là mục tiêu chiến lược. Khi Thế chiến II bùng nổ và Pháp tăng đàn áp, TW lần thứ 6 tháng 11/1939 đưa giải phóng dân tộc lên hàng đầu. Nhật đến tháng 9/1940 mới vào Đông Dương, làm mâu thuẫn dân tộc gay gắt hơn. TW lần thứ 7 sau đó tiếp tục phát triển chủ trương của TW lần thứ 6.”',
     transition: 'Làm sao để tập hợp toàn dân vào một mục tiêu thống nhất?',
     imageIds: ['ww2-1939', 'france-1940', 'ww2-context', 'nguyen-van-cu'],
     sourceIds: ['S01', 'S02', 'S03'],
@@ -73,22 +73,22 @@ export const CHAPTERS: Chapter[] = [
     number: 2,
     presenter: 'Đoàn Đình Huy',
     studentId: 'SE180414',
-    title: 'Hội nghị Trung ương VIII và Việt Minh',
+    title: 'Hội nghị Trung ương lần thứ 8 và Việt Minh',
     subtitle: 'Hoàn chỉnh chuyển hướng chiến lược & xây dựng khối đại đoàn kết',
     durationSeconds: 200,
     extendedDurationSeconds: 300,
     eventIds: ['pacbo', 'tw8', 'vietminh', 'program'],
     slideBullets: [
       '28/01/1941: Nguyễn Ái Quốc trở về nước tại Pác Bó, Cao Bằng.',
-      '10–19/05/1941: Hội nghị Trung ương VIII hoàn chỉnh chuyển hướng chiến lược.',
+      '10–19/05/1941: Hội nghị Trung ương lần thứ 8 hoàn chỉnh chuyển hướng chiến lược.',
       '19/05/1941: Mặt trận Việt Minh ra đời — ưu tiên độc lập, đoàn kết, chuẩn bị khởi nghĩa.',
     ],
     significanceSummary:
       'Hoàn chỉnh đường lối độc lập dân tộc và lập Mặt trận Việt Minh nhằm tập hợp rộng rãi mọi tầng lớp yêu nước.',
     researchSections: [
       {
-        heading: 'Hội nghị Trung ương VIII tại Pác Bó',
-        body: 'Nguyễn Ái Quốc trở về sau khoảng 30 năm hoạt động ở nước ngoài. TW VIII tại lán Khuổi Nậm (Pác Bó, Cao Bằng) do Người chủ trì đã hoàn chỉnh chuyển hướng chiến lược: đặt giải phóng dân tộc lên hàng đầu; tạm gác khẩu hiệu cách mạng ruộng đất triệt để nhưng không từ bỏ quyền lợi nông dân (giảm tô, giảm tức, xử lý ruộng đất của đế quốc và Việt gian); giải quyết vấn đề dân tộc trong phạm vi từng nước Đông Dương; lập Việt Minh; coi chuẩn bị khởi nghĩa vũ trang là nhiệm vụ trung tâm, dự kiến từ khởi nghĩa từng phần tiến lên tổng khởi nghĩa khi có thời cơ; hướng tới chính quyền dân chủ cộng hòa.',
+        heading: 'Hội nghị Trung ương lần thứ 8 tại Pác Bó',
+        body: 'Nguyễn Ái Quốc trở về sau khoảng 30 năm hoạt động ở nước ngoài. TW lần thứ 8 tại lán Khuổi Nậm (Pác Bó, Cao Bằng) do Người chủ trì đã hoàn chỉnh chuyển hướng chiến lược: đặt giải phóng dân tộc lên hàng đầu; tạm gác khẩu hiệu cách mạng ruộng đất triệt để nhưng không từ bỏ quyền lợi nông dân (giảm tô, giảm tức, xử lý ruộng đất của đế quốc và Việt gian); giải quyết vấn đề dân tộc trong phạm vi từng nước Đông Dương; lập Việt Minh; coi chuẩn bị khởi nghĩa vũ trang là nhiệm vụ trung tâm, dự kiến từ khởi nghĩa từng phần tiến lên tổng khởi nghĩa khi có thời cơ; hướng tới chính quyền dân chủ cộng hòa.',
       },
       {
         heading: 'Bản chất Mặt trận Việt Minh',
@@ -96,7 +96,7 @@ export const CHAPTERS: Chapter[] = [
       },
     ],
     notes:
-      'Thời lượng: 3:20 (bản chuẩn) hoặc 5:00 (bản mở rộng). Mạch nói: Bối cảnh → Sáu quyết định của TW VIII → Mặt trận Việt Minh → Ý nghĩa và chuyển tiếp.',
+      'Thời lượng: 3:20 (bản chuẩn) hoặc 5:00 (bản mở rộng). Mạch nói: Bối cảnh → Sáu quyết định của TW lần thứ 8 → Mặt trận Việt Minh → Ý nghĩa và chuyển tiếp.',
     transition: 'Quá trình chuẩn bị lực lượng chính trị, lực lượng vũ trang và căn cứ địa đã diễn ra như thế nào? Mời Vũ Minh Quang.',
     imageIds: ['tw8-site', 'tw8-resolution'],
     sourceIds: ['S04', 'S05'],

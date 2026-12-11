@@ -44,27 +44,27 @@ describe('Chapter 1 Multi-Slide Navigation & Interactions', () => {
 
     // Slide 3 -> Slide 4
     fireEvent.click(screen.getByRole('button', { name: /Màn hình tiếp theo/i }));
-    expect(await screen.findByRole('heading', { name: /Hội nghị Trung ương VI \(11\/1939\)/i })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: /Hội nghị Trung ương lần thứ 6 \(11\/1939\)/i })).toBeInTheDocument();
     expect(screen.getByText(/Tổng Bí thư Nguyễn Văn Cừ/i)).toBeInTheDocument();
     expect(screen.getByText(/Bà Điểm, Hóc Môn, Gia Định/i)).toBeInTheDocument();
     expect(screen.getByText('04 / 05')).toBeInTheDocument();
 
     // Slide 4 -> Slide 5
     fireEvent.click(screen.getByRole('button', { name: /Màn hình tiếp theo/i }));
-    expect(await screen.findByRole('heading', { name: /Hội nghị Trung ương VII \(11\/1940\)/i })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: /Hội nghị Trung ương lần thứ 7 \(11\/1940\)/i })).toBeInTheDocument();
     expect(screen.getByText(/Duy trì lực lượng Bắc Sơn/i)).toBeInTheDocument();
     expect(screen.getByText(/Chủ trương hoãn khởi nghĩa Nam Kỳ/i)).toBeInTheDocument();
-    expect(screen.getByText(/TW VI · MỞ ĐẦU/i)).toBeInTheDocument();
-    expect(screen.getByText(/TW VII · TIẾP TỤC/i)).toBeInTheDocument();
-    expect(screen.getByText(/TW VIII · HOÀN CHỈNH/i)).toBeInTheDocument();
+    expect(screen.getByText(/TW lần thứ 6 · MỞ ĐẦU/i)).toBeInTheDocument();
+    expect(screen.getByText(/TW lần thứ 7 · TIẾP TỤC/i)).toBeInTheDocument();
+    expect(screen.getByText(/TW lần thứ 8 · HOÀN CHỈNH/i)).toBeInTheDocument();
 
     // Slide 5 -> Chapter 2
     fireEvent.click(screen.getByRole('button', { name: /Màn hình tiếp theo/i }));
-    expect(await screen.findByRole('heading', { name: /Hội nghị Trung ương VIII và Việt Minh/i })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: /Hội nghị Trung ương lần thứ 8 và Việt Minh/i })).toBeInTheDocument();
 
     // Reverse from Chapter 2 -> enters Chapter 1 at Slide 5/5
     fireEvent.click(screen.getByRole('button', { name: /Màn hình trước/i }));
-    expect(await screen.findByRole('heading', { name: /Hội nghị Trung ương VII \(11\/1940\)/i })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: /Hội nghị Trung ương lần thứ 7 \(11\/1940\)/i })).toBeInTheDocument();
     expect(screen.getByText('05 / 05')).toBeInTheDocument();
   }, 15000);
 
@@ -86,7 +86,7 @@ describe('Chapter 1 Multi-Slide Navigation & Interactions', () => {
     expect(screen.getByText(/Chi tiết 5 mốc sự kiện thuộc Chapter 1/i)).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole('button', { name: /Phần B: Kịch bản 5 slide/i }));
-    expect(screen.getByText(/Slide 4 \(Hội nghị Trung ương VI/i)).toBeInTheDocument();
+    expect(screen.getByText(/Slide 4 \(Hội nghị Trung ương lần thứ 6/i)).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole('button', { name: /Phần C: Nguồn & Tư liệu/i }));
     expect(screen.getByText(/Xuất xứ tư liệu hình ảnh sử dụng trong Chapter 1/i)).toBeInTheDocument();

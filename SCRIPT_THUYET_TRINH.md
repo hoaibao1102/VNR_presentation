@@ -11,8 +11,8 @@
 | Phần                                  | Người phụ trách                       | Bản 25 phút | Bản 40 phút | Vai trò hỗ trợ                 |
 | ------------------------------------- | ------------------------------------- | ----------: | ----------: | ------------------------------ |
 | Trang bìa, Hook & Toàn cảnh Timeline | **Hoàng Quốc Thịnh** (cả nhóm hỗ trợ) |        1:30 |        3:00 | Bảo điều phối, giới thiệu nhóm |
-| Chapter 1: Bối cảnh & TW6–7           | **Lê Phạm Hoài Bảo – SE181860**       |        3:20 |        5:00 | Điều phối chung                |
-| Chapter 2: TW8 & Việt Minh            | **Đoàn Đình Huy – SE180414**          |        3:20 |        5:00 | Phát quà & hỗ trợ              |
+| Chapter 1: Bối cảnh & TW lần thứ 6–7           | **Lê Phạm Hoài Bảo – SE181860**       |        3:20 |        5:00 | Điều phối chung                |
+| Chapter 2: TW lần thứ 8 & Việt Minh            | **Đoàn Đình Huy – SE180414**          |        3:20 |        5:00 | Phát quà & hỗ trợ              |
 | Chapter 3: Chuẩn bị lực lượng         | **Vũ Minh Quang – SE192755**          |        3:20 |        5:00 | Kiểm tra nguồn & máy chiếu     |
 | Chapter 4: Cao trào kháng Nhật        | **Hoàng Quốc Thịnh – SE193834**       |        3:20 |        5:00 | Điều hành Hook                 |
 | Chapter 5: Tổng khởi nghĩa & 02/09    | **Phạm Văn Minh – SE183365**          |        3:20 |        5:00 | Điều hành Game cuối            |
@@ -48,8 +48,8 @@
 - **Lời nói:**
   > “Trên màn hình là toàn cảnh **7 mốc bước ngoặt** trong 6 năm từ 1939 đến 1945:
   >
-  > - **1939 (Chuyển hướng TW6)** và **1940 (Pháp–Nhật & TW7)**: đặt nhiệm vụ giải phóng dân tộc lên hàng đầu.
-  > - **1941 (TW8 & Việt Minh)**: hoàn chỉnh chuyển hướng chiến lược và tập hợp khối đại đoàn kết toàn dân.
+  > - **1939 (Chuyển hướng TW lần thứ 6)** và **1940 (Pháp–Nhật & TW lần thứ 7)**: đặt nhiệm vụ giải phóng dân tộc lên hàng đầu.
+  > - **1941 (TW lần thứ 8 & Việt Minh)**: hoàn chỉnh chuyển hướng chiến lược và tập hợp khối đại đoàn kết toàn dân.
   > - **1944 (34 chiến sĩ)**: đánh dấu một bước phát triển của lực lượng vũ trang với sự ra đời của Đội Việt Nam Tuyên truyền Giải phóng quân.
   > - **03/1945 (Cao trào kháng Nhật)**: kích hoạt phong trào toàn dân sau khi Nhật đảo chính Pháp.
   > - **08/1945 (Tổng khởi nghĩa)** và **02/09 (Tuyên ngôn Độc lập)**: chớp thời cơ giành chính quyền và khai sinh nước Việt Nam Dân chủ Cộng hòa.
@@ -63,24 +63,24 @@
 - **Thao tác:** Chapter 1 gồm **5 slide nội bộ** (`#/c1` đến `#/c1?slide=5`), chuyển tuần tự bằng phím `→` / `←` hoặc thanh tab `01/05`–`05/05`. Riêng ở **Slide 1**, bấm lần lượt 3 mốc trên trục thời gian (`01/09/1939` → `06/1940` → `09/1940`) để đổi ảnh tư liệu và phân tích tác động.
 - **Lời nói theo từng slide:**
   - **Slide 1/5 – Bối cảnh thế giới (`00:00–00:50` | bản 40p: `00:00–01:15`):**
-    > “Trong giai đoạn 1936–1939, phong trào cách mạng tập trung đòi dân sinh, dân chủ bằng hình thức công khai, hợp pháp và nửa hợp pháp. Khi **Chiến tranh thế giới thứ hai bùng nổ ngày 01/09/1939** _(bấm mốc)_, chính quyền thuộc địa tăng đàn áp và chuyển sang thời chiến. **Ngay tháng 11/1939, TW6 đã mở đầu chuyển hướng**; lát nữa mình sẽ trở lại mốc này. Sau đó, **Pháp thất bại trước Đức vào tháng 6/1940** _(bấm mốc)_ và **Nhật tiến vào Đông Dương tháng 9/1940** _(bấm mốc)_. Hai mốc năm 1940 cho thấy vì sao yêu cầu giải phóng dân tộc càng trở nên cấp bách.”
+    > “Trong giai đoạn 1936–1939, phong trào cách mạng tập trung đòi dân sinh, dân chủ bằng hình thức công khai, hợp pháp và nửa hợp pháp. Khi **Chiến tranh thế giới thứ hai bùng nổ ngày 01/09/1939** _(bấm mốc)_, chính quyền thuộc địa tăng đàn áp và chuyển sang thời chiến. **Ngay tháng 11/1939, TW lần thứ 6 đã mở đầu chuyển hướng**; lát nữa mình sẽ trở lại mốc này. Sau đó, **Pháp thất bại trước Đức vào tháng 6/1940** _(bấm mốc)_ và **Nhật tiến vào Đông Dương tháng 9/1940** _(bấm mốc)_. Hai mốc năm 1940 cho thấy vì sao yêu cầu giải phóng dân tộc càng trở nên cấp bách.”
   - **Slide 2/5 – Việt Nam: “Một cổ hai tròng” (`00:50–01:30` | bản 40p: `01:15–02:10`):**
     > “Cần lưu ý là Pháp không mất hoàn toàn quyền cai trị năm 1940, mà thỏa hiệp với Nhật và tiếp tục duy trì bộ máy đến tận tháng 3/1945. Như sơ đồ trên màn hình, nhân dân Việt Nam rơi vào cảnh **‘một cổ hai tròng’**: một bên là thực dân Pháp tăng thuế, bắt lính, áp dụng kinh tế chỉ huy và đàn áp; một bên là phát xít Nhật cướp nguyên liệu, ép nhổ lúa trồng đay, bắt nộp lương thực và quân phí. Mâu thuẫn giữa toàn thể dân tộc Việt Nam với đế quốc Pháp–Nhật trở nên gay gắt hơn bao giờ hết.”
   - **Slide 3/5 – Tại sao phải chuyển hướng chiến lược? (`01:30–02:10` | bản 40p: `02:10–03:05`):**
     > “Khi hoàn cảnh thay đổi căn bản, đường lối phải phản ánh thực tế. Bảng so sánh hai giai đoạn **1936–1939** và **1939–1945** cho thấy bước chuyển toàn diện: nhiệm vụ trước mắt chuyển từ _dân sinh, dân chủ_ sang _giải phóng dân tộc_; mục tiêu chuyển sang đánh đổ đế quốc và tay sai giành độc lập; phương thức chuyển từ công khai hợp pháp sang bí mật, kết hợp chính trị với vũ trang; và tổ chức mặt trận chuyển từ Mặt trận Dân chủ sang Mặt trận phản đế, sau đó là Việt Minh.”
-  - **Slide 4/5 – Hội nghị Trung ương 6 (`02:10–02:50` | bản 40p: `03:05–04:05`):**
-    > “Trở lại **Hội nghị Trung ương 6 (6–9/11/1939)** ở Bà Điểm, Hóc Môn, Gia Định do **Tổng Bí thư Nguyễn Văn Cừ** chủ trì, ta thấy chuyển hướng bắt đầu ngay sau khi chiến tranh bùng nổ và trước khi Nhật tiến vào Đông Dương. Hội nghị đặt giải phóng dân tộc lên hàng đầu, điều chỉnh khẩu hiệu ruộng đất để mở rộng đoàn kết, chủ trương lập Mặt trận thống nhất dân tộc phản đế Đông Dương và chuyển sang hoạt động bí mật. Đây là bước **mở đầu** quá trình chuyển hướng chỉ đạo chiến lược giai đoạn 1939–1945.”
-  - **Slide 5/5 – Hội nghị Trung ương 7 & chuyển giao (`02:50–03:20` | bản 40p: `04:05–05:00`):**
-    > “Một năm sau, **Hội nghị Trung ương 7 (tháng 11/1940)** tiếp tục phát triển chủ trương chuyển hướng của TW6, quyết định **duy trì lực lượng vũ trang Bắc Sơn** làm hạt nhân lâu dài, đồng thời thảo luận điều kiện khởi nghĩa và chủ trương **hoãn khởi nghĩa Nam Kỳ** vì thời cơ chưa chín muồi — dù lệnh không đến kịp trước khi khởi nghĩa nổ ra. Nhìn lại trục chuyển hướng: **TW6 mở đầu → TW7 tiếp tục → TW8 hoàn chỉnh**. Vậy Hội nghị Trung ương 8 đã hoàn chỉnh đường lối và tập hợp toàn dân vào một khối thống nhất ra sao? Mời bạn Đình Huy trình bày Chapter 2.”
+  - **Slide 4/5 – Hội nghị Trung ương lần thứ 6 (`02:10–02:50` | bản 40p: `03:05–04:05`):**
+    > “Trở lại **Hội nghị Trung ương lần thứ 6 (6–9/11/1939)** ở Bà Điểm, Hóc Môn, Gia Định do **Tổng Bí thư Nguyễn Văn Cừ** chủ trì, ta thấy chuyển hướng bắt đầu ngay sau khi chiến tranh bùng nổ và trước khi Nhật tiến vào Đông Dương. Hội nghị đặt giải phóng dân tộc lên hàng đầu, điều chỉnh khẩu hiệu ruộng đất để mở rộng đoàn kết, chủ trương lập Mặt trận thống nhất dân tộc phản đế Đông Dương và chuyển sang hoạt động bí mật. Đây là bước **mở đầu** quá trình chuyển hướng chỉ đạo chiến lược giai đoạn 1939–1945.”
+  - **Slide 5/5 – Hội nghị Trung ương lần thứ 7 & chuyển giao (`02:50–03:20` | bản 40p: `04:05–05:00`):**
+    > “Một năm sau, **Hội nghị Trung ương lần thứ 7 (tháng 11/1940)** tiếp tục phát triển chủ trương chuyển hướng của TW lần thứ 6, quyết định **duy trì lực lượng vũ trang Bắc Sơn** làm hạt nhân lâu dài, đồng thời thảo luận điều kiện khởi nghĩa và chủ trương **hoãn khởi nghĩa Nam Kỳ** vì thời cơ chưa chín muồi — dù lệnh không đến kịp trước khi khởi nghĩa nổ ra. Nhìn lại trục chuyển hướng: **TW lần thứ 6 mở đầu → TW lần thứ 7 tiếp tục → TW lần thứ 8 hoàn chỉnh**. Vậy Hội nghị Trung ương lần thứ 8 đã hoàn chỉnh đường lối và tập hợp toàn dân vào một khối thống nhất ra sao? Mời bạn Đình Huy trình bày Chapter 2.”
 
 ---
 
-## 4. Chapter 2 – Hội nghị Trung ương 8 và Việt Minh (Đình Huy · 3:20 / 5:00 · 4 màn)
+## 4. Chapter 2 – Hội nghị Trung ương lần thứ 8 và Việt Minh (Đình Huy · 3:20 / 5:00 · 4 màn)
 
-- **Bối cảnh (`0:00–0:40` | `0:00–0:55`):** Chỉ ảnh lán Khuổi Nậm. “Ngày 28/01/1941, sau khoảng 30 năm hoạt động ở nước ngoài, Nguyễn Ái Quốc về nước tại Pác Bó, Cao Bằng. Từ ngày 10 đến 19/05/1941, Người chủ trì Hội nghị Trung ương 8 để hoàn chỉnh chuyển hướng đã mở đầu từ năm 1939.”
+- **Bối cảnh (`0:00–0:40` | `0:00–0:55`):** Chỉ ảnh lán Khuổi Nậm. “Ngày 28/01/1941, sau khoảng 30 năm hoạt động ở nước ngoài, Nguyễn Ái Quốc về nước tại Pác Bó, Cao Bằng. Từ ngày 10 đến 19/05/1941, Người chủ trì Hội nghị Trung ương lần thứ 8 để hoàn chỉnh chuyển hướng đã mở đầu từ năm 1939.”
 - **Quyết định (`0:40–1:55` | `0:55–2:50`):** Bấm → và chỉ hiện vật nghị quyết. “Hội nghị đặt giải phóng dân tộc lên hàng đầu, tạm gác khẩu hiệu cách mạng ruộng đất triệt để nhưng vẫn chủ trương giảm tô, giảm tức; giải quyết vấn đề dân tộc trong phạm vi từng nước Đông Dương và chủ trương lập Việt Minh. Chuẩn bị khởi nghĩa vũ trang là nhiệm vụ trung tâm: **đi từ khởi nghĩa từng phần tiến lên tổng khởi nghĩa** khi đủ điều kiện. Hội nghị hướng tới thành lập nhà nước dân chủ cộng hòa.” Bản dài giải thích vì sao có thể khởi nghĩa trước ở nơi đủ điều kiện và vì sao tạm gác một khẩu hiệu không phải từ bỏ quyền lợi nông dân.
 - **Việt Minh (`1:55–2:55` | `2:50–4:20`):** Bấm →. “Ngày 19/05/1941, Mặt trận Việt Nam Độc lập Đồng minh, gọi tắt là **Việt Minh**, ra đời. Đây là mặt trận dân tộc thống nhất, không phải tên gọi khác của Đảng. Qua các hội cứu quốc, Việt Minh tập hợp nhiều tầng lớp cùng hướng đến mục tiêu độc lập.” Bản dài nêu ví dụ cách các hội đưa chủ trương đến công nhân, nông dân, thanh niên và phụ nữ.
-- **Ý nghĩa (`2:55–3:20` | `4:20–5:00`):** Bấm →. “TW8 xác định mục tiêu và đường lối, Việt Minh tổ chức sức mạnh quần chúng. Vậy lực lượng chính trị, vũ trang và căn cứ địa được chuẩn bị như thế nào? Mời bạn Minh Quang.”
+- **Ý nghĩa (`2:55–3:20` | `4:20–5:00`):** Bấm →. “TW lần thứ 8 xác định mục tiêu và đường lối, Việt Minh tổ chức sức mạnh quần chúng. Vậy lực lượng chính trị, vũ trang và căn cứ địa được chuẩn bị như thế nào? Mời bạn Minh Quang.”
 
 ---
 

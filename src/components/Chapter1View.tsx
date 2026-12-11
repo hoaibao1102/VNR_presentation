@@ -59,13 +59,13 @@ const C1_SLIDES = [
   {
     index: 3,
     numberLabel: '04 / 05',
-    shortTitle: 'Hội nghị TW VI',
+    shortTitle: 'Hội nghị TW lần thứ 6',
     duration: '02:10–02:50',
   },
   {
     index: 4,
     numberLabel: '05 / 05',
-    shortTitle: 'Hội nghị TW VII',
+    shortTitle: 'Hội nghị TW lần thứ 7',
     duration: '02:50–03:20',
   },
 ];
@@ -351,7 +351,7 @@ const WORLD_MILESTONES: WorldMilestone[] = [
       'Tháng 9/1940, quân đội Nhật Bản tiến vào biên giới Lạng Sơn – Đồng Đăng; thực dân Pháp nhanh chóng thỏa hiệp, cấu kết với Nhật.',
     vietnamImpact:
       'Nhân dân Việt Nam rơi vào cảnh “một cổ hai tròng” dưới ách thống trị của cả Pháp lẫn Nhật (lưu ý: Pháp vẫn duy trì bộ máy cai trị dưới sức ép Nhật đến tháng 3/1945).',
-    keyTakeaway: 'Nhật vào Đông Dương làm mâu thuẫn dân tộc gay gắt hơn, sau khi TW VI đã mở đầu chuyển hướng vào 11/1939.',
+    keyTakeaway: 'Nhật vào Đông Dương làm mâu thuẫn dân tộc gay gắt hơn, sau khi TW lần thứ 6 đã mở đầu chuyển hướng vào 11/1939.',
   },
 ];
 
@@ -835,7 +835,7 @@ function SlideTwoDoubleYoke({
       {/* Bottom Takeaway Bar */}
       <div className="shrink-0 rounded-lg border-l-4 border-[#A83B32] bg-[#E4D6B8] px-4 py-2 text-xs font-medium text-[#1A1916] sm:text-sm">
         <strong className="font-bold text-[#A83B32]">Hệ quả từ 09/1940: </strong>
-        Ách thống trị Pháp – Nhật làm mâu thuẫn dân tộc gay gắt hơn và thúc đẩy việc tiếp tục chuyển hướng đã bắt đầu ở TW VI (11/1939).
+        Ách thống trị Pháp – Nhật làm mâu thuẫn dân tộc gay gắt hơn và thúc đẩy việc tiếp tục chuyển hướng đã bắt đầu ở TW lần thứ 6 (11/1939).
       </div>
     </div>
   );
@@ -1014,7 +1014,7 @@ function SlideFourTW6({ onZoom }: { onZoom: (img: HistoricalImage) => void }) {
             Slide 4/5 · Bước ngoặt mở đầu (6–9/11/1939)
           </span>
           <h2 className="mt-1 font-serif-heading text-2xl font-black uppercase tracking-tight text-[#1A1916] sm:text-3xl lg:text-[32px]">
-            Hội nghị Trung ương VI (11/1939)
+            Hội nghị Trung ương lần thứ 6 (11/1939)
           </h2>
         </div>
 
@@ -1024,7 +1024,7 @@ function SlideFourTW6({ onZoom }: { onZoom: (img: HistoricalImage) => void }) {
           rel="noreferrer"
           className="inline-flex items-center gap-1.5 rounded-lg border border-[#1A1916]/30 bg-[#F7F0DF] px-3 py-1.5 font-mono text-xs font-semibold text-[#1A1916] hover:border-[#A83B32] hover:text-[#A83B32]"
         >
-          <span>Văn kiện Nghị quyết TW VI (S01)</span>
+          <span>Văn kiện Nghị quyết TW lần thứ 6 (S01)</span>
           <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
         </a>
       </div>
@@ -1124,10 +1124,10 @@ function SlideFourTW6({ onZoom }: { onZoom: (img: HistoricalImage) => void }) {
           <div className="shrink-0 rounded-xl border-2 border-[#A83B32] bg-[#A83B32]/12 px-4 py-3 text-xs text-[#1A1916] sm:text-sm">
             <div className="flex items-center gap-2 font-bold text-[#A83B32]">
               <Sparkles className="h-4 w-4 shrink-0" aria-hidden="true" />
-              <span>Ý nghĩa lịch sử của Hội nghị Trung ương VI:</span>
+              <span>Ý nghĩa lịch sử của Hội nghị Trung ương lần thứ 6:</span>
             </div>
             <p className="mt-1 leading-relaxed">
-              <strong>Mở đầu</strong> quá trình chuyển hướng trong bối cảnh Thế chiến II bùng nổ và Pháp tăng đàn áp. TW VI (11/1939) diễn ra trước khi Nhật vào Đông Dương (09/1940), nên sự kiện này không phải nguyên nhân của quyết định TW VI.
+              <strong>Mở đầu</strong> quá trình chuyển hướng trong bối cảnh Thế chiến II bùng nổ và Pháp tăng đàn áp. TW lần thứ 6 (11/1939) diễn ra trước khi Nhật vào Đông Dương (09/1940), nên sự kiện này không phải nguyên nhân của quyết định TW lần thứ 6.
             </p>
           </div>
         </div>
@@ -1137,13 +1137,13 @@ function SlideFourTW6({ onZoom }: { onZoom: (img: HistoricalImage) => void }) {
 }
 
 /* =========================================================================
-   SLIDE 5/5: HỘI NGHỊ TRUNG ƯƠNG 7 (11/1940) & TIMELINE TW VI → TW VII → TW VIII
+   SLIDE 5/5: HỘI NGHỊ TRUNG ƯƠNG 7 (11/1940) & TIMELINE TW lần thứ 6 → TW lần thứ 7 → TW lần thứ 8
    ========================================================================= */
 const TW7_DECISIONS = [
   {
     id: 'continue',
     badge: '01 · Đường lối',
-    title: 'Tiếp tục chuyển hướng TW VI',
+    title: 'Tiếp tục chuyển hướng TW lần thứ 6',
     detail:
       'Khẳng định chủ trương đặt giải phóng dân tộc lên hàng đầu, xác định rõ kẻ thù chính của nhân dân Đông Dương là đế quốc Pháp – Nhật.',
   },
@@ -1165,7 +1165,7 @@ const TW7_DECISIONS = [
 
 const SHIFT_CHAIN = [
   {
-    code: 'TW VI',
+    code: 'TW lần thứ 6',
     date: '11/1939',
     stage: 'MỞ ĐẦU',
     place: 'Bà Điểm, Gia Định',
@@ -1173,7 +1173,7 @@ const SHIFT_CHAIN = [
     status: 'done' as const,
   },
   {
-    code: 'TW VII',
+    code: 'TW lần thứ 7',
     date: '11/1940',
     stage: 'TIẾP TỤC',
     place: 'Đình Bảng, Bắc Ninh',
@@ -1181,7 +1181,7 @@ const SHIFT_CHAIN = [
     status: 'current' as const,
   },
   {
-    code: 'TW VIII',
+    code: 'TW lần thứ 8',
     date: '05/1941',
     stage: 'HOÀN CHỈNH',
     place: 'Pác Bó, Cao Bằng',
@@ -1211,7 +1211,7 @@ function SlideFiveTW7({
             Slide 5/5 · Tiếp nối chuyển hướng &amp; kết nối Chapter 2
           </span>
           <h2 className="mt-1 font-serif-heading text-2xl font-black uppercase tracking-tight text-[#1A1916] sm:text-3xl lg:text-[32px]">
-            Hội nghị Trung ương VII (11/1940)
+            Hội nghị Trung ương lần thứ 7 (11/1940)
           </h2>
         </div>
         <span className="rounded-md border border-[#1A1916]/25 bg-[#F7F0DF] px-3 py-1 font-mono text-xs font-semibold text-[#524838]">
@@ -1252,7 +1252,7 @@ function SlideFiveTW7({
         {/* Paired Archival Evidence: Bắc Sơn & Nam Kỳ (Full-width clear images) */}
         <div className="grid min-h-0 grid-cols-2 gap-2.5 overflow-hidden lg:col-span-4 lg:grid-cols-1 lg:grid-rows-[minmax(0,1fr)_minmax(0,1fr)]">
           {[
-            { img: bacSonImg, tag: 'Bắc Sơn (27/09/1940)', note: 'TW VII chủ trương duy trì đội du kích', isMap: true },
+            { img: bacSonImg, tag: 'Bắc Sơn (27/09/1940)', note: 'TW lần thứ 7 chủ trương duy trì đội du kích', isMap: true },
             { img: namKyImg, tag: 'Nam Kỳ (23/11/1940)', note: 'Lệnh hoãn chưa đến kịp trước giờ nổ ra', isMap: false },
           ].map(({ img, tag, note, isMap }) =>
             img ? (
@@ -1290,7 +1290,7 @@ function SlideFiveTW7({
         </div>
       </div>
 
-      {/* LOWER TIER: Animated Timeline TW VI (Mở đầu) → TW VII (Tiếp tục) → TW VIII (Hoàn chỉnh) */}
+      {/* LOWER TIER: Animated Timeline TW lần thứ 6 (Mở đầu) → TW lần thứ 7 (Tiếp tục) → TW lần thứ 8 (Hoàn chỉnh) */}
       <div className="shrink-0 rounded-xl border-2 border-[#524838] bg-[#171613] px-4 py-3 text-[#F2E4C9] shadow-md">
         <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
           <span className="font-mono text-xs font-bold uppercase tracking-widest text-[#D8B779]">
@@ -1301,7 +1301,7 @@ function SlideFiveTW7({
             onClick={onGoChapter2}
             className="inline-flex items-center gap-1.5 rounded-lg bg-[#D8B779] px-3 py-1 text-xs font-bold text-[#171613] transition hover:bg-[#E5C992]"
           >
-            <span>Chuyển sang Chapter 2 · TW VIII &amp; Việt Minh</span>
+            <span>Chuyển sang Chapter 2 · TW lần thứ 8 &amp; Việt Minh</span>
             <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
           </button>
         </div>
@@ -1478,12 +1478,12 @@ function Chapter1ResearchB() {
       text: '“Độc lập dân tộc vẫn là mục tiêu chiến lược. Điều thay đổi là thứ tự ưu tiên trước mắt: từ các yêu sách dân sinh, dân chủ sang đặt giải phóng dân tộc lên hàng đầu. Phương thức chuyển trọng tâm từ hoạt động công khai, hợp pháp sang hoạt động bí mật và chuẩn bị khởi nghĩa; mặt trận chuyển từ Mặt trận Dân chủ sang Mặt trận phản đế.”',
     },
     {
-      time: '02:10–02:50 · Slide 4 (Hội nghị Trung ương VI – 11/1939)',
-      text: '“Ngày 6–9/11/1939 tại Bà Điểm, Hóc Môn, Gia Định, Hội nghị Trung ương VI do Tổng Bí thư Nguyễn Văn Cừ chủ trì đã đặt giải phóng dân tộc lên hàng đầu, điều chỉnh khẩu hiệu ruộng đất, chủ trương lập Mặt trận phản đế và chuyển hình thức đấu tranh. Hội nghị mở đầu chuyển hướng trong bối cảnh chiến tranh và Pháp tăng đàn áp. Nhật đến tháng 9/1940 mới vào Đông Dương, nên không phải nguyên nhân của quyết định TW VI.”',
+      time: '02:10–02:50 · Slide 4 (Hội nghị Trung ương lần thứ 6 – 11/1939)',
+      text: '“Ngày 6–9/11/1939 tại Bà Điểm, Hóc Môn, Gia Định, Hội nghị Trung ương lần thứ 6 do Tổng Bí thư Nguyễn Văn Cừ chủ trì đã đặt giải phóng dân tộc lên hàng đầu, điều chỉnh khẩu hiệu ruộng đất, chủ trương lập Mặt trận phản đế và chuyển hình thức đấu tranh. Hội nghị mở đầu chuyển hướng trong bối cảnh chiến tranh và Pháp tăng đàn áp. Nhật đến tháng 9/1940 mới vào Đông Dương, nên không phải nguyên nhân của quyết định TW lần thứ 6.”',
     },
     {
-      time: '02:50–03:20 · Slide 5 (Hội nghị Trung ương VII – 11/1940 & chuyển giao)',
-      text: '“Tháng 11/1940, Hội nghị Trung ương VII tiếp tục khẳng định đường lối chuyển hướng, chủ trương duy trì lực lượng du kích Bắc Sơn và thảo luận điều kiện khởi nghĩa, quyết định hoãn khởi nghĩa Nam Kỳ — dù lệnh không đến kịp. Như vậy TW VI mở đầu, TW VII tiếp tục; nhưng làm sao để hoàn chỉnh chiến lược và tập hợp toàn dân vào một mục tiêu? Xin mời bạn Đình Huy trình bày Chapter 2: Hội nghị Trung ương VIII và Việt Minh.”',
+      time: '02:50–03:20 · Slide 5 (Hội nghị Trung ương lần thứ 7 – 11/1940 & chuyển giao)',
+      text: '“Tháng 11/1940, Hội nghị Trung ương lần thứ 7 tiếp tục khẳng định đường lối chuyển hướng, chủ trương duy trì lực lượng du kích Bắc Sơn và thảo luận điều kiện khởi nghĩa, quyết định hoãn khởi nghĩa Nam Kỳ — dù lệnh không đến kịp. Như vậy TW lần thứ 6 mở đầu, TW lần thứ 7 tiếp tục; nhưng làm sao để hoàn chỉnh chiến lược và tập hợp toàn dân vào một mục tiêu? Xin mời bạn Đình Huy trình bày Chapter 2: Hội nghị Trung ương lần thứ 8 và Việt Minh.”',
     },
   ];
 
